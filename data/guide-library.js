@@ -66,11 +66,11 @@ Contributing Mods:
         status: "draft"
     },
     {
-        title: "Stronghold Progression",
+        title: "Stronghold and Buildings Progression",
         keywords: "stronghold upgrade building prerequisites",
         realm: "universal",
-        file: "data/under-construction.html",
-        status: "draft"
+        file: "guides/buildings.html",
+        status: "complete"
     },
 	{
        title: "Skyloft Garden Calculator & Optimizer",
