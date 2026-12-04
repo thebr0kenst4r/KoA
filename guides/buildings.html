@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Building &amp; Upgrade Calculator - King of Avalon Guide</title>
+<script>
+
+/*********************************************
+KING OF AVALON GUIDE ENGINE V4
+
+Created By:
+     K16103.The Winged Cradler.AMod
+     Disord User ID: 1481662452381913221
+Guide Authors:
+     K16103.The Winged Cradler.AMod
+• Edit everything above the DO NOT EDIT line.
+• Never edit anything below the DO NOT EDIT line.
+**********************************************/
+
+//========== Guide Information ==========
+
+// Enter guide title
+const guideTitle = "City Building & Upgrade Calculator";
+
+// Enter guide subtitle (leave blank to hide)
+const guideSubtitle = "Prerequisite Chain Solver, Badge & Resource Totals, and Construction Speed Lab";
+
+//========== Universal Information ==========
+
+// Enter Universal version
+const universalVersion="Version 1.0";
+
+// Enter Universal last updated date
+const universalUpdated="December 2026";
+
+//========== Solar Information ==========
+
+// Enter Solar version
+const solarVersion="Version 1.0";
+
+// Enter Solar last updated date
+const solarUpdated="December 2026";
+
+//========== Lunar Information ==========
+
+// Enter Lunar version
+const lunarVersion="Version 1.0";
+
+// Enter Lunar last updated date
+const lunarUpdated="December 2026";
+
+//========== Available Guides ==========
+
+// Set true to enable Universal guide
+const showUniversal = true;
+
+// Set true to enable Solar guide
+const showSolar = false;
+
+// Set true to enable Lunar guide
+const showLunar = false;
+
+//========== Authors ==========
+
+// Enter Universal author (leave blank for Anonymous)
+const authorUniversal = "K16103.The Winged Cradler.AMod";
+
+// Enter Solar author (leave blank for Anonymous)
+const authorSolar = "";
+
+// Enter Lunar author (leave blank for Anonymous)
+const authorLunar = "";
+
+//========== Universal Related Guides ==========
+
+// Set true to show Related Guides
+const universalRelatedVisible = false;
+
+// Enter first related guide name
+const universalRelated1Name = "";
+
+// Enter first related guide filename
+const universalRelated1File = "";
+
+// Enter second related guide name
+const universalRelated2Name = "";
+
+// Enter second related guide filename
+const universalRelated2File = "";
+
+// Enter third related guide name
+const universalRelated3Name = "";
+
+// Enter third related guide filename
+const universalRelated3File = "";
+
+//========== Solar Related Guides ==========
+
+const solarRelatedVisible = false;
+const solarRelated1Name = "";
+const solarRelated1File = "";
+const solarRelated2Name = "";
+const solarRelated2File = "";
+const solarRelated3Name = "";
+const solarRelated3File = "";
+
+//========== Lunar Related Guides ==========
+
+const lunarRelatedVisible = false;
+const lunarRelated1Name = "";
+const lunarRelated1File = "";
+const lunarRelated2Name = "";
+const lunarRelated2File = "";
+const lunarRelated3Name = "";
+const lunarRelated3File = "";
+
+//========== Universal Guide ==========
+
+// Enter Introduction (HTML)
+const universalIntroduction = `
+<h2 class="section-title">City Building &amp; Upgrade Calculator</h2>
+<div class="section-subtitle">Full Lvl 1–50 Prerequisite Solver, Lvl 50–55 King's Emblems &amp; Construction Speed Lab</div>
+
+<div class="calc-utility-bar">
+  <div class="calc-utility-left">
+    <button type="button" class="cbtn cbtn-gold" onclick="openCalcDrawer()">&#9881; Profiles, Admin Lock, .MD/.TXT &amp; R2 Sync</button>
+    <span class="cpill cpill-gold" id="hdr-prof-pill">Lord: Default Lord</span>
+    <span class="cpill cpill-green" id="hdr-speed-pill">Speed Bonus: +0.0%</span>
+  </div>
+  <div class="calc-utility-right">
+    Data Calibrated: K5046.Joane The Confident (L1–50) &amp; K5097.Giso Brown / K5216.Mold the Swift (SH 50–55)
+  </div>
+</div>
+
+<div id="storage-warn-box" class="guide-warning hidden">
+  <strong>Storage Notice:</strong> Browser local storage/cookies are restricted on this device. Your profile remains active during this session, but use <strong>&#9881; Profiles &amp; Files</strong> to download a <code>.md</code> or <code>.txt</code> backup before closing.
+</div>
+
+<p>
+Upgrading your <strong>Stronghold</strong> in King of Avalon is gated by a strict web of prerequisite buildings—such as <strong>Wall</strong>, <strong>University</strong>, <strong>Hall of War</strong>, <strong>Embassy</strong>, <strong>Storehouse</strong>, <strong>Hospital</strong>, and troop production facilities (<strong>Barracks</strong>, <strong>Stables</strong>, <strong>Range</strong>, and <strong>Siege Workshop</strong>). From Stronghold 31 onward, upgrades also demand <strong>Noble Badges</strong> (L31–45), <strong>Royal Badges</strong> (L41–50), <strong>Celestial Badges</strong> (L46–50), and <strong>King's Emblems</strong> across 6 sub-steps per level (L50–55).
+</p>
+
+<div class="guide-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+  <div class="guide-card">
+    <h3 class="block-title">1. City Status &amp; Bag</h3>
+    <p>Enter your current levels for all <strong>22 city buildings</strong> (plus SH/Troop sub-tiers 50–55) and your current bag inventory of Food, Wood, Iron, Silver, Noble/Royal/Celestial Badges, King's Emblems, and Speedups.</p>
+  </div>
+  <div class="guide-card">
+    <h3 class="block-title">2. Prerequisite Upgrade Solver</h3>
+    <p>Choose any destination levels (or click 1-click <strong>T11 / T12 / SH50 / SH55</strong> presets). The engine automatically resolves every required intermediate building in topological order and totals gross vs. net costs and timers.</p>
+  </div>
+  <div class="guide-card">
+    <h3 class="block-title">3. Construction Speed Lab</h3>
+    <p>Configure mutually exclusive <strong>Hammers</strong> (Rusted 7.5%, Class D–A 10%–30%, Carpenter's 20%), <strong>Watcher Statue (5–20%)</strong>, <strong>Corgi Bell (30%)</strong>, <strong>Spell (20%)</strong>, <strong>Ability (10%/15%)</strong>, <strong>King Skill (20%)</strong>, Research, Guild, and Alliance Helps.</p>
+  </div>
+</div>
+
+<div class="guide-info">
+  <strong>How Construction Speed Math Works:</strong><br>
+  In King of Avalon, percentage construction speed buffs stack additively into a divisor on the base timer:
+  <code>Effective Build Time = Base Time &divide; (1 + Total Speed % &divide; 100)</code>.
+  For example, a <strong>+100%</strong> total construction speed bonus cuts build time in half (50% of base), while <strong>+300%</strong> cuts build time to one-quarter (25% of base). Buffs snapshot at the exact second you tap <em>Upgrade</em>.
+</div>
+`;
+
+//========== Universal Tab 1 ==========
+
+const universalTab1Visible = true;
+const universalTab1Title = "1. City Status & Bag";
+const universalTab1Content = `<div id="mount-tab-status"></div>`;
+
+//========== Universal Tab 2 ==========
+
+const universalTab2Visible = true;
+const universalTab2Title = "2. Upgrade Calculator";
+const universalTab2Content = `<div id="mount-tab-planner"></div>`;
+
+//========== Universal Tab 3 ==========
+
+const universalTab3Visible = true;
+const universalTab3Title = "3. Speed Buffs Lab";
+const universalTab3Content = `<div id="mount-tab-speed"></div>`;
+
+//========== Universal Tab 4 ==========
+
+const universalTab4Visible = true;
+const universalTab4Title = "4. Troop & Badge Tiers";
+const universalTab4Content = `<div id="mount-tab-milestones"></div>`;
+
+//========== Universal Tab 5 ==========
+
+const universalTab5Visible = true;
+const universalTab5Title = "5. All 22 Buildings DB";
+const universalTab5Content = `<div id="mount-tab-database"></div>`;
+
+//========== Universal Tab 6 ==========
+
+const universalTab6Visible = true;
+const universalTab6Title = "6. Strategy & Checklists";
+const universalTab6Content = `
+<h2 class="section-title">Construction Execution &amp; Speedup Strategy</h2>
+<div class="section-subtitle">Snapshot Mechanics, Alliance Helps &amp; VIP Free-Finish Optimization</div>
+
+<div class="guide-warning">
+  <strong>The Snapshot Lock Rule:</strong> Construction speed bonuses are evaluated at the <strong>exact instant</strong> you start an upgrade. Swapping hammers, activating Corgi Bell, or requesting King/Knight titles <em>after</em> a timer has already started will NOT reduce the active countdown. Always stack every buff first!
+</div>
+
+<div class="guide-card">
+  <h3 class="block-title">Step-by-Step Pre-Build Stacking Sequence</h3>
+  <ol class="guide-checklist">
+    <li><strong>Reset Lord Talents to Economy:</strong> Allocate points down the Economy branch to max Construction I, II, and III before queueing major builds.</li>
+    <li><strong>Equip Best Builder Gear &amp; Craftable Hammer:</strong> Equip your highest Craftable Hammer (Class D 10%, C 20%, B 30%, or Class A Combined 30%) and Builder armor set. Remember you can only equip one craftable hammer at a time, though it stacks with consumable boost scrolls.</li>
+    <li><strong>Activate Consumables, Spells &amp; Relics:</strong> Pop your 10% or 20% (800 Gold Carpenter's Hammer) Construction Boost item, activate your 20% Construction Spell, trigger your 10%/15% Active Ability, and activate Corgi Bell (+30%) if available.</li>
+    <li><strong>Confirm Kingdom &amp; Alliance Buffs:</strong> Verify you are standing on Alliance Territory, check if the King's <strong>Age of Development (+20%)</strong> skill is active, and request the Royal Knight Title of <strong>Humility</strong> if available.</li>
+    <li><strong>Start Upgrade &rarr; Wait for Full Alliance Helps &rarr; Speed to VIP Line:</strong> Queue the building, tap <em>Alliance Help</em>, and wait until your Embassy help bar is completely filled before applying speedups. Stop spending speedups as soon as the remaining timer enters your <strong>VIP Free Instant Finish</strong> threshold.</li>
+  </ol>
+</div>
+
+<div class="guide-two-column">
+  <div class="guide-card">
+    <h3 class="block-title">Prerequisite Bottleneck Tips</h3>
+    <ul>
+      <li><strong>Wall Is Always Required (SH 8–50):</strong> Every Stronghold level from 8 to 50 requires <code>Wall = SH - 1</code>. Keep Wall advancing alongside Stronghold.</li>
+      <li><strong>The Repeating 4-Building Cycle:</strong> From SH 30 to 50, the secondary prerequisite cycles predictably through <strong>University &rarr; Barracks &rarr; Stables &rarr; Storehouse &rarr; University &rarr; Hall of War &rarr; Embassy &rarr; Storehouse &rarr; Barracks &rarr; University</strong> (plus Range/Stables/Barracks at 41–50).</li>
+      <li><strong>Hall of War &amp; Book of War:</strong> Hall of War requires Embassy at the same level, plus <em>Book of War</em> items from Lvl 16–45.</li>
+    </ul>
+  </div>
+  <div class="guide-card">
+    <h3 class="block-title">Stronghold 50 &rarr; 55 Sub-Step Rules</h3>
+    <ul>
+      <li><strong>6 Steps per Level:</strong> Each level from 50 to 55 consists of 5 sub-steps <code>(1), (2), (3), (4), (5)</code> followed by <code>full</code>.</li>
+      <li><strong>Strict Troop Building Order:</strong> To advance Stronghold to the next level, you must also upgrade <strong>Barracks &rarr; Stables &rarr; Range</strong> through their sub-levels in that exact order.</li>
+      <li><strong>King's Emblems Cost:</strong> Advancing from SH 50 to SH 55 requires <strong>3,214,800</strong> emblems for Stronghold alone and <strong>4,822,200</strong> emblems across the 3 troop buildings (<strong>8,037,000</strong> total).</li>
+    </ul>
+  </div>
+</div>
+`;
+
+//========== Universal Tab 7 ==========
+
+const universalTab7Visible = false;
+const universalTab7Title = "";
+const universalTab7Content = ``;
+
+//========== Solar Guide ==========
+
+const solarIntroduction = ``;
+const solarTab1Visible = false;
+const solarTab1Title = "Overview";
+const solarTab1Content = ``;
+const solarTab2Visible = false;
+const solarTab2Title = "";
+const solarTab2Content = ``;
+const solarTab3Visible = false;
+const solarTab3Title = "";
+const solarTab3Content = ``;
+const solarTab4Visible = false;
+const solarTab4Title = "";
+const solarTab4Content = ``;
+const solarTab5Visible = false;
+const solarTab5Title = "";
+const solarTab5Content = ``;
+const solarTab6Visible = false;
+const solarTab6Title = "";
+const solarTab6Content = ``;
+const solarTab7Visible = false;
+const solarTab7Title = "";
+const solarTab7Content = ``;
+
+//========== Lunar Guide ==========
+
+const lunarIntroduction = ``;
+const lunarTab1Visible = false;
+const lunarTab1Title = "Overview";
+const lunarTab1Content = ``;
+const lunarTab2Visible = false;
+const lunarTab2Title = "";
+const lunarTab2Content = ``;
+const lunarTab3Visible = false;
+const lunarTab3Title = "";
+const lunarTab3Content = ``;
+const lunarTab4Visible = false;
+const lunarTab4Title = "";
+const lunarTab4Content = ``;
+const lunarTab5Visible = false;
+const lunarTab5Title = "";
+const lunarTab5Content = ``;
+const lunarTab6Visible = false;
+const lunarTab6Title = "";
+const lunarTab6Content = ``;
+const lunarTab7Visible = false;
+const lunarTab7Title = "";
+const lunarTab7Content = ``;
+
+/*********************************************
+GUIDE ENGINE V4 RC1
+DO NOT EDIT BELOW THIS LINE
+**********************************************/
+
+// Engine State
+const Engine={guide:null,tab:-1,initialized:false};
+
+// Utility Functions
+const $=selector=>document.querySelector(selector);
+const $$=selector=>document.querySelectorAll(selector);
+
+function isBlank(value){return value===undefined||value===null||value.trim()==="";}
+function authorName(name){return isBlank(name)?"Anonymous":name;}
+
+// Persistent Storage
+function saveCurrentGuide(name){try{localStorage.setItem("koa-current-guide",name);}catch(e){}}
+function loadCurrentGuide(){try{return localStorage.getItem("koa-current-guide");}catch(e){return null;}}
+
+// Guide Database
+const GuideDB={universal:null,solar:null,lunar:null};
+
+// Guide Builder
+function createGuide(enabled,author,version,updated,intro,relatedVisible,related,tabs){
+    return{enabled:enabled,author:authorName(author),version:version,updated:updated,intro:intro,relatedVisible:relatedVisible,related:related,tabs:tabs};
+}
+
+// Universal Guide
+GuideDB.universal=createGuide(showUniversal,authorUniversal,universalVersion,universalUpdated,universalIntroduction,universalRelatedVisible,
+    [{title:universalRelated1Name,file:universalRelated1File},{title:universalRelated2Name,file:universalRelated2File},{title:universalRelated3Name,file:universalRelated3File}],
+    [{visible:universalTab1Visible,title:universalTab1Title,html:universalTab1Content},
+     {visible:universalTab2Visible,title:universalTab2Title,html:universalTab2Content},
+     {visible:universalTab3Visible,title:universalTab3Title,html:universalTab3Content},
+     {visible:universalTab4Visible,title:universalTab4Title,html:universalTab4Content},
+     {visible:universalTab5Visible,title:universalTab5Title,html:universalTab5Content},
+     {visible:universalTab6Visible,title:universalTab6Title,html:universalTab6Content},
+     {visible:universalTab7Visible,title:universalTab7Title,html:universalTab7Content}]
+);
+
+// Solar Guide
+GuideDB.solar=createGuide(showSolar,authorSolar,solarVersion,solarUpdated,solarIntroduction,solarRelatedVisible,
+    [{title:solarRelated1Name,file:solarRelated1File},{title:solarRelated2Name,file:solarRelated2File},{title:solarRelated3Name,file:solarRelated3File}],
+    [{visible:solarTab1Visible,title:solarTab1Title,html:solarTab1Content},
+     {visible:solarTab2Visible,title:solarTab2Title,html:solarTab2Content},
+     {visible:solarTab3Visible,title:solarTab3Title,html:solarTab3Content},
+     {visible:solarTab4Visible,title:solarTab4Title,html:solarTab4Content},
+     {visible:solarTab5Visible,title:solarTab5Title,html:solarTab5Content},
+     {visible:solarTab6Visible,title:solarTab6Title,html:solarTab6Content},
+     {visible:solarTab7Visible,title:solarTab7Title,html:solarTab7Content}]
+);
+
+// Lunar Guide
+GuideDB.lunar=createGuide(showLunar,authorLunar,lunarVersion,lunarUpdated,lunarIntroduction,lunarRelatedVisible,
+    [{title:lunarRelated1Name,file:lunarRelated1File},{title:lunarRelated2Name,file:lunarRelated2File},{title:lunarRelated3Name,file:lunarRelated3File}],
+    [{visible:lunarTab1Visible,title:lunarTab1Title,html:lunarTab1Content},
+     {visible:lunarTab2Visible,title:lunarTab2Title,html:lunarTab2Content},
+     {visible:lunarTab3Visible,title:lunarTab3Title,html:lunarTab3Content},
+     {visible:lunarTab4Visible,title:lunarTab4Title,html:lunarTab4Content},
+     {visible:lunarTab5Visible,title:lunarTab5Title,html:lunarTab5Content},
+     {visible:lunarTab6Visible,title:lunarTab6Title,html:lunarTab6Content},
+     {visible:lunarTab7Visible,title:lunarTab7Title,html:lunarTab7Content}]
+);
+
+// Guide Helpers
+function enabledGuides(){return Object.keys(GuideDB).filter(name=>GuideDB[name].enabled);}
+function firstEnabledGuide(){const list=enabledGuides();return list.length?list[0]:null;}
+function getGuide(name){return GuideDB[name];}
+
+// Current Guide
+function setGuide(name){if(!GuideDB[name])return;Engine.guide=name;saveCurrentGuide(name);}
+function initializeGuide(){
+    const saved=loadCurrentGuide();
+    if(saved&&GuideDB[saved]&&GuideDB[saved].enabled){Engine.guide=saved;return;}
+    Engine.guide=firstEnabledGuide();
+}
+
+// Theme Switching
+function applyTheme(){
+    const app=$("#guideApp");
+    if(!app)return;
+    app.classList.remove("theme-universal","theme-solar","theme-lunar");
+    app.classList.add("theme-"+Engine.guide);
+}
+
+// Realm Buttons
+function updateRealmButtons(){
+    ["universal","solar","lunar"].forEach(name=>{
+        const button=$("#realm-"+name);
+        if(!button)return;
+        button.disabled=!GuideDB[name].enabled;
+        button.classList.toggle("active",Engine.guide===name);
+    });
+}
+
+// Guide Switching
+function switchGuide(name){
+    if(!GuideDB[name]||!GuideDB[name].enabled||Engine.guide===name)return;
+    const content=$("#guideContent");
+    const overlay=$("#serverTransition");
+    if(content)content.classList.add("server-out");
+    if(overlay)overlay.classList.add("active");
+    setTimeout(()=>{
+        Engine.guide=name;
+        saveCurrentGuide(name);
+        resetTab();
+        renderGuide();
+        if(content){
+            content.classList.remove("server-out");
+            content.classList.add("server-in");
+            setTimeout(()=>content.classList.remove("server-in"),450);
+        }
+        if(overlay){
+            setTimeout(()=>overlay.classList.remove("active"),600);
+        }
+    },300);
+}
+
+// Realm Events
+function initializeRealmButtons(){
+    ["universal","solar","lunar"].forEach(name=>{
+        const button=$("#realm-"+name);
+        if(!button)return;
+        button.addEventListener("click",()=>switchGuide(name));
+    });
+}
+
+// Introduction Panel
+function introductionHTML(){return `${GuideDB[Engine.guide].intro}`;}
+
+// Visible Tabs
+function visibleTabs(){return GuideDB[Engine.guide].tabs.filter(tab=>tab.visible);}
+
+// Current Tab
+function resetTab(){Engine.tab=-1;}
+
+// Render Tab Bar
+function renderTabs(){
+    const bar=$("#tabBar");
+    if(!bar)return;
+    const tabs=visibleTabs();
+    bar.innerHTML="";
+    tabs.forEach((tab,index)=>{
+        const button=document.createElement("button");
+        button.className="guide-tab";
+        button.textContent=tab.title;
+        if(index===Engine.tab)button.classList.add("active");
+        button.onclick=()=>{
+            const content=$("#guideContent");
+            if(content)content.classList.add("tab-out");
+            setTimeout(()=>{
+                Engine.tab=index;
+                renderTabs();
+                renderContent();
+                if(content){
+                    content.classList.remove("tab-out");
+                    content.classList.add("tab-in");
+                    setTimeout(()=>content.classList.remove("tab-in"),280);
+                }
+            },160);
+        };
+        bar.appendChild(button);
+    });
+}
+
+// Render Content
+function renderContent(){
+    const panel=$("#guideContent");
+    if(!panel)return;
+    const tabs=visibleTabs();
+    if(Engine.tab<0||Engine.tab>=tabs.length){panel.innerHTML=introductionHTML();return;}
+    panel.innerHTML=tabs[Engine.tab].html;
+}
+
+// Related Guides
+function renderRelatedGuides(){
+    const section=$("#relatedGuides");
+    if(!section)return;
+    const guide=GuideDB[Engine.guide];
+    if(!guide.relatedVisible){section.style.display="none";return;}
+    const links=guide.related.filter(item=>item.title.trim()!==""&&item.file.trim()!=="");
+    if(links.length===0){section.style.display="none";return;}
+    section.style.display="block";
+    section.innerHTML=`<h3 class="block-title">Related Guides</h3><div class="related-grid">${links.map(link=>`<a class="related-guide" href="${link.file}">${link.title}</a>`).join("")}</div>`;
+}
+
+// Footer
+function renderFooter(){
+    const footer=$("#guideFooter");
+    if(!footer)return;
+    const guide=GuideDB[Engine.guide];
+    footer.innerHTML=`<div class="guide-footer"><div>Author: ${guide.author}</div><div>Version: ${guide.version}</div><div>Last Updated: ${guide.updated}</div></div>`;
+}
+
+// Complete Guide Rendering
+function renderGuide(){
+    const guide=GuideDB[Engine.guide];
+    const title=$("#guideTitle");
+    const subtitle=$("#guideSubtitle");
+    if(title)title.textContent=guideTitle;
+    if(subtitle){
+        if(guideSubtitle.trim()===""){subtitle.style.display="none";}
+        else{subtitle.style.display="block";subtitle.textContent=guideSubtitle;}
+    }
+    applyTheme();
+    updateRealmButtons();
+    renderTabs();
+    renderContent();
+    renderRelatedGuides();
+    renderFooter();
+}
+
+// Validation
+function validateGuideConfiguration(){
+    const enabled=enabledGuides();
+    if(enabled.length===0){
+        document.body.innerHTML=`<div class="engine-error"><h1>Guide Configuration Error</h1><p>At least one guide must be enabled. E-mail: ContactBr0kenSt4r@gmail.com</p></div>`;
+        return false;
+    }
+    return true;
+}
+
+// Tab Visibility
+function updateTabBar(){
+    const bar=$("#tabBar");
+    if(!bar)return;
+    const count=visibleTabs().length;
+    if(count===0){bar.style.display="none";Engine.tab=-1;}
+    else{bar.style.display="flex";}
+}
+
+// Initial Guide
+function initializeCurrentGuide(){initializeGuide();if(!Engine.guide){Engine.guide=firstEnabledGuide();}}
+
+// Application Engine Startup
+function initializeEngine(){
+    if(Engine.initialized)return;
+    if(!validateGuideConfiguration())return;
+    initializeCurrentGuide();
+    initializeRealmButtons();
+    resetTab();
+    updateTabBar();
+    renderGuide();
+    Engine.initialized=true;
+}
+
+// Page Ready
+document.addEventListener("DOMContentLoaded",initializeEngine);
+
+// Horizontal Tab Scrolling
+document.addEventListener("DOMContentLoaded",()=>{
+    const bar=$("#tabBar");
+    if(!bar)return;
+    bar.addEventListener("wheel",event=>{
+        if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){event.preventDefault();bar.scrollLeft+=event.deltaY;}
+    },{passive:false});
+});
+
+/*********************************************
+END OF JAVASCRIPT ENGINE
+**********************************************/
+</script>
+<style>
+:root{--background:#040609;--surface:#0b0f19;--surface2:#121829;--border:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#ffcc00;--success:#10b981;--warning:#ef4444;--radius:8px;--transition:.20s ease;}
+.theme-universal{--background:#040609;--surface:#0b0f19;--surface2:#121829;--border:#1e293b;--text:#f1f5f9;--muted:#8fa6c6;--accent:#38bdf8;--accent2:#ffcc00;}
+.theme-solar{--background:#050608;--surface:#0d111e;--surface2:#161b2c;--border:#3a2f08;--text:#f3f4f6;--muted:#a5acba;--accent:#ffcc00;--accent2:#ffcc00;}
+.theme-lunar{--background:#040609;--surface:#0c0d18;--surface2:#17162b;--border:#3a2854;--text:#f1f5f9;--muted:#a3a3b7;--accent:#a855f7;--accent2:#ffcc00;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--background);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;line-height:1.6;}
+#guideApp{max-width:1450px;margin:auto;padding:10px;}
+#guideHeader{background:linear-gradient(180deg,#1b3158 0%,#132344 45%,#090d18 100%);border:2px solid var(--border);border-bottom:5px solid var(--accent);border-radius:10px;padding:22px 18px;margin-bottom:12px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);}
+#guideHeader h1{margin:0;color:var(--accent2);font-size:2rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;}
+#guideSubtitle{margin-top:8px;color:var(--muted);font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+#realmSelector{display:flex;gap:8px;margin-bottom:8px;}
+#realmSelector button{flex:1;padding:10px;border:none;border-radius:10px;background:#12192a;color:var(--muted);cursor:pointer;transition:var(--transition);}
+#realmSelector button.active{background:var(--accent);border:1px solid var(--accent);color:#fff;box-shadow:0 0 12px rgba(0,0,0,.30);}
+.theme-solar #realmSelector button.active{color:#111;}
+.theme-lunar #realmSelector button.active{color:#fff;}
+.theme-universal #realmSelector button.active{color:#fff;}
+#realmSelector button:disabled{opacity:.35;cursor:default;}
+#tabBar{display:flex;overflow-x:auto;gap:6px;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;}
+#tabBar::-webkit-scrollbar{display:none;}
+.guide-tab{flex:0 0 auto;border:none;border-radius:6px;padding:10px 18px;background:#12192a;color:var(--muted);cursor:pointer;white-space:nowrap;}
+.guide-tab.active{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 0 10px rgba(0,0,0,.25);}
+.theme-solar .guide-tab.active{color:#111;}
+#guideContent{background:#12192a;border:2px solid var(--border);border-radius:10px;padding:18px;min-height:450px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px);}to{opacity:1;transform:translateY(0);}}
+.section-title{color:var(--accent2);font-size:1.55rem;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.section-subtitle{color:var(--accent);font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px;}
+.block-title{margin:22px 0 12px;padding-left:12px;border-left:5px solid var(--accent);color:var(--accent2);font-size:1.15rem;font-weight:700;}
+p{margin-bottom:14px;}
+ul,ol{margin-left:24px;margin-bottom:16px;}
+li{margin-bottom:8px;}
+.guide-divider{height:2px;margin:22px 0;background:var(--accent);border-radius:2px;}
+.guide-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0;}
+.guide-info{background:rgba(56,189,248,.07);border-left:5px solid #38bdf8;border-radius:6px;padding:14px;margin:16px 0;}
+.guide-success{background:rgba(16,185,129,.08);border-left:5px solid var(--success);border-radius:6px;padding:14px;margin:16px 0;}
+.guide-warning{background:rgba(239,68,68,.08);border-left:5px solid var(--warning);border-radius:6px;padding:14px;margin:16px 0;}
+.guide-note{background:rgba(255,204,0,.06);border-left:5px solid var(--accent2);border-radius:6px;padding:14px;margin:16px 0;}
+.guide-quote{margin:16px 0;padding:16px;border-left:5px solid var(--accent);background:var(--surface2);font-style:italic;border-radius:0 8px 8px 0;}
+.table-responsive{width:100%;overflow-x:auto;margin:18px 0;border:1px solid var(--border);border-radius:10px;}
+.guide-table{width:100%;border-collapse:collapse;background:var(--surface2);}
+.guide-table th{background:#12192a;color:var(--accent2);font-size:.75rem;font-weight:700;text-transform:uppercase;padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;}
+.guide-table td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.guide-table tr:last-child td{border-bottom:none;}
+.guide-table tbody tr:hover{background:rgba(255,255,255,.03);}
+.guide-grid{display:grid;gap:14px;margin:18px 0;}
+.guide-two-column{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0;}
+@media(min-width:900px){.guide-two-column{grid-template-columns:1fr 1fr;}}
+.guide-hero{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:18px;margin:18px 0;}
+.hero-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.hero-name{color:var(--accent2);font-size:1.1rem;font-weight:700;}
+.hero-type{color:var(--accent);font-size:.78rem;text-transform:uppercase;font-weight:700;}
+.guide-badge{display:inline-block;padding:4px 9px;border-radius:5px;font-size:.72rem;font-weight:700;}
+.badge-inf{background:#153149;color:#38bdf8;}
+.badge-cav{background:#3b2b10;color:#fb923c;}
+.badge-bow{background:#2a1839;color:#c084fc;}
+#relatedGuides{margin-top:22px;}
+.related-grid{display:grid;gap:10px;}
+.related-guide{display:block;padding:12px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);color:var(--accent);font-weight:700;transition:var(--transition);}
+.related-guide:hover{border-color:var(--accent);transform:translateY(-2px);}
+#guideFooter{margin-top:24px;border-top:2px solid var(--accent);padding:14px;}
+.guide-footer{display:flex;flex-direction:column;gap:5px;color:var(--muted);text-align:center;}
+.center{text-align:center;}
+.right{text-align:right;}
+.bold{font-weight:700;}
+.hidden{display:none!important;}
+.small{font-size:.85rem;}
+@media (max-width:900px){
+    #guideApp{padding:8px;}
+    #guideHeader{padding:14px;}
+    #guideHeader h1{font-size:1.55rem;}
+    #realmSelector{flex-wrap:wrap;}
+    #realmSelector button{min-width:120px;}
+    .guide-tab{padding:10px 14px;font-size:.82rem;}
+    #guideContent{padding:14px;}
+    .section-title{font-size:1.35rem;}
+}
+@media (max-width:600px){
+    #guideHeader{margin-bottom:8px;}
+    #guideHeader h1{font-size:1.25rem;}
+    .guide-card,.guide-info,.guide-success,.guide-warning,.guide-note,.guide-hero{padding:12px;}
+    .guide-table th,.guide-table td{padding:8px;font-size:.82rem;}
+}
+.guide-image{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px;border:1px solid var(--border);}
+.image-caption{margin-top:8px;color:var(--muted);text-align:center;font-size:.82rem;}
+pre{overflow-x:auto;padding:14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin:18px 0;}
+code{font-family:Consolas,monospace;}
+.guide-checklist{list-style:none;padding:0;margin:16px 0;}
+.guide-checklist li{position:relative;padding:8px 0 8px 28px;}
+.guide-checklist li::before{content:"✓";position:absolute;left:8px;color:var(--success);font-weight:700;}
+.guide-card,.guide-info,.guide-success,.guide-warning,.guide-note,.related-guide,.guide-tab,#realmSelector button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.guide-card:hover,.guide-hero:hover{box-shadow:0 4px 12px rgba(0,0,0,.22);}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:#12192a;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+::selection{background:var(--accent);color:#fff;}
+@media print{#realmSelector,#tabBar,#relatedGuides,#guideFooter{display:none!important;}}
+.white{color:#ffffff;}
+.gray{color:var(--muted);}
+.gold{color:#ffcc00;}
+.blue{color:#38bdf8;}
+.purple{color:#c084fc;}
+.green{color:#22c55e;}
+.red{color:#ef4444;}
+.large{font-size:1.2em;}
+.italic{font-style:italic;}
+.uppercase{text-transform:uppercase;}
+/* SERVER & TAB TRANSITIONS */
+#serverTransition{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0;background:radial-gradient(circle at 50% 45%,var(--accent),transparent 65%);}
+#serverTransition.active{animation:serverFlash .6s ease;}
+@keyframes serverFlash{0%{opacity:0;transform:scale(.3);}30%{opacity:.55;transform:scale(1);}100%{opacity:0;transform:scale(1.9);}}
+#guideContent.server-out{animation:serverOut .3s ease forwards;}
+#guideContent.server-in{animation:serverIn .45s cubic-bezier(.2,.8,.2,1);}
+@keyframes serverOut{from{opacity:1;transform:scale(1);filter:blur(0);}to{opacity:0;transform:scale(.9) translateY(12px);filter:blur(10px);}}
+@keyframes serverIn{from{opacity:0;transform:scale(1.06) translateY(-12px);filter:blur(10px);}to{opacity:1;transform:scale(1) translateY(0);filter:blur(0);}}
+#guideContent.tab-out{animation:tabOut .16s ease forwards;}
+#guideContent.tab-in{animation:tabIn .28s cubic-bezier(.4,0,.2,1) backwards;}
+@keyframes tabOut{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(10px);}}
+@keyframes tabIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+
+/* CALCULATOR & SLIDING DRAWER EXTENSION STYLES */
+.calc-utility-bar{background:#0b0f19;border:1px solid #1e293b;border-radius:8px;padding:9px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;}
+.calc-utility-left{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.calc-utility-right{font-size:0.75rem;color:#94a3b8;}
+.cpill{display:inline-block;padding:4px 9px;border-radius:5px;font-size:0.74rem;font-weight:700;}
+.cpill-gold{background:#1e293b;border:1px solid #ffcc00;color:#ffcc00;}
+.cpill-green{background:#143326;border:1px solid #10b981;color:#6ee7b7;}
+.cpill-blue{background:#0f253e;border:1px solid #38bdf8;color:#7dd3fc;}
+.cpill-red{background:#3b1219;border:1px solid #ef4444;color:#fecaca;}
+.cbtn{display:inline-block;background:#2563eb;border:1px solid #3b82f6;color:#fff;border-radius:6px;padding:7px 11px;font-size:0.75rem;font-weight:700;text-transform:uppercase;cursor:pointer;touch-action:manipulation;}
+.cbtn-gold{background:#ffcc00;border-color:#ffcc00;color:#0a0c10;}
+.cbtn-danger{background:#7f1d1d;border-color:#ef4444;color:#fecaca;}
+.cbtn-ghost{background:#161d2b;border-color:#334155;color:#cbd5e1;}
+.cbtn-sm{padding:5px 8px;font-size:0.7rem;}
+.cbtn-block{display:block;width:100%;margin-bottom:6px;text-align:center;}
+.c-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:10px;}
+.c-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;}
+.c-grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px;}
+.c-label{display:block;font-size:0.68rem;color:#94a3b8;text-transform:uppercase;font-weight:700;margin-bottom:3px;}
+.c-input,.c-select,.c-textarea{width:100%;background:#080b12;border:1px solid #334155;border-radius:6px;padding:6px 8px;color:#f8fafc;font-size:0.82rem;min-height:34px;}
+.c-textarea{min-height:76px;font-family:monospace;font-size:0.72rem;}
+.c-mini-select{width:118px;padding:4px 5px;font-size:0.76rem;min-height:30px;background:#080b12;border:1px solid #334155;border-radius:5px;color:#f8fafc;}
+.c-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0;}
+.c-kpi{background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:9px;text-align:center;}
+.c-kpi-lbl{font-size:0.64rem;color:#94a3b8;text-transform:uppercase;font-weight:700;}
+.c-kpi-val{font-size:1.05rem;font-weight:800;color:#ffcc00;font-family:monospace;margin:2px 0;}
+.c-kpi-sub{font-size:0.68rem;color:#64748b;}
+.c-num{text-align:right;font-family:monospace;white-space:nowrap;}
+.c-row-active{background:rgba(255,204,0,0.08)!important;}
+.c-row-prereq{background:rgba(56,189,248,0.06)!important;}
+.c-check-card{background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:10px;display:flex;align-items:flex-start;gap:8px;cursor:pointer;}
+.c-check-card.active{border-color:#ffcc00;background:#1c190e;}
+.c-check-card input[type="checkbox"],.c-check-card input[type="radio"]{margin-top:3px;transform:scale(1.15);cursor:pointer;}
+.c-toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid #ffcc00;color:#ffcc00;padding:9px 16px;border-radius:6px;font-size:0.8rem;font-weight:700;z-index:99999;display:none;}
+.c-drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:9500;}
+.c-drawer{display:none;position:fixed;top:0;left:0;bottom:0;width:360px;max-width:94%;background:#0e131d;border-right:2px solid #ffcc00;z-index:9501;overflow-y:auto;padding:12px;}
+.c-drawer-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;margin-bottom:10px;}
+.c-dsub-nav{display:flex;gap:4px;margin-bottom:10px;}
+.c-dsub-btn{flex:1;background:#161d2b;border:1px solid #283548;border-radius:5px;padding:6px 4px;color:#94a3b8;font-size:0.68rem;font-weight:700;text-transform:uppercase;cursor:pointer;}
+.c-dsub-btn.active{background:#262211;border-color:#ffcc00;color:#ffcc00;}
+.c-dsub-panel{display:none;}
+.c-dsub-panel.active{display:block;}
+.c-confirm-bar{display:none;background:#3b1219;border:1px solid #ef4444;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:0.78rem;color:#fecaca;}
+</style>
+<!-- Developer: Aerith N.A., Discord Contact: the_broken_star -->
+</head>
+<body>
+<div id="serverTransition"></div>
+<div id="guideApp" class="theme-universal">
+    <header id="guideHeader">
+      <h1 id="guideTitle"></h1>
+      <div id="guideSubtitle"></div>
+    </header>
+    <nav id="realmSelector">
+        <button id="realm-universal" type="button">Universal</button>
+        <button id="realm-solar" type="button">Solar</button>
+        <button id="realm-lunar" type="button">Lunar</button>
+    </nav>
+    <nav id="tabBar"></nav>
+    <main id="guideContent" role="main"></main>
+    <section id="relatedGuides"></section>
+    <footer id="guideFooter"></footer>
+</div>
+
+<!-- SLIDING SETTINGS DRAWER (PROFILES, ADMIN LOCK, EXPORT/IMPORT, R2 SYNC) -->
+<div id="c-drawer-backdrop" class="c-drawer-backdrop" onclick="closeCalcDrawer()"></div>
+<div id="c-sliding-drawer" class="c-drawer" onclick="event.stopPropagation()">
+  <div class="c-drawer-hdr">
+    <strong style="color:#ffcc00;font-size:0.9rem;text-transform:uppercase;">&#9881; Storage, Profiles &amp; Sync</strong>
+    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="closeCalcDrawer()">Close &#10005;</button>
+  </div>
+  <div class="c-dsub-nav">
+    <button type="button" class="c-dsub-btn active" id="cdsub-btn-prof" onclick="switchCalcDrawerSub('prof')">Profiles</button>
+    <button type="button" class="c-dsub-btn" id="cdsub-btn-files" onclick="switchCalcDrawerSub('files')">Files (.MD/.TXT)</button>
+    <button type="button" class="c-dsub-btn" id="cdsub-btn-r2" onclick="switchCalcDrawerSub('r2')">Cloud / R2</button>
+  </div>
+
+  <!-- DRAWER SUB 1: PROFILES & ADMIN LOCK -->
+  <div id="cdsub-panel-prof" class="c-dsub-panel active">
+    <div class="guide-card" style="margin-top:0;">
+      <div style="color:#ffcc00;font-weight:700;font-size:0.78rem;text-transform:uppercase;margin-bottom:6px;">Multi-User Profiles &amp; Local Password</div>
+      <div style="margin-bottom:8px;">
+        <label class="c-label" for="c-prof-select">Switch Saved Profile</label>
+        <select id="c-prof-select" class="c-select" onchange="onCalcProfileSelect(this.value)"></select>
+      </div>
+      <div id="c-prof-unlock-box" style="display:none;background:#1e1b10;border:1px solid #ffcc00;padding:8px;border-radius:6px;margin-bottom:8px;">
+        <div style="font-size:0.74rem;color:#ffcc00;font-weight:700;margin-bottom:4px;">&#128274; Password-Protected Profile</div>
+        <input type="password" id="c-prof-unlock-pass" class="c-input" placeholder="Enter profile password..." style="margin-bottom:6px;">
+        <button type="button" class="cbtn cbtn-gold cbtn-sm cbtn-block" onclick="unlockCalcProfile()">Unlock Profile</button>
+      </div>
+      <div style="margin-bottom:8px;">
+        <label class="c-label" for="c-prof-name">Lord / Profile Name</label>
+        <input type="text" id="c-prof-name" class="c-input" placeholder="e.g., Main Citadel">
+      </div>
+      <div style="margin-bottom:8px;">
+        <label style="font-size:0.76rem;color:#cbd5e1;cursor:pointer;">
+          <input type="checkbox" id="c-prof-lock-chk" onchange="toggleCalcProfPassInput()"> Require Password for This Local Profile
+        </label>
+        <input type="password" id="c-prof-pass-inp" class="c-input" placeholder="Set profile password..." style="display:none;margin-top:5px;">
+      </div>
+      <button type="button" class="cbtn cbtn-gold cbtn-sm cbtn-block" onclick="saveCalcProfile()">Save / Update Active Profile</button>
+      <button type="button" class="cbtn cbtn-ghost cbtn-sm cbtn-block" onclick="createNewCalcProfile()">+ Create New Blank Profile</button>
+      <button type="button" class="cbtn cbtn-danger cbtn-sm cbtn-block" onclick="promptDeleteCalcProfile()">Delete Selected Profile</button>
+      <div id="c-del-prof-confirm" class="c-confirm-bar">
+        <div style="margin-bottom:6px;">Delete this saved profile permanently?</div>
+        <button type="button" class="cbtn cbtn-danger cbtn-sm" onclick="confirmDeleteCalcProfile()">Yes, Delete</button>
+        <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="cancelDeleteCalcProfile()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div style="color:#ffcc00;font-weight:700;font-size:0.78rem;text-transform:uppercase;margin-bottom:6px;">Global Admin Safeguard</div>
+      <p style="font-size:0.74rem;color:#94a3b8;margin-bottom:6px;">Protect shared global speed defaults from unauthorized modification.</p>
+      <label style="font-size:0.76rem;color:#cbd5e1;cursor:pointer;display:block;margin-bottom:6px;">
+        <input type="checkbox" id="c-admin-lock-chk" onchange="onCalcAdminToggle()"> Require Admin Password for Global Changes
+      </label>
+      <div id="c-admin-setup-box" style="display:none;margin-bottom:6px;">
+        <input type="password" id="c-admin-pass-inp" class="c-input" placeholder="Set / Enter Admin Password...">
+        <button type="button" class="cbtn cbtn-sm cbtn-block" style="margin-top:5px;" onclick="verifyOrSetCalcAdmin()">Verify / Set Admin Access</button>
+      </div>
+      <div id="c-admin-status-lbl" style="font-size:0.74rem;color:#34d399;font-weight:700;">Global Admin Mode: Open</div>
+    </div>
+  </div>
+
+  <!-- DRAWER SUB 2: FILES (.MD / .TXT) -->
+  <div id="cdsub-panel-files" class="c-dsub-panel">
+    <div class="guide-card" style="margin-top:0;">
+      <div style="color:#ffcc00;font-weight:700;font-size:0.78rem;text-transform:uppercase;margin-bottom:6px;">Export / Import Saved Data</div>
+      <div class="c-grid-2">
+        <button type="button" class="cbtn cbtn-gold cbtn-sm" onclick="downloadCalcBackup('md')">Download .MD</button>
+        <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="downloadCalcBackup('txt')">Download .TXT</button>
+      </div>
+      <div style="margin-bottom:8px;">
+        <label class="c-label" for="c-import-file">Load .MD / .TXT / .JSON Backup</label>
+        <input type="file" id="c-import-file" class="c-input" accept=".md,.txt,.json" onchange="handleCalcFileImport(this)">
+      </div>
+      <div style="margin-bottom:8px;">
+        <label class="c-label" for="c-json-box">Machine-Readable JSON Backup</label>
+        <textarea id="c-json-box" class="c-textarea"></textarea>
+      </div>
+      <div class="c-grid-2">
+        <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="copyCalcJson()">Copy JSON</button>
+        <button type="button" class="cbtn cbtn-sm" onclick="importCalcFromText()">Restore JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER SUB 3: CLOUDFLARE R2 SYNC -->
+  <div id="cdsub-panel-r2" class="c-dsub-panel">
+    <div class="guide-card" style="margin-top:0;">
+      <div style="color:#ffcc00;font-weight:700;font-size:0.78rem;text-transform:uppercase;margin-bottom:6px;">Cloudflare R2 Sync (Zero-Key Worker)</div>
+      <p style="font-size:0.73rem;color:#94a3b8;margin-bottom:8px;">Connect via your Cloudflare Worker endpoint so R2 API secrets remain strictly on Cloudflare's edge.</p>
+      <div style="margin-bottom:6px;">
+        <label class="c-label" for="c-r2-url">Worker URL</label>
+        <input type="text" id="c-r2-url" class="c-input" placeholder="https://koa-sync.your-name.workers.dev" oninput="saveCalcR2Config()">
+      </div>
+      <div class="c-grid-2">
+        <div>
+          <label class="c-label" for="c-r2-user">Username</label>
+          <input type="text" id="c-r2-user" class="c-input" placeholder="Lord Username" oninput="saveCalcR2Config()">
+        </div>
+        <div>
+          <label class="c-label" for="c-r2-pass">Password</label>
+          <input type="password" id="c-r2-pass" class="c-input" placeholder="Password">
+        </div>
+      </div>
+      <div class="c-grid-2">
+        <button type="button" class="cbtn cbtn-gold cbtn-sm" onclick="calcR2Pull()">&#8681; Load R2</button>
+        <button type="button" class="cbtn cbtn-sm" onclick="calcR2Push()">&#8679; Save R2</button>
+      </div>
+      <div id="c-r2-status" style="font-size:0.74rem;color:#cbd5e1;margin-top:4px;">Status: Ready</div>
+    </div>
+  </div>
+</div>
+
+<div id="c-toast" class="c-toast"></div>
+
+<script>
+// ============================================================================
+// 1. ANDROID 5.1 ES5 FILE:// COOKIE SHIM & STORAGE ENGINE
+// ============================================================================
+(function () {
+    if (typeof location !== "undefined" && location.protocol === "file:") {
+        try {
+            Object.defineProperty(document, "cookie", {
+                get: function () {
+                    try { return localStorage.getItem("__koa_bldg_cookies") || ""; } catch (e) { return ""; }
+                },
+                set: function (val) {
+                    try {
+                        var raw = localStorage.getItem("__koa_bldg_cookies") || "";
+                        var existing = raw ? raw.split("; ") : [];
+                        var pair = String(val).split(";")[0];
+                        var key = pair.split("=")[0];
+                        var updated = [];
+                        for (var i = 0; i < existing.length; i++) {
+                            if (existing[i] && existing[i].indexOf(key + "=") !== 0) updated.push(existing[i]);
+                        }
+                        if (val.indexOf("max-age=0") === -1 && val.indexOf("1970") === -1) updated.push(pair);
+                        localStorage.setItem("__koa_bldg_cookies", updated.join("; "));
+                    } catch (e) {}
+                }
+            });
+        } catch (err) {}
+    }
+})();
+
+// ============================================================================
+// 2. COMPLETE 22-BUILDING MASTER DATABASE (LVL 1-50 & SH/TROOPS 50-55)
+// Tuple format: [lv, req1, req2, noble, royal, celestial, food, wood, iron, silver, timeSec]
+// ============================================================================
+const BUILDING_META = [
+    { id: "stronghold", name: "Stronghold", cat: "Core", maxLv: 55, note: "Gates all other buildings; L50–55 uses King's Emblems (6 sub-steps/lv)." },
+    { id: "wall", name: "Wall", cat: "Core", maxLv: 50, note: "Required at SH - 1 for every Stronghold level from L8 to L50." },
+    { id: "university", name: "University", cat: "Core", maxLv: 50, note: "Research hub; required for SH 7, 21, 31, 35, 40, 45, 50." },
+    { id: "barracks", name: "Barracks", cat: "Troops", maxLv: 55, note: "Trains Infantry; L50–55 uses King's Emblems (required before Stables/Range/SH)." },
+    { id: "stables", name: "Stables", cat: "Troops", maxLv: 55, note: "Trains Cavalry; L50–55 uses King's Emblems (upgraded after Barracks)." },
+    { id: "range", name: "Range", cat: "Troops", maxLv: 55, note: "Trains Bowmen; L50–55 uses King's Emblems (must finish full level before next SH)." },
+    { id: "siege_workshop", name: "Siege Workshop", cat: "Troops", maxLv: 50, note: "Trains Siege; shares identical resource/badge curve with Barracks/Stables/Range." },
+    { id: "military_tent", name: "Military Tent (Training Grounds)", cat: "Troops", maxLv: 50, note: "Labelled Training Grounds in prerequisite chains (required for SH 5, 13, 22)." },
+    { id: "hospital", name: "Hospital", cat: "Support", maxLv: 50, note: "Protects wounded troops; required for SH 6, 11, 16, 23." },
+    { id: "storehouse", name: "Storehouse", cat: "Support", maxLv: 50, note: "Protects resources; required for SH 6, 10, 27, 34, 38." },
+    { id: "embassy", name: "Embassy", cat: "Alliance", maxLv: 50, note: "Alliance reinforcement & help cap; required for SH 7, 19, 37 and Hall of War." },
+    { id: "hall_of_war", name: "Hall of War", cat: "Alliance", maxLv: 50, note: "Rally capacity; requires Embassy at equal level (+ Book of War L16–45)." },
+    { id: "dragon_lair", name: "Dragon Lair", cat: "Support", maxLv: 50, note: "Dragon & Emblems; required for SH 9, 12, 18." },
+    { id: "forge", name: "Forge", cat: "Support", maxLv: 50, note: "Equipment, Gemstones & Armory." },
+    { id: "watchtower", name: "Watchtower", cat: "Support", maxLv: 50, note: "Scouting detail & incoming march warnings; requires Farm at equal level (L2–50)." },
+    { id: "wishing_well", name: "Wishing Well", cat: "Economy", maxLv: 50, note: "Free daily resource wishes." },
+    { id: "trading_post", name: "Trading Post", cat: "Alliance", maxLv: 50, note: "Resource trading & tax reduction; requires Embassy at equal level (L2–50)." },
+    { id: "trap_factory", name: "Trap Factory", cat: "Support", maxLv: 50, note: "Wall traps; requires Sawmill at equal level (L2–50) and needed at L14 for SH 15." },
+    { id: "farm", name: "Farm", cat: "Economy", maxLv: 50, note: "Food production; gates Watchtower levels 2–50." },
+    { id: "sawmill", name: "Sawmill", cat: "Economy", maxLv: 50, note: "Wood production; gates Trap Factory levels 2–50." },
+    { id: "iron_mine", name: "Iron Mine", cat: "Economy", maxLv: 50, note: "Iron production; required at L16 for SH 17." },
+    { id: "silver_mine", name: "Silver Mine", cat: "Economy", maxLv: 50, note: "Silver production; unlocks at Stronghold 12." }
+];
+
+const RAW_BUILDING_LEVELS = {
+    stronghold: [
+        [1,"","",0,0,0,0,0,0,0,0],[2,"Hero Council Lvl 1","",0,0,0,0,500,0,0,3],[3,"Barracks Lvl 1","",0,0,0,0,1954,0,0,3],[4,"Range Lvl 3","",0,0,0,0,3000,0,0,10],[5,"Training Ground Lvl 4","Stables Lvl 4",0,0,0,0,4000,0,0,300],
+        [6,"Hospital Lvl 5","Storehouse Lvl 5",0,0,0,0,5000,0,0,451],[7,"University Lvl 6","Embassy Lvl 6",0,0,0,10000,10000,0,0,2255],[8,"Wall Lvl 7","Stables Lvl 7",0,0,0,30000,30000,0,0,10800],[9,"Wall Lvl 8","Dragon Lair Lvl 8",0,0,0,100000,100000,0,0,24000],[10,"Wall Lvl 9","Storehouse Lvl 9",0,0,0,240000,240000,15000,0,55814],
+        [11,"Wall Lvl 10","Hospital Lvl 10",0,0,0,487180,487180,18053,0,73718],[12,"Wall Lvl 11","Dragon Lair Lvl 11",0,0,0,947238,947238,21106,0,89989],[13,"Wall Lvl 12","Training Ground Lvl 12",0,0,0,1920000,1920000,68000,0,109329],[14,"Wall Lvl 13","Range Lvl 13",0,0,0,3020000,3020000,150800,0,133009],[15,"Wall Lvl 14","Trap Factory Lvl 14",0,0,0,4380000,4380000,290000,0,161504],
+        [16,"Wall Lvl 15","Hospital Lvl 15",0,0,0,4567720,4792470,335592,0,178826],[17,"Wall Lvl 16","Iron Mine Lvl 16",0,0,0,4782405,5173649,392528,12730,210585],[18,"Wall Lvl 17","Dragon Lvl 17",0,0,0,5035975,5487468,467402,28377,247674],[19,"Wall Lvl 18","Embassy Lvl 18",0,0,0,5277340,5734398,563063,47444,289684],[20,"Wall Lvl 19","Stables Lvl 19",0,0,0,5546008,5913079,690571,72648,345291],
+        [21,"Wall Lvl 20","University Lvl 20",0,0,0,5870851,6008544,861759,108634,409078],[22,"Wall Lvl 21","Training Ground Lvl 21",0,0,0,6210356,6051111,1087499,150215,470580],[23,"Wall Lvl 22","Hospital Lvl 22",0,0,0,6635564,6093818,1176462,212859,614326],[24,"Wall Lvl 23","Hall of War Lvl 23",0,0,0,7154147,6137068,1223432,290318,713037],[25,"Wall Lvl 24","Range Lvl 24",0,0,0,7740193,6181453,1258497,389440,826794],
+        [26,"Wall Lvl 25","Barracks Lvl 25",0,0,0,8466916,6366950,1282575,517891,1065753],[27,"Wall Lvl 26","Storehouse Lvl 26",0,0,0,11438281,6706382,1442196,723472,1243362],[28,"Wall Lvl 27","Barracks Lvl 27",0,0,0,13772330,7147767,1627196,945210,1448994],[29,"Wall Lvl 28","Siege Workshop Lvl 28",0,0,0,16442493,7694473,1857922,1101793,1854884],[30,"Wall Lvl 29","Range Lvl 29",0,0,0,19735097,8353832,2145750,1294768,2160028],
+        [31,"Wall Lvl 30","University Lvl 30",280,0,0,31460090,9883772,3535884,1890921,2572528],[32,"Wall Lvl 31","Barracks Lvl 31",360,0,0,40298407,12060206,4898980,2414370,3337160],[33,"Wall Lvl 32","Stables Lvl 32",470,0,0,52438949,15138935,6572928,3137791,4222532],[34,"Wall Lvl 33","Storehouse Lvl 33",610,0,0,68653040,21918865,8711960,4106146,5531495],[35,"Wall Lvl 34","University Lvl 34",790,0,0,88683292,30808560,11293293,5303871,7543326],
+        [36,"Wall Lvl 35","Hall Of War Lvl 35",950,0,0,109667696,38585691,13997313,6600334,9051992],[37,"Wall Lvl 36","Embassy Lvl 36",1140,0,0,135571975,48233373,17352660,8210814,10904852],[38,"Wall Lvl 37","Storehouse Lvl 37",1370,0,0,167535137,60208905,21513835,10210752,13129997],[39,"Wall Lvl 38","Barracks Lvl 38",1640,0,0,206958676,75076534,26672116,12693481,15801906],[40,"Wall Lvl 39","University Lvl 39",1970,0,0,255566056,93533847,33064044,15774427,19009960],
+        [41,"Wall Lvl 40","Hall Of War Lvl 40",2100,650,0,308755705,113896352,39736519,19018324,21386208],[42,"Wall Lvl 41","Range Lvl 41",2070,780,0,372939027,138538167,47771640,22929610,23952556],[43,"Wall Lvl 42","Stables Lvl 42",2070,940,0,450386692,168358155,57447354,27645474,26689993],[44,"Wall Lvl 43","Barracks Lvl 43",2070,1130,0,543836716,204441093,69098602,33331300,29564302],[45,"Wall Lvl 44","University Lvl 44",2100,1400,0,656590691,248096365,83128956,40186458,32520736],
+        [46,"Wall Lvl 45","Hall of War Lvl 45",0,700,800,680255314,260839073,85191731,41462297,33691482],[47,"Wall Lvl 46","Range Lvl 46",0,700,1000,704772850,274236270,87305692,42778642,34904376],[48,"Wall Lvl 47","Barracks Lvl 47",0,700,1200,730174039,288321574,89472109,44136778,36160933],[49,"Wall Lvl 48","Stables Lvl 48",0,700,1400,756490729,303130326,91692283,45538033,37462727],[50,"Wall Lvl 49","University Lvl 49",0,700,1600,783755916,318699684,93967550,46983774,38811385]
+    ],
+    wall: [
+        [1,"Stronghold Lvl 1","",0,0,0,0,292,0,0,3],[2,"Stronghold Lvl 2","",0,0,0,0,1500,0,0,7],[3,"Stronghold Lvl 3","",0,0,0,0,2000,0,0,22],[4,"Stronghold Lvl 4","",0,0,0,0,2500,0,0,45],[5,"Stronghold Lvl 5","",0,0,0,0,3000,0,0,90],
+        [6,"Stronghold Lvl 6","",0,0,0,0,7059,0,0,270],[7,"Stronghold Lvl 7","",0,0,0,0,15000,0,0,600],[8,"Stronghold Lvl 8","Hall of War Lvl 8",0,0,0,0,26000,0,0,3000],[9,"Stronghold Lvl 9","",0,0,0,0,50000,1563,0,7850],[10,"Stronghold Lvl 10","",0,0,0,0,107569,3489,0,21168],
+        [11,"Stronghold Lvl 11","",0,0,0,0,186610,6641,0,26460],[12,"Stronghold Lvl 12","Hall of War Lvl 12",0,0,0,0,440798,9792,0,33075],[13,"Stronghold Lvl 13","",0,0,0,0,848523,29793,0,41344],[14,"Stronghold Lvl 14","",0,0,0,0,1688000,84480,0,51680],[15,"Stronghold Lvl 15","",0,0,0,0,3070000,206000,0,64600],
+        [16,"Stronghold Lvl 16","",0,0,0,0,3358825,235316,0,72741],[17,"Stronghold Lvl 17","",0,0,0,0,3622319,275266,8915,87219],[18,"Stronghold Lvl 18","",0,0,0,0,3843391,327718,19845,104213],[19,"Stronghold Lvl 19","",0,0,0,0,4018264,394448,33165,124197],[20,"Stronghold Lvl 20","",0,0,0,0,4138446,482406,50919,150869],
+        [21,"Stronghold Lvl 21","",0,0,0,0,4211596,606578,76056,182218],[22,"Stronghold Lvl 22","",0,0,0,0,4235163,761965,105743,213894],[23,"Stronghold Lvl 23","",0,0,0,0,4258817,822897,149625,280983],[24,"Stronghold Lvl 24","",0,0,0,0,4282761,857198,202987,328156],[25,"Stronghold Lvl 25","",0,0,0,0,4307236,880948,272608,383144],
+        [26,"Stronghold Lvl 26","",0,0,0,0,4472025,898947,362524,497261],[27,"Stronghold Lvl 27","",0,0,0,0,4697422,1009900,505273,579108],[28,"Stronghold Lvl 28","",0,0,0,0,5005766,1096270,662674,674737],[29,"Stronghold Lvl 29","",0,0,0,0,5389848,1204039,773032,864996],[30,"Stronghold Lvl 30","",0,0,0,0,5853671,1507134,908270,1007837],
+        [31,"Stronghold Lvl 31","",0,0,0,0,6457922,1846169,983112,1166600],[32,"Stronghold Lvl 32","",0,0,0,0,7543990,2557874,1255259,1482135],[33,"Stronghold Lvl 33","",0,0,0,0,9191969,3431883,1631373,1845747],[34,"Stronghold Lvl 34","",0,0,0,0,13023541,4548722,2134833,2387759],[35,"Stronghold Lvl 35","",0,0,0,0,18006830,5896498,2757544,3223304],
+        [36,"Stronghold Lvl 36","",0,0,0,0,23899565,6960316,3268180,3867965],[37,"Stronghold Lvl 37","",0,0,0,0,31334966,8217903,3872015,4659702],[38,"Stronghold Lvl 38","",0,0,0,0,40678962,9703391,4585844,5610519],[39,"Stronghold Lvl 39","",0,0,0,0,52377917,11457078,5429414,6752240],[40,"Stronghold Lvl 40","",0,0,0,0,66975858,13526426,6425938,8123059],
+        [41,"Stronghold Lvl 41","",0,0,0,0,81556636,16256120,7747386,9138442],[42,"Stronghold Lvl 42","",0,0,0,0,99201657,19543270,9340704,10235056],[43,"Stronghold Lvl 43","",0,0,0,0,120554561,23501583,11261778,11404777],[44,"Stronghold Lvl 44","Barracks Lvl 44",0,0,0,0,146392115,28268082,13577980,12632985],[45,"Stronghold Lvl 45","",0,0,0,0,177651914,34007868,16370526,13896283],
+        [46,"Stronghold Lvl 46","",0,0,0,0,186776459,34851744,16890257,14396549],[47,"Stronghold Lvl 47","Stables Lvl 47",0,0,0,0,196369658,35716561,17426489,14914825],[48,"Stronghold Lvl 48","Range Lvl 48",0,0,0,0,206455582,36602837,17979744,15451759],[49,"Stronghold Lvl 49","Barracks Lvl 49",0,0,0,0,217059539,37511105,18550565,16008022],[50,"Stronghold Lvl 50","",0,0,0,0,228208135,38441911,19139508,16584311]
+    ],
+    university: [
+        [1,"Stronghold Lvl 2","",0,0,0,0,208,0,0,3],[2,"Stronghold Lvl 2","",0,0,0,1500,2500,0,0,15],[3,"Stronghold Lvl 3","",0,0,0,2000,3000,0,0,30],[4,"Stronghold Lvl 4","",0,0,0,2500,3500,0,0,45],[5,"Stronghold Lvl 5","",0,0,0,3000,4000,0,0,67],
+        [6,"Stronghold Lvl 6","",0,0,0,3500,4500,0,0,270],[7,"Stronghold Lvl 7","",0,0,0,6213,10389,0,0,3000],[8,"Stronghold Lvl 8","",0,0,0,11382,18985,0,0,6914],[9,"Stronghold Lvl 9","",0,0,0,20621,34354,0,0,12907],[10,"Stronghold Lvl 10","",0,0,0,46047,76902,3988,0,24200],
+        [11,"Stronghold Lvl 11","",0,0,0,80340,133475,5493,0,29727],[12,"Stronghold Lvl 12","",0,0,0,189072,314935,6998,0,36409],[13,"Stronghold Lvl 13","",0,0,0,362037,602766,21371,0,44611],[14,"Stronghold Lvl 14","",0,0,0,724000,1208000,60320,0,54649],[15,"Stronghold Lvl 15","",0,0,0,1320000,2190000,146000,0,67003],
+        [16,"Stronghold Lvl 16","",0,0,0,1373351,2400331,168465,0,74480],[17,"Stronghold Lvl 17","",0,0,0,1438410,2590646,196761,6365,88162],[18,"Stronghold Lvl 18","",0,0,0,1505806,2747340,234085,14114,103979],[19,"Stronghold Lvl 19","",0,0,0,1579142,2867199,281836,23799,122303],[20,"Stronghold Lvl 20","",0,0,0,1660481,2960089,344789,36389,146614],
+        [21,"Stronghold Lvl 21","",0,0,0,1758512,3008283,430880,54375,174716],[22,"Stronghold Lvl 22","",0,0,0,1863107,3024941,543749,75008,202286],[23,"Stronghold Lvl 23","",0,0,0,1998001,3041679,588231,106875,264814],[24,"Stronghold Lvl 24","",0,0,0,2146244,3058605,613043,145552,307670],[25,"Stronghold Lvl 25","",0,0,0,2328153,3075891,629249,194720,357727],
+        [26,"Stronghold Lvl 26","",0,0,0,2540075,3183475,641287,258945,461800],[27,"Stronghold Lvl 27","",0,0,0,3421451,3367963,721098,361157,538103],[28,"Stronghold Lvl 28","",0,0,0,4113813,3585525,782960,472091,626850],[29,"Stronghold Lvl 29","",0,0,0,4924805,3847236,860028,550896,803308],[30,"Stronghold Lvl 30","",0,0,0,5920529,4176916,1069044,649317,935962],
+        [31,"Stronghold Lvl 31","",0,0,0,6984641,4607176,1309529,702820,1083402],[32,"Stronghold Lvl 32","",0,0,0,8946888,5381295,1814357,897377,1376435],[33,"Stronghold Lvl 33","",0,0,0,11642281,6556232,2434310,1166258,1714115],[34,"Stronghold Lvl 34","",0,0,0,15242067,9288488,3226509,1526178,2217473],[35,"Stronghold Lvl 35","",0,0,0,19689102,12841924,4182516,1971350,2993430],
+        [36,"Stronghold Lvl 36","",0,0,0,23188546,15317775,4937105,2336401,3592116],[37,"Stronghold Lvl 37","",0,0,0,27300802,18235922,5829139,2768077,4327389],[38,"Stronghold Lvl 38","",0,0,0,32130840,21679611,6882826,3278388,5210396],[39,"Stronghold Lvl 39","",0,0,0,37801628,25745757,8126754,3881450,6270694],[40,"Stronghold Lvl 40","",0,0,0,44457059,30547871,9594586,4593857,7543750],
+        [41,"Stronghold Lvl 41","",0,0,0,53709678,37198202,11530817,5538550,8486719],[42,"Stronghold Lvl 42","",0,0,0,64874704,45246144,13862463,6677601,9505126],[43,"Stronghold Lvl 43","",0,0,0,78347132,54985261,16670179,8050963,10591427],[44,"Range Lvl 44","Stables Lvl 44",0,0,0,94603254,66769839,20051159,9706798,11732043],[45,"Stronghold Lvl 45","",0,0,0,114217400,81027517,24122513,11703168,12905248],
+        [46,"Stronghold Lvl 46","",0,0,0,118333986,85189247,24721093,12074720,13369837],[47,"Stronghold Lvl 47","",0,0,0,122598940,89564731,25334526,12458068,13851151],[48,"Stronghold Lvl 48","",0,0,0,127017610,94164948,25963181,12853587,14349792],[49,"Stronghold Lvl 49","Stables Lvl 49",0,0,0,131595536,99001442,26607435,13261662,14866385],[50,"Stronghold Lvl 50","",0,0,0,136338459,104086347,27267676,13682693,15401575]
+    ],
+    barracks: [
+        [1,"Stronghold Lvl 1","",0,0,0,0,2000,0,0,5],[2,"Stronghold Lvl 2","",0,0,0,0,500,0,0,10],[3,"Stronghold Lvl 3","",0,0,0,0,1000,0,0,30],[4,"Stronghold Lvl 4","",0,0,0,0,1500,0,0,50],[5,"Stronghold Lvl 5","",0,0,0,0,2000,0,0,52],
+        [6,"Stronghold Lvl 6","",0,0,0,0,3000,0,0,114],[7,"Stronghold Lvl 7","",0,0,0,4000,6213,0,0,1800],[8,"Stronghold Lvl 8","",0,0,0,7000,11382,0,0,4200],[9,"Stronghold Lvl 9","",0,0,0,12000,20000,0,0,7746],[10,"Stronghold Lvl 10","",0,0,0,27647,46047,3400,0,14523],
+        [11,"Stronghold Lvl 11","",0,0,0,48034,80340,3297,0,17813],[12,"Stronghold Lvl 12","",0,0,0,113665,189072,4203,0,21860],[13,"Stronghold Lvl 13","",0,0,0,217474,362037,12823,0,26777],[14,"Stronghold Lvl 14","",0,0,0,434400,724000,36320,0,32789],[15,"Stronghold Lvl 15","",0,0,0,789000,1320000,87600,0,40154],
+        [16,"Stronghold Lvl 16","",0,0,0,827046,1441837,100544,0,44738],[17,"Stronghold Lvl 17","",0,0,0,866734,1551330,118255,3837,52963],[18,"Stronghold Lvl 18","",0,0,0,902487,1651288,140451,8476,62368],[19,"Stronghold Lvl 19","",0,0,0,945862,1723110,169223,14203,73347],[20,"Stronghold Lvl 20","",0,0,0,996289,1774634,207171,21860,87969],
+        [21,"Stronghold Lvl 21","",0,0,0,1056205,1804970,258528,32579,104857],[22,"Stronghold Lvl 22","",0,0,0,1119229,1815943,325534,44966,121408],[23,"Stronghold Lvl 23","",0,0,0,1195135,1826944,353564,63858,158771],[24,"Stronghold Lvl 24","",0,0,0,1286256,1838095,368887,87331,184551],[25,"Stronghold Lvl 25","",0,0,0,1401767,1849491,377549,116832,214813],
+        [26,"Stronghold Lvl 26","",0,0,0,1532109,1910085,385536,155367,277418],[27,"Stronghold Lvl 27","",0,0,0,2056884,2011915,434112,217042,323008],[28,"Stronghold Lvl 28","",0,0,0,2468288,2139674,470582,283049,376110],[29,"Stronghold Lvl 29","",0,0,0,2954883,2304625,516017,330538,481984],[30,"Stronghold Lvl 30","",0,0,0,3550903,2515132,641171,390363,561525],
+        [31,"Stronghold Lvl 31","",110,0,0,5657809,2966444,1060765,568950,668621],[32,"Stronghold Lvl 32","",140,0,0,7247300,3612973,1469694,726448,867227],[33,"Stronghold Lvl 33","",190,0,0,9430665,4529760,1971878,944114,1097186],[34,"Stronghold Lvl 34","",240,0,0,12346621,6552725,2613588,1235478,1437184],[35,"Stronghold Lvl 35","",320,0,0,15948878,9204384,3387988,1595855,1959760],
+        [36,"Stronghold Lvl 36","",380,0,0,18971389,11088727,4039225,1910286,2351712],[37,"Stronghold Lvl 37","",460,0,0,22559134,13333222,4816721,2285866,2833086],[38,"Stronghold Lvl 38","",550,0,0,26815782,16009592,5744276,2734352,3411180],[39,"Stronghold Lvl 39","",660,0,0,31863999,19202414,6850259,3269711,4105343],[40,"Stronghold Lvl 40","",790,0,0,37848780,23011900,8168410,3908538,4938796],
+        [41,"Stronghold Lvl 41","",830,210,0,45726051,28021636,9816832,4712301,5556146],[42,"Stronghold Lvl 42","",830,250,0,55231462,34084200,11801893,5681427,6222884],[43,"Stronghold Lvl 43","",830,300,0,66701294,41420737,14192259,6849908,6934070],[44,"Stronghold Lvl 44","",830,360,0,80541039,50298132,17070677,8258724,7680817],[45,"Stronghold Lvl 45","",830,430,0,97239658,61038530,20536850,9957274,8448898],
+        [46,"Stronghold Lvl 46","",0,500,250,100744337,64173587,21046455,10273398,8753058],[47,"Stronghold Lvl 47","",0,500,300,104375331,67469666,21568705,10599557,9068168],[48,"Stronghold Lvl 48","",0,500,350,108137192,70935038,22103914,10936072,9394622],[49,"Stronghold Lvl 49","",0,500,400,112034637,74578399,22652405,11283271,9732829],[50,"Stronghold Lvl 50","",0,500,500,116072552,78408889,23214505,11641492,10083211]
+    ],
+    stables: [
+        [1,"Stronghold Lvl 1","",0,0,0,0,0,0,0,4],[2,"Stronghold Lvl 2","",0,0,0,0,500,0,0,7],[3,"Stronghold Lvl 3","",0,0,0,0,1000,0,0,22],[4,"Stronghold Lvl 4","",0,0,0,0,1500,0,0,37],[5,"Stronghold Lvl 5","",0,0,0,0,3000,0,0,120],
+        [6,"Stronghold Lvl 6","",0,0,0,0,4000,0,0,660],[7,"Stronghold Lvl 7","",0,0,0,0,6000,0,0,1141],[8,"Stronghold Lvl 8","",0,0,0,0,10000,0,0,4155],[9,"Stronghold Lvl 9","",0,0,0,0,20621,0,0,7746],[10,"Stronghold Lvl 10","",0,0,0,27647,46047,2391,0,14523],
+        [11,"Stronghold Lvl 11","",0,0,0,48034,80340,3297,0,17813],[12,"Stronghold Lvl 12","",0,0,0,113665,189072,4203,0,21860],[13,"Stronghold Lvl 13","",0,0,0,217474,362037,12823,0,26777],[14,"Stronghold Lvl 14","",0,0,0,434400,724000,36320,0,32789],[15,"Stronghold Lvl 15","",0,0,0,789000,1320000,87600,0,40154],
+        [16,"Stronghold Lvl 16","",0,0,0,827046,1441837,100544,0,44738],[17,"Stronghold Lvl 17","",0,0,0,866734,1551330,118255,3837,52963],[18,"Stronghold Lvl 18","",0,0,0,902487,1651288,140451,8476,62368],[19,"Stronghold Lvl 19","",0,0,0,945862,1723110,169223,14203,73347],[20,"Stronghold Lvl 20","",0,0,0,996289,1774634,207171,21860,87969],
+        [21,"Stronghold Lvl 21","",0,0,0,1056205,1804970,258528,32579,104857],[22,"Stronghold Lvl 22","",0,0,0,1119229,1815943,325534,44966,121408],[23,"Stronghold Lvl 23","",0,0,0,1195135,1826944,353564,63858,158771],[24,"Stronghold Lvl 24","",0,0,0,1286256,1838095,368887,87331,184551],[25,"Stronghold Lvl 25","",0,0,0,1401767,1849491,377549,116832,214813],
+        [26,"Stronghold Lvl 26","",0,0,0,1532109,1910085,385536,155367,277418],[27,"Stronghold Lvl 27","",0,0,0,2056884,2011915,434112,217042,323008],[28,"Stronghold Lvl 28","",0,0,0,2468288,2139674,470582,283049,376110],[29,"Stronghold Lvl 29","",0,0,0,2954883,2304625,516017,330538,481984],[30,"Stronghold Lvl 30","",0,0,0,3550903,2515132,641171,390363,561525],
+        [31,"Stronghold Lvl 31","",110,0,0,5657809,2966444,1060765,568950,668621],[32,"Stronghold Lvl 32","",140,0,0,7247300,3612973,1469694,726448,867227],[33,"Stronghold Lvl 33","",190,0,0,9430665,4529760,1971878,944114,1097186],[34,"Stronghold Lvl 34","",240,0,0,12346621,6552725,2613588,1235478,1437184],[35,"Stronghold Lvl 35","",320,0,0,15948878,9204384,3387988,1595855,1959760],
+        [36,"Stronghold Lvl 36","",380,0,0,18971389,11088727,4039225,1910286,2351712],[37,"Stronghold Lvl 37","",460,0,0,22559134,13333222,4816721,2285866,2833086],[38,"Stronghold Lvl 38","",550,0,0,26815782,16009592,5744276,2734352,3411180],[39,"Stronghold Lvl 39","",660,0,0,31863999,19202414,6850259,3269711,4105343],[40,"Stronghold Lvl 40","",790,0,0,37848780,23011900,8168410,3908538,4938796],
+        [41,"Stronghold Lvl 41","",830,210,0,45726051,28021636,9816832,4712301,5556146],[42,"Stronghold Lvl 42","",830,250,0,55231462,34084200,11801893,5681427,6222884],[43,"Stronghold Lvl 43","",830,300,0,66701294,41420737,14192259,6849908,6934070],[44,"Stronghold Lvl 44","",830,360,0,80541039,50298132,17070677,8258724,7680817],[45,"Stronghold Lvl 45","",830,430,0,97239658,61038530,20536850,9957274,8448898],
+        [46,"Stronghold Lvl 46","",0,500,250,100744337,64173587,21046455,10273398,8753058],[47,"Stronghold Lvl 47","",0,500,300,104375331,67469666,21568705,10599557,9068168],[48,"Stronghold Lvl 48","",0,500,350,108137192,70935038,22103914,10936072,9394622],[49,"Stronghold Lvl 49","",0,500,400,112034637,74578399,22652405,11283271,9732829],[50,"Stronghold Lvl 50","",0,500,500,116072552,78408889,23214505,11641492,10083211]
+    ],
+    range: [
+        [1,"Stronghold Lvl 2","",0,0,0,0,0,0,0,4],[2,"Stronghold Lvl 3","",0,0,0,0,500,0,0,7],[3,"Stronghold Lvl 3","",0,0,0,0,1000,0,0,22],[4,"Stronghold Lvl 4","",0,0,0,0,600,0,0,56],[5,"Stronghold Lvl 5","",0,0,0,0,2000,0,0,131],
+        [6,"Stronghold Lvl 6","",0,0,0,0,3021,0,0,550],[7,"Stronghold Lvl 7","",0,0,0,0,6213,0,0,1353],[8,"Stronghold Lvl 8","",0,0,0,0,11000,0,0,4155],[9,"Stronghold Lvl 9","",0,0,0,0,20621,0,0,7746],[10,"Stronghold Lvl 10","",0,0,0,27647,46047,2391,0,14523],
+        [11,"Stronghold Lvl 11","",0,0,0,48034,80340,3297,0,17813],[12,"Stronghold Lvl 12","",0,0,0,113665,189072,4203,0,21860],[13,"Stronghold Lvl 13","",0,0,0,217474,362037,12823,0,26777],[14,"Stronghold Lvl 14","",0,0,0,434400,724000,36320,0,32789],[15,"Stronghold Lvl 15","",0,0,0,789000,1320000,87600,0,40154],
+        [16,"Stronghold Lvl 16","",0,0,0,827046,1441837,100544,0,44738],[17,"Stronghold Lvl 17","",0,0,0,866734,1551330,118255,3837,52963],[18,"Stronghold Lvl 18","",0,0,0,902487,1651288,140451,8476,62368],[19,"Stronghold Lvl 19","",0,0,0,945862,1723110,169223,14203,73347],[20,"Stronghold Lvl 20","",0,0,0,996289,1774634,207171,21860,87969],
+        [21,"Stronghold Lvl 21","",0,0,0,1056205,1804970,258528,32579,104857],[22,"Stronghold Lvl 22","",0,0,0,1119229,1815943,325534,44966,121408],[23,"Stronghold Lvl 23","",0,0,0,1195135,1826944,353564,63858,158771],[24,"Stronghold Lvl 24","",0,0,0,1286256,1838095,368887,87331,184551],[25,"Stronghold Lvl 25","",0,0,0,1401767,1849491,377549,116832,214813],
+        [26,"Stronghold Lvl 26","",0,0,0,1532109,1910085,385536,155367,277418],[27,"Stronghold Lvl 27","",0,0,0,2056884,2011915,434112,217042,323008],[28,"Stronghold Lvl 28","",0,0,0,2468288,2139674,470582,283049,376110],[29,"Stronghold Lvl 29","",0,0,0,2954883,2304625,516017,330538,481984],[30,"Stronghold Lvl 30","",0,0,0,3550903,2515132,641171,390363,561525],
+        [31,"Stronghold Lvl 31","",110,0,0,5657809,2966444,1060765,568950,668621],[32,"Stronghold Lvl 32","",140,0,0,7247300,3612973,1469694,726448,867227],[33,"Stronghold Lvl 33","",190,0,0,9430665,4529760,1971878,944114,1097186],[34,"Stronghold Lvl 34","",240,0,0,12346621,6552725,2613588,1235478,1437184],[35,"Stronghold Lvl 35","",320,0,0,15948878,9204384,3387988,1595855,1959760],
+        [36,"Stronghold Lvl 36","",380,0,0,18971389,11088727,4039225,1910286,2351712],[37,"Stronghold Lvl 37","",460,0,0,22559134,13333222,4816721,2285866,2833086],[38,"Stronghold Lvl 38","",550,0,0,26815782,16009592,5744276,2734352,3411180],[39,"Stronghold Lvl 39","",660,0,0,31863999,19202414,6850259,3269711,4105343],[40,"Stronghold Lvl 40","",790,0,0,37848780,23011900,8168410,3908538,4938796],
+        [41,"Stronghold Lvl 41","",830,210,0,45726051,28021636,9816832,4712301,5556146],[42,"Stronghold Lvl 42","",830,250,0,55231462,34084200,11801893,5681427,6222884],[43,"Stronghold Lvl 43","",830,300,0,66701294,41420737,14192259,6849908,6934070],[44,"Stronghold Lvl 44","",830,360,0,80541039,50298132,17070677,8258724,7680817],[45,"Stronghold Lvl 45","",830,430,0,97239658,61038530,20536850,9957274,8448898],
+        [46,"Stronghold Lvl 46","",0,500,250,100744337,64173587,21046455,10273398,8753058],[47,"Stronghold Lvl 47","",0,500,300,104375331,67469666,21568705,10599557,9068168],[48,"Stronghold Lvl 48","",0,500,350,108137192,70935038,22103914,10936072,9394622],[49,"Stronghold Lvl 49","",0,500,400,112034637,74578399,22652405,11283271,9732829],[50,"Stronghold Lvl 50","",0,500,500,116072552,78408889,23214505,11641492,10083211]
+    ],
+    siege_workshop: [
+        [1,"Stronghold Lvl 5","",0,0,0,0,0,0,0,4],[2,"Stronghold Lvl 5","",0,0,0,0,1000,0,0,10],[3,"Stronghold Lvl 5","",0,0,0,0,1500,0,0,30],[4,"Stronghold Lvl 5","",0,0,0,0,2000,0,0,60],[5,"Stronghold Lvl 5","",0,0,0,0,3000,0,0,140],
+        [6,"Stronghold Lvl 6","",0,0,0,0,4000,0,0,550],[7,"Stronghold Lvl 7","",0,0,0,0,6000,0,0,1800],[8,"Stronghold Lvl 8","",0,0,0,0,10000,0,0,4155],[9,"Stronghold Lvl 9","",0,0,0,0,20621,0,0,7746],[10,"Stronghold Lvl 10","",0,0,0,27647,46047,2391,0,14523],
+        [11,"Stronghold Lvl 11","",0,0,0,48034,80340,3297,0,17813],[12,"Stronghold Lvl 12","",0,0,0,113665,189072,4203,0,21860],[13,"Stronghold Lvl 13","",0,0,0,217474,362037,12823,0,26777],[14,"Stronghold Lvl 14","",0,0,0,434400,724000,36320,0,32789],[15,"Stronghold Lvl 15","",0,0,0,789000,1320000,87600,0,40154],
+        [16,"Stronghold Lvl 16","",0,0,0,827046,1441837,100544,0,44738],[17,"Stronghold Lvl 17","",0,0,0,866734,1551330,118255,3837,52963],[18,"Stronghold Lvl 18","",0,0,0,902487,1651288,140451,8476,62368],[19,"Stronghold Lvl 19","",0,0,0,945862,1723110,169223,14203,73347],[20,"Stronghold Lvl 20","",0,0,0,996289,1774634,207171,21860,87969],
+        [21,"Stronghold Lvl 21","",0,0,0,1056205,1804970,258528,32579,104857],[22,"Stronghold Lvl 22","",0,0,0,1119229,1815943,325534,44966,121408],[23,"Stronghold Lvl 23","",0,0,0,1195135,1826944,353564,63858,158771],[24,"Stronghold Lvl 24","",0,0,0,1286256,1838095,368887,87331,184551],[25,"Stronghold Lvl 25","",0,0,0,1401767,1849491,377549,116832,214813],
+        [26,"Stronghold Lvl 26","",0,0,0,1532109,1910085,385536,155367,277418],[27,"Stronghold Lvl 27","",0,0,0,2056884,2011915,434112,217042,323008],[28,"Stronghold Lvl 28","",0,0,0,2468288,2139674,470582,283049,376110],[29,"Stronghold Lvl 29","",0,0,0,2954883,2304625,516017,330538,481984],[30,"Stronghold Lvl 30","",0,0,0,3550903,2515132,641171,390363,561525],
+        [31,"Stronghold Lvl 31","",110,0,0,5657809,2966444,1060765,568950,668621],[32,"Stronghold Lvl 32","",140,0,0,7247300,3612973,1469694,726448,867227],[33,"Stronghold Lvl 33","",190,0,0,9430665,4529760,1971878,944114,1097186],[34,"Stronghold Lvl 34","",240,0,0,12346621,6552725,2613588,1235478,1437184],[35,"Stronghold Lvl 35","",320,0,0,15948878,9204384,3387988,1595855,1959760],
+        [36,"Stronghold Lvl 36","",380,0,0,18971389,11088727,4039225,1910286,2351712],[37,"Stronghold Lvl 37","",460,0,0,22559134,13333222,4816721,2285866,2833086],[38,"Stronghold Lvl 38","",550,0,0,26815782,16009592,5744276,2734352,3411180],[39,"Stronghold Lvl 39","",660,0,0,31863999,19202414,6850259,3269711,4105343],[40,"Stronghold Lvl 40","",790,0,0,37848780,23011900,8168410,3908538,4938796],
+        [41,"Stronghold Lvl 41","",830,210,0,45726051,28021636,9816832,4712301,5556146],[42,"Stronghold Lvl 42","",830,250,0,55231462,34084200,11801893,5681427,6222884],[43,"Stronghold Lvl 43","",830,300,0,66701294,41420737,14192259,6849908,6934070],[44,"Stronghold Lvl 44","",830,360,0,80541039,50298132,17070677,8258724,7680817],[45,"Stronghold Lvl 45","",830,430,0,97239658,61038530,20536850,9957274,8448898],
+        [46,"Stronghold Lvl 46","",0,500,250,100744337,64173587,21046455,10273398,8753058],[47,"Stronghold Lvl 47","",0,500,300,104375331,67469666,21568705,10599557,9068168],[48,"Stronghold Lvl 48","",0,500,350,108137192,70935038,22103914,10936072,9394622],[49,"Stronghold Lvl 49","",0,500,400,112034637,74578399,22652405,11283271,9732829],[50,"Stronghold Lvl 50","",0,500,500,116072552,78408889,23214505,11641492,10083211]
+    ],
+    military_tent: [
+        [1,"Stronghold Lvl 3","",0,0,0,0,0,0,0,0],[2,"Stronghold Lvl 3","",0,0,0,0,1000,0,0,3],[3,"Stronghold Lvl 3","",0,0,0,0,1200,0,0,5],[4,"Stronghold Lvl 4","",0,0,0,0,1500,0,0,10],[5,"Stronghold Lvl 5","",0,0,0,0,3000,0,0,131],
+        [6,"Stronghold Lvl 6","",0,0,0,0,4028,0,0,550],[7,"Stronghold Lvl 7","",0,0,0,0,8000,0,0,1800],[8,"Stronghold Lvl 8","",0,0,0,0,15172,0,0,4000],[9,"Stronghold Lvl 9","",0,0,0,0,27552,0,0,4838],[10,"Stronghold Lvl 10","",0,0,0,0,60000,1996,0,9072],
+        [11,"Stronghold Lvl 11","",0,0,0,0,106612,3816,0,12474],[12,"Stronghold Lvl 12","",0,0,0,0,252836,5636,0,17010],[13,"Stronghold Lvl 13","",0,0,0,0,482716,17048,0,23034],[14,"Stronghold Lvl 14","",0,0,0,0,966400,48256,0,31008],[15,"Stronghold Lvl 15","",0,0,0,0,1752000,116800,0,41529],
+        [16,"Stronghold Lvl 16","",0,0,0,0,1916988,134237,0,46762],[17,"Stronghold Lvl 17","",0,0,0,0,2069460,157011,5092,56070],[18,"Stronghold Lvl 18","",0,0,0,0,2194987,186961,11351,66994],[19,"Stronghold Lvl 19","",0,0,0,0,2293759,225225,18978,79841],[20,"Stronghold Lvl 20","",0,0,0,0,2365232,276228,29059,96987],
+        [21,"Stronghold Lvl 21","",0,0,0,0,2403418,344704,43454,117140],[22,"Stronghold Lvl 22","",0,0,0,0,2420444,435000,60086,137503],[23,"Stronghold Lvl 23","",0,0,0,0,2437527,470585,85144,180632],[24,"Stronghold Lvl 24","",0,0,0,0,2454827,489373,116127,210957],[25,"Stronghold Lvl 25","",0,0,0,0,2472581,503399,155776,246306],
+        [26,"Stronghold Lvl 26","",0,0,0,0,2546780,513030,207156,319668],[27,"Stronghold Lvl 27","",0,0,0,0,2682553,576878,289389,372284],[28,"Stronghold Lvl 28","",0,0,0,0,2859107,626338,378084,433759],[29,"Stronghold Lvl 29","",0,0,0,0,3077789,688022,440717,556069],[30,"Stronghold Lvl 30","",0,0,0,0,3341533,858300,517907,647895],
+        [31,"Stronghold Lvl 31","",0,0,0,0,3685741,1051378,560583,749957],[32,"Stronghold Lvl 32","",0,0,0,0,4305036,1456688,715765,952801],[33,"Stronghold Lvl 33","",0,0,0,0,5244985,1954428,930230,1186552],[34,"Stronghold Lvl 34","",0,0,0,0,7430790,2590459,1217309,1534990],[35,"Stronghold Lvl 35","",0,0,0,0,10273539,3358006,1572387,2072126],
+        [36,"Stronghold Lvl 36","",0,0,0,0,12376762,4003479,1882194,2486552],[37,"Stronghold Lvl 37","",0,0,0,0,14881972,4774095,2252250,2995526],[38,"Stronghold Lvl 38","",0,0,0,0,17869221,5693441,2694139,3606765],[39,"Stronghold Lvl 39","",0,0,0,0,21432911,6789637,3221625,4340729],[40,"Stronghold Lvl 40","",0,0,0,0,25684896,8096123,3851057,5221970],
+        [41,"Stronghold Lvl 41","",0,0,0,0,31276549,9729956,4642998,5874716],[42,"Stronghold Lvl 42","",0,0,0,0,38043323,11697450,5597872,6579682],[43,"Stronghold Lvl 43","",0,0,0,0,46232049,14066663,6749168,7331645],[44,"Stronghold Lvl 44","",0,0,0,0,56140615,16919607,8137264,8121207],[45,"Stronghold Lvl 45","",0,0,0,0,68128585,20355102,9810832,8933328],
+        [46,"Stronghold Lvl 46","",0,0,0,0,71627801,20860197,10122306,9254928],[47,"Stronghold Lvl 47","",0,0,0,0,75306743,21377826,10443669,9588105],[48,"Stronghold Lvl 48","",0,0,0,0,79174642,21908299,10775234,9933277],[49,"Stronghold Lvl 49","",0,0,0,0,83241205,22451935,11117326,10290875],[50,"Stronghold Lvl 50","",0,0,0,0,87516634,23009061,11470279,10661346]
+    ],
+    hospital: [
+        [1,"Stronghold Lvl 2","",0,0,0,0,0,0,0,0],[2,"Stronghold Lvl 2","",0,0,0,0,1000,0,0,10],[3,"Stronghold Lvl 3","",0,0,0,0,1500,0,0,15],[4,"Stronghold Lvl 4","",0,0,0,0,2000,0,0,20],[5,"Stronghold Lvl 5","",0,0,0,0,3000,0,0,29],
+        [6,"Stronghold Lvl 6","",0,0,0,0,5000,0,0,90],[7,"Stronghold Lvl 7","",0,0,0,0,7000,0,0,181],[8,"Stronghold Lvl 8","",0,0,0,0,10000,0,0,360],[9,"Stronghold Lvl 9","",0,0,0,0,19272,0,0,900],[10,"Stronghold Lvl 10","",0,0,0,0,43028,1396,0,6350],
+        [11,"Stronghold Lvl 11","",0,0,0,0,74644,2660,0,8731],[12,"Stronghold Lvl 12","",0,0,0,0,176320,3920,0,11907],[13,"Stronghold Lvl 13","",0,0,0,0,339412,11920,0,16124],[14,"Stronghold Lvl 14","",0,0,0,0,675200,33792,0,21705],[15,"Stronghold Lvl 15","",0,0,0,0,1228000,82400,0,29070],
+        [16,"Stronghold Lvl 16","",0,0,0,0,1343530,94126,0,32734],[17,"Stronghold Lvl 17","",0,0,0,0,1448927,110106,3566,39248],[18,"Stronghold Lvl 18","",0,0,0,0,1537356,131087,7938,46896],[19,"Stronghold Lvl 19","",0,0,0,0,1607306,157779,13266,55888],[20,"Stronghold Lvl 20","",0,0,0,0,1655378,192962,20368,67891],
+        [21,"Stronghold Lvl 21","",0,0,0,0,1684639,242631,30422,81998],[22,"Stronghold Lvl 22","",0,0,0,0,1694066,304786,42297,96252],[23,"Stronghold Lvl 23","",0,0,0,0,1703527,329159,59850,126442],[24,"Stronghold Lvl 24","",0,0,0,0,1713105,342879,81195,147670],[25,"Stronghold Lvl 25","",0,0,0,0,1722895,352379,109043,172414],
+        [26,"Stronghold Lvl 26","",0,0,0,0,1788810,359579,145009,223767],[27,"Stronghold Lvl 27","",0,0,0,0,1878969,403960,202109,260598],[28,"Stronghold Lvl 28","",0,0,0,0,2002306,438508,265070,303631],[29,"Stronghold Lvl 29","",0,0,0,0,2155939,481616,309213,389248],[30,"Stronghold Lvl 30","",0,0,0,0,2341468,602854,363308,453527],
+        [31,"Stronghold Lvl 31","",0,0,0,0,2583169,738468,393245,524970],[32,"Stronghold Lvl 32","",0,0,0,0,3017596,1023150,502104,666961],[33,"Stronghold Lvl 33","",0,0,0,0,3676788,1372753,652549,830587],[34,"Stronghold Lvl 34","",0,0,0,0,5209416,1819489,853933,1074494],[35,"Stronghold Lvl 35","",0,0,0,0,7202732,2358599,1103017,1450489],
+        [36,"Stronghold Lvl 36","",0,0,0,0,8677292,2811968,1320345,1740588],[37,"Stronghold Lvl 37","",0,0,0,0,10433683,3353233,1579936,2096869],[38,"Stronghold Lvl 38","",0,0,0,0,12528029,3998965,1889919,2524736],[39,"Stronghold Lvl 39","",0,0,0,0,15026515,4768911,2259947,3038511],[40,"Stronghold Lvl 40","",0,0,0,0,18007562,5686562,2701488,3655379],
+        [41,"Stronghold Lvl 41","",0,0,0,0,21927844,6834136,3257028,4112302],[42,"Stronghold Lvl 42","",0,0,0,0,26671998,8216066,3926864,4605777],[43,"Stronghold Lvl 43","",0,0,0,0,32413075,9880156,4734488,5132152],[44,"Stronghold Lvl 44","",0,0,0,0,39359925,11884008,5708225,5684845],[45,"Stronghold Lvl 45","",0,0,0,0,47764632,14297036,6882218,6253330],
+        [46,"Stronghold Lvl 46","",0,0,0,0,50217915,14651805,7100715,6478450],[47,"Stronghold Lvl 47","",0,0,0,0,52797204,15015377,7326148,6711674],[48,"Stronghold Lvl 48","",0,0,0,0,55508970,15387970,7558739,6953294],[49,"Stronghold Lvl 49","",0,0,0,0,58360018,15769810,7798714,7203613],[50,"Stronghold Lvl 50","",0,0,0,0,61357501,16161124,8046308,7462943]
+    ],
+    storehouse: [
+        [1,"Stronghold Lvl 2","",0,0,0,0,0,0,0,0],[2,"Stronghold Lvl 2","",0,0,0,0,1000,0,0,20],[3,"Stronghold Lvl 3","",0,0,0,0,1500,0,0,29],[4,"Stronghold Lvl 4","",0,0,0,0,2000,0,0,40],[5,"Stronghold Lvl 5","",0,0,0,0,4000,0,0,150],
+        [6,"Stronghold Lvl 6","",0,0,0,0,6000,0,0,360],[7,"Stronghold Lvl 7","",0,0,0,0,9320,0,0,600],[8,"Stronghold Lvl 8","",0,0,0,0,17073,0,0,2400],[9,"Stronghold Lvl 9","",0,0,0,0,30000,0,0,7258],[10,"Stronghold Lvl 10","",0,0,0,0,69354,2250,0,13608],
+        [11,"Stronghold Lvl 11","",0,0,0,0,120297,4274,0,17010],[12,"Stronghold Lvl 12","",0,0,0,0,283331,6299,0,21262],[13,"Stronghold Lvl 13","",0,0,0,0,542427,19234,0,26578],[14,"Stronghold Lvl 14","",0,0,0,0,1088000,54400,0,33223],[15,"Stronghold Lvl 15","",0,0,0,0,1980000,131400,0,41529],
+        [16,"Stronghold Lvl 16","",0,0,0,0,2162756,151083,0,46762],[17,"Stronghold Lvl 17","",0,0,0,0,2330817,176886,5733,56070],[18,"Stronghold Lvl 18","",0,0,0,0,2473327,210292,12705,66994],[19,"Stronghold Lvl 19","",0,0,0,0,2581177,253835,21342,79841],[20,"Stronghold Lvl 20","",0,0,0,0,2661951,310508,32724,96987],
+        [21,"Stronghold Lvl 21","",0,0,0,0,2711466,387792,48926,117140],[22,"Stronghold Lvl 22","",0,0,0,0,2725723,490090,67498,137503],[23,"Stronghold Lvl 23","",0,0,0,0,2740039,528782,96187,180632],[24,"Stronghold Lvl 24","",0,0,0,0,2754510,552004,130604,210957],[25,"Stronghold Lvl 25","",0,0,0,0,2769291,566324,175248,246306],
+        [26,"Stronghold Lvl 26","",0,0,0,0,2865128,578304,233051,319668],[27,"Stronghold Lvl 27","",0,0,0,0,3042984,650260,325273,372284],[28,"Stronghold Lvl 28","",0,0,0,0,3213003,705369,424831,433759],[29,"Stronghold Lvl 29","",0,0,0,0,3456937,774025,497584,556069],[30,"Stronghold Lvl 30","",0,0,0,0,3757727,961756,583612,647895],
+        [31,"Stronghold Lvl 31","",0,0,0,0,4147771,1178106,631702,749957],[32,"Stronghold Lvl 32","",0,0,0,0,4846982,1632271,806571,952801],[33,"Stronghold Lvl 33","",0,0,0,0,5907231,2190006,1048244,1186552],[34,"Stronghold Lvl 34","",0,0,0,0,8371106,2902702,1371743,1534990],[35,"Stronghold Lvl 35","",0,0,0,0,11575819,3762765,1771868,2072126],
+        [36,"Stronghold Lvl 36","",0,0,0,0,13945648,4486042,2120980,2486552],[37,"Stronghold Lvl 37","",0,0,0,0,16768419,5349544,2537984,2995526],[38,"Stronghold Lvl 38","",0,0,0,0,20134334,6379705,3035935,3606765],[39,"Stronghold Lvl 39","",0,0,0,0,24149761,7608032,3630341,4340729],[40,"Stronghold Lvl 40","",0,0,0,0,28940731,9071996,4339627,5221970],
+        [41,"Stronghold Lvl 41","",0,0,0,0,35241185,10902766,5232040,5874716],[42,"Stronghold Lvl 42","",0,0,0,0,42865720,13107414,6308055,6579682],[43,"Stronghold Lvl 43","",0,0,0,0,52092456,15762202,7605413,7331645],[44,"Stronghold Lvl 44","",0,0,0,0,63257041,18959030,9169612,8121207],[45,"Stronghold Lvl 45","",0,0,0,0,76764616,22808629,11055501,8933328],
+        [46,"Stronghold Lvl 46","",0,0,0,0,80707395,23374606,11406491,9254928],[47,"Stronghold Lvl 47","",0,0,0,0,84852682,23954627,11768625,9588105],[48,"Stronghold Lvl 48","",0,0,0,0,89210880,24549041,12142255,9933277],[49,"Stronghold Lvl 49","",0,0,0,0,93792923,25158205,12527748,10290875],[50,"Stronghold Lvl 50","",0,0,0,0,98610308,25782485,12925479,10661346]
+    ],
+    embassy: [
+        [1,"Stronghold Lvl 1","",0,0,0,0,2000,0,0,7],[2,"Stronghold Lvl 2","",0,0,0,0,500,0,0,15],[3,"Stronghold Lvl 6","",0,0,0,0,700,0,0,30],[4,"Stronghold Lvl 6","",0,0,0,0,1000,0,0,45],[5,"Stronghold Lvl 6","",0,0,0,0,1500,0,0,60],
+        [6,"Stronghold Lvl 6","",0,0,0,0,2000,0,0,90],[7,"Stronghold Lvl 7","",0,0,0,0,5000,0,0,451],[8,"Stronghold Lvl 8","",0,0,0,0,10000,0,0,3024],[9,"Stronghold Lvl 9","",0,0,0,0,25000,0,0,5600],[10,"Stronghold Lvl 10","",0,0,0,0,53785,1745,0,10584],
+        [11,"Stronghold Lvl 11","",0,0,0,0,93518,3323,0,13230],[12,"Stronghold Lvl 12","",0,0,0,0,220676,4902,0,16537],[13,"Stronghold Lvl 13","",0,0,0,0,422376,14960,0,20672],[14,"Stronghold Lvl 14","",0,0,0,0,848000,42240,0,25840],[15,"Stronghold Lvl 15","",0,0,0,0,1540000,102200,0,32300],
+        [16,"Stronghold Lvl 16","",0,0,0,0,1679413,117257,0,36370],[17,"Stronghold Lvl 17","",0,0,0,0,1811159,138130,4469,43609],[18,"Stronghold Lvl 18","",0,0,0,0,1925301,164243,9886,52106],[19,"Stronghold Lvl 19","",0,0,0,0,2009132,197224,16583,62098],[20,"Stronghold Lvl 20","",0,0,0,0,2072772,241451,25525,75435],
+        [21,"Stronghold Lvl 21","",0,0,0,0,2109809,301616,38028,91109],[22,"Stronghold Lvl 22","",0,0,0,0,2121206,382771,52476,106947],[23,"Stronghold Lvl 23","",0,0,0,0,2132644,413013,74545,140491],[24,"Stronghold Lvl 24","",0,0,0,0,2144241,429926,101493,164078],[25,"Stronghold Lvl 25","",0,0,0,0,2156091,440474,136304,191571],
+        [26,"Stronghold Lvl 26","",0,0,0,0,2228433,450428,181262,248630],[27,"Stronghold Lvl 27","",0,0,0,0,2345757,504950,252926,289554],[28,"Stronghold Lvl 28","",0,0,0,0,2514524,548173,330310,337368],[29,"Stronghold Lvl 29","",0,0,0,0,2694924,602020,385627,432498],[30,"Stronghold Lvl 30","",0,0,0,0,2934321,748458,456068,503918],
+        [31,"Stronghold Lvl 31","",0,0,0,0,3242087,916826,493648,583299],[32,"Stronghold Lvl 32","",0,0,0,0,3791078,1270266,630300,741067],[33,"Stronghold Lvl 33","",0,0,0,0,4622474,1704308,819158,922873],[34,"Stronghold Lvl 34","",0,0,0,0,6552725,2258942,1071958,1193879],[35,"Stronghold Lvl 35","",0,0,0,0,9063706,2928261,1384639,1611651],
+        [36,"Stronghold Lvl 36","",0,0,0,0,10919248,3491129,1657454,1933981],[37,"Stronghold Lvl 37","",0,0,0,0,13129439,4163124,1983325,2329848],[38,"Stronghold Lvl 38","",0,0,0,0,15764904,4964817,2372452,2805256],[39,"Stronghold Lvl 39","",0,0,0,0,18908928,5920725,2836955,3376115],[40,"Stronghold Lvl 40","",0,0,0,0,22660190,7060012,3391231,4061523],
+        [41,"Stronghold Lvl 41","",0,0,0,0,27593358,8484755,4088613,4569213],[42,"Stronghold Lvl 42","",0,0,0,0,33563263,10200456,4929472,5117519],[43,"Stronghold Lvl 43","",0,0,0,0,40787670,12266466,5943301,5702377],[44,"Stronghold Lvl 44","",0,0,0,0,49529385,14754303,7165656,6316479],[45,"Stronghold Lvl 45","",0,0,0,0,60100000,17000000,8600000,4710594],
+        [46,"Stronghold Lvl 46","",0,0,0,0,63192769,18190594,8913681,7198260],[47,"Stronghold Lvl 47","",0,0,0,0,66438472,18641978,9196672,7457397],[48,"Stronghold Lvl 48","",0,0,0,0,69850880,19104563,9488648,7725863],[49,"Stronghold Lvl 49","",0,0,0,0,73438556,19578626,9789894,8003994],[50,"Stronghold Lvl 50","",0,0,0,0,77210502,20064453,10100703,8292138]
+    ],
+    hall_of_war: [
+        [1,"Stronghold Lvl 7","",0,0,0,0,1000,0,0,0],[2,"Embassy Lvl 2","",0,0,0,0,100,0,0,10],[3,"Embassy Lvl 3","",0,0,0,0,200,0,0,20],[4,"Embassy Lvl 4","",0,0,0,0,400,0,0,40],[5,"Embassy Lvl 5","",0,0,0,0,700,0,0,60],
+        [6,"Embassy Lvl 6","",0,0,0,0,1500,0,0,170],[7,"Embassy Lvl 7","",0,0,0,0,3107,32,0,551],[8,"Embassy Lvl 8","",0,0,0,0,6000,0,0,1300],[9,"Embassy Lvl 9","",0,0,0,0,10311,0,0,2419],[10,"Embassy Lvl 10","",0,0,0,0,24000,747,0,4536],
+        [11,"Embassy Lvl 11","",0,0,0,0,40000,1427,0,5670],[12,"Embassy Lvl 12","",0,0,0,0,94814,2107,0,7087],[13,"Embassy Lvl 13","",0,0,0,0,181019,6386,0,8859],[14,"Embassy Lvl 14","",0,0,0,0,362400,18240,0,11074],[15,"Embassy Lvl 15","",0,0,0,0,657000,43800,0,13843],
+        [16,"Embassy Lvl 16","Book of War",0,0,0,0,718461,50272,0,15587],[17,"Embassy Lvl 17","Book of War",0,0,0,0,779486,58829,1909,18689],[18,"Embassy Lvl 18","Book of War",0,0,0,0,829249,70149,4247,22331],[19,"Embassy Lvl 19","Book of War",0,0,0,0,865043,84612,7109,26613],[20,"Embassy Lvl 20","Book of War",0,0,0,0,887317,103834,10904,32329],
+        [21,"Embassy Lvl 21","Book of War",0,0,0,0,906496,129264,16347,39046],[22,"Embassy Lvl 22","Book of War",0,0,0,0,915934,162767,22532,45834],[23,"Embassy Lvl 23","Book of War",0,0,0,0,925454,176469,31973,60210],[24,"Embassy Lvl 24","Book of War",0,0,0,0,935092,183382,43508,70319],[25,"Embassy Lvl 25","Book of War",0,0,0,0,944907,188775,58416,82102],
+        [26,"Embassy Lvl 26","Book of War",0,0,0,0,955043,192768,77684,106555],[27,"Embassy Lvl 27","Book of War",0,0,0,0,1007434,217964,108810,124094],[28,"Embassy Lvl 28","Book of War",0,0,0,0,1071001,235795,141782,144586],[29,"Embassy Lvl 29","Book of War",0,0,0,0,1152312,258008,165269,185356],[30,"Embassy Lvl 30","Book of War",0,0,0,0,1253075,320585,194022,215964],
+        [31,"Embassy Lvl 31","Book of War",0,0,0,0,1383465,392702,210009,249985],[32,"Embassy Lvl 32","Book of War",0,0,0,0,1616933,544090,268145,317599],[33,"Embassy Lvl 33","Book of War",0,0,0,0,1970843,730002,348489,395515],[34,"Embassy Lvl 34","Book of War",0,0,0,0,2793099,967567,456037,511659],[35,"Embassy Lvl 35","Book of War",0,0,0,0,3862626,1254255,589058,690703],
+        [36,"Embassy Lvl 36","Book of War",0,0,0,0,4653391,1495347,705120,828843],[37,"Embassy Lvl 37","Book of War",0,0,0,0,5595295,1783181,843754,998499],[38,"Embassy Lvl 38","Book of War",0,0,0,0,6718436,2126568,1009297,1202242],[39,"Embassy Lvl 39","Book of War",0,0,0,0,8058305,2536011,1206908,1446894],[40,"Embassy Lvl 40","Book of War",0,0,0,0,9656959,3023999,1442710,1740638],
+        [41,"Embassy Lvl 41","Book of War",0,0,0,0,11759298,3634255,1739393,1958217],[42,"Embassy Lvl 42","Book of War",0,0,0,0,14303456,4369137,2097113,2193202],[43,"Embassy Lvl 43","",0,0,0,0,17300000,4600000,2500000,1656850],[44,"Embassy Lvl 44","Book of War",0,0,0,0,21107643,6319675,3048438,2707038],[45,"Embassy Lvl 45","Book of War",0,0,0,0,25614858,7602874,3675402,2977741],
+        [46,"Embassy Lvl 46","",0,0,0,0,26930486,7791533,3792089,3084940],[47,"Embassy Lvl 47","",230,0,0,0,28313688,7984873,3912480,3195998],[48,"Embassy Lvl 48","",250,0,0,0,29767933,8183011,4036694,3311053],[49,"Embassy Lvl 49","",270,0,0,0,31296872,8386066,4164851,3430251],[50,"Embassy Lvl 50","",290,0,0,0,32904339,8594159,4297077,3553740]
+    ],
+    dragon_lair: [
+        [1,"Stronghold Lvl 1","Sanctum Lvl 1",0,0,0,0,2000,0,0,1],[2,"Stronghold Lvl 2","",0,0,0,0,500,0,0,10],[3,"Stronghold Lvl 3","",0,0,0,0,1000,0,0,30],[4,"Stronghold Lvl 4","",0,0,0,0,1500,0,0,60],[5,"Stronghold Lvl 5","",0,0,0,0,2000,0,0,187],
+        [6,"Stronghold Lvl 6","",0,0,0,0,4000,0,0,380],[7,"Stronghold Lvl 7","",0,0,0,0,5000,0,0,900],[8,"Stronghold Lvl 8","",0,0,0,0,7000,0,0,1200],[9,"Stronghold Lvl 9","",0,0,0,0,10000,0,0,2400],[10,"Stronghold Lvl 10","",0,0,0,0,21514,698,0,4233],
+        [11,"Stronghold Lvl 11","",0,0,0,0,37322,1331,0,5292],[12,"Stronghold Lvl 12","",0,0,0,0,88160,1963,0,6615],[13,"Stronghold Lvl 13","",0,0,0,0,169077,5959,0,8268],[14,"Stronghold Lvl 14","",0,0,0,0,337600,16960,0,10336],[15,"Stronghold Lvl 15","",0,0,0,0,614000,41000,0,12920],
+        [16,"Stronghold Lvl 16","",0,0,0,0,670946,46929,0,14548],[17,"Stronghold Lvl 17","",0,0,0,0,723699,54954,1783,17443],[18,"Stronghold Lvl 18","",0,0,0,0,771563,65467,3969,20842],[19,"Stronghold Lvl 19","",0,0,0,0,809234,79133,6633,24839],[20,"Stronghold Lvl 20","",0,0,0,0,830529,96879,10171,30174],
+        [21,"Stronghold Lvl 21","",0,0,0,0,842319,120897,15304,36444],[22,"Stronghold Lvl 22","",0,0,0,0,848001,152035,21050,42779],[23,"Stronghold Lvl 23","",0,0,0,0,853703,164579,29836,56196],[24,"Stronghold Lvl 24","",0,0,0,0,859475,171174,40597,65631],[25,"Stronghold Lvl 25","",0,0,0,0,865403,176190,54522,76628],
+        [26,"Stronghold Lvl 26","",0,0,0,0,894405,179599,72505,99452],[27,"Stronghold Lvl 27","",0,0,0,0,939484,201980,101055,115822],[28,"Stronghold Lvl 28","",0,0,0,0,1001153,219254,132535,134947],[29,"Stronghold Lvl 29","",0,0,0,0,1077970,240808,154606,172999],[30,"Stronghold Lvl 30","",0,0,0,0,1170734,301427,181654,201567],
+        [31,"Stronghold Lvl 31","",0,0,0,0,1291584,369234,196622,233320],[32,"Stronghold Lvl 32","",0,0,0,0,1508798,511575,251052,296427],[33,"Stronghold Lvl 33","",0,0,0,0,1838394,686377,326275,369149],[34,"Stronghold Lvl 34","",0,0,0,0,2604708,909744,426967,477552],[35,"Stronghold Lvl 35","",0,0,0,0,3601366,1179300,551509,644661],
+        [36,"Stronghold Lvl 36","",0,0,0,0,4779913,1392063,653636,773593],[37,"Stronghold Lvl 37","",0,0,0,0,6266993,1643581,774403,931940],[38,"Stronghold Lvl 38","",0,0,0,0,8135792,1940678,917169,1122104],[39,"Stronghold Lvl 39","",0,0,0,0,10475583,2291416,1085883,1350448],[40,"Stronghold Lvl 40","",0,0,0,0,13395172,2705285,1285188,1624612],
+        [41,"Stronghold Lvl 41","",0,0,0,0,16311327,3251224,1549477,1827688],[42,"Stronghold Lvl 42","",0,0,0,0,19840331,3908654,1868141,2047011],[43,"Stronghold Lvl 43","",0,0,0,0,24110912,4700317,2252356,2280955],[44,"Stronghold Lvl 44","",0,0,0,0,29278423,5653616,2715596,2526597],[45,"Stronghold Lvl 45","",0,0,0,0,35530383,6801574,3274105,2779257],
+        [46,"Stronghold Lvl 46","",0,0,0,0,37355292,6970349,3378051,2879310],[47,"Stronghold Lvl 47","",0,0,0,0,39273932,7143312,3485298,2982965],[48,"Stronghold Lvl 48","",0,0,0,0,41291116,7320567,3595949,3090352],[49,"Stronghold Lvl 49","",0,0,0,0,43411908,7502221,3710113,3201604],[50,"Stronghold Lvl 50","",0,0,0,0,45641627,7688382,3827902,3316862]
+    ],
+    forge: [
+        [1,"Stronghold Lvl 4","",0,0,0,0,1200,0,0,10],[2,"Stronghold Lvl 4","",0,0,0,0,1800,0,0,20],[3,"Stronghold Lvl 4","",0,0,0,0,2400,0,0,35],[4,"Stronghold Lvl 4","",0,0,0,0,3000,0,0,50],[5,"Stronghold Lvl 5","",0,0,0,0,4500,0,0,120],
+        [6,"Stronghold Lvl 6","",0,0,0,0,6500,0,0,360],[7,"Stronghold Lvl 7","",0,0,0,0,11000,0,0,720],[8,"Stronghold Lvl 8","",0,0,0,0,20000,0,0,2400],[9,"Stronghold Lvl 9","",0,0,0,0,38000,1200,0,6200],[10,"Stronghold Lvl 10","",0,0,0,0,82000,2600,0,15800],
+        [11,"Stronghold Lvl 11","",0,0,0,0,142000,4980,0,19800],[12,"Stronghold Lvl 12","",0,0,0,0,335000,7340,0,24800],[13,"Stronghold Lvl 13","",0,0,0,0,645000,22340,0,31000],[14,"Stronghold Lvl 14","",0,0,0,0,1282000,63360,0,38760],[15,"Stronghold Lvl 15","",0,0,0,0,2330000,154500,0,48450],
+        [16,"Stronghold Lvl 16","",0,0,0,0,2549000,176487,0,54556],[17,"Stronghold Lvl 17","",0,0,0,0,2749000,206450,6686,65414],[18,"Stronghold Lvl 18","",0,0,0,0,2917000,245789,14884,78160],[19,"Stronghold Lvl 19","",0,0,0,0,3050000,295836,24874,93148],[20,"Stronghold Lvl 20","",0,0,0,0,3141000,361805,38189,113152],
+        [21,"Stronghold Lvl 21","",0,0,0,0,3196000,454934,57042,136664],[22,"Stronghold Lvl 22","",0,0,0,0,3214000,571474,79307,160421],[23,"Stronghold Lvl 23","",0,0,0,0,3232000,617173,112219,210737],[24,"Stronghold Lvl 24","",0,0,0,0,3250000,642899,152240,246117],[25,"Stronghold Lvl 25","",0,0,0,0,3269000,660711,204456,287358],
+        [26,"Stronghold Lvl 26","",0,0,0,0,3394000,674210,271893,372946],[27,"Stronghold Lvl 27","",0,0,0,0,3565000,757425,378955,434331],[28,"Stronghold Lvl 28","",0,0,0,0,3799000,822203,497006,506053],[29,"Stronghold Lvl 29","",0,0,0,0,4091000,903029,579774,648747],[30,"Stronghold Lvl 30","",0,0,0,0,4443000,1130351,681203,755878],
+        [31,"Stronghold Lvl 31","",0,0,0,0,4901000,1384627,737334,874950],[32,"Stronghold Lvl 32","",0,0,0,0,5725000,1918406,941444,1111601],[33,"Stronghold Lvl 33","",0,0,0,0,6976000,2573912,1223530,1384310],[34,"Stronghold Lvl 34","",0,0,0,0,9884000,3411542,1601125,1790819],[35,"Stronghold Lvl 35","",0,0,0,0,13666000,4422374,2068158,2417478],
+        [36,"Stronghold Lvl 36","",0,0,0,0,18139000,5220237,2451135,2900974],[37,"Stronghold Lvl 37","",0,0,0,0,23782000,6163427,2904011,3494777],[38,"Stronghold Lvl 38","",0,0,0,0,30874000,7277543,3439383,4207889],[39,"Stronghold Lvl 39","",0,0,0,0,39753000,8592809,4072061,5064180],[40,"Stronghold Lvl 40","",0,0,0,0,50833000,10144820,4819454,6092294],
+        [41,"Stronghold Lvl 41","",0,0,0,0,61899000,12192090,5810540,6853832],[42,"Stronghold Lvl 42","",0,0,0,0,75291000,14657453,7005528,7676292],[43,"Stronghold Lvl 43","",0,0,0,0,91497000,17626187,8446334,8553583],[44,"Stronghold Lvl 44","",0,0,0,0,111107000,21201062,10183485,9474739],[45,"Stronghold Lvl 45","",0,0,0,0,134832000,25505901,12277895,10422212],
+        [46,"Stronghold Lvl 46","",0,0,0,0,141757000,26138808,12667693,10797412],[47,"Stronghold Lvl 47","",0,0,0,0,149038000,26787421,13069867,11186119],[48,"Stronghold Lvl 48","",0,0,0,0,156693000,27452128,13484808,11588819],[49,"Stronghold Lvl 49","",0,0,0,0,164741000,28133329,13912924,12006017],[50,"Stronghold Lvl 50","",0,0,0,0,173202000,28831433,14354631,12438233]
+    ],
+    watchtower: [
+        [1,"Stronghold Lvl 1","",0,0,0,0,250,0,0,3],[2,"Farm Lvl 2","",0,0,0,0,600,0,0,10],[3,"Farm Lvl 3","",0,0,0,0,1000,0,0,20],[4,"Farm Lvl 4","",0,0,0,0,1500,0,0,40],[5,"Farm Lvl 5","",0,0,0,0,2400,0,0,80],
+        [6,"Farm Lvl 6","",0,0,0,0,4200,0,0,210],[7,"Farm Lvl 7","",0,0,0,0,8000,0,0,480],[8,"Farm Lvl 8","",0,0,0,0,14000,0,0,1800],[9,"Farm Lvl 9","",0,0,0,0,26000,800,0,4800],[10,"Farm Lvl 10","",0,0,0,0,54000,1750,0,11500],
+        [11,"Farm Lvl 11","",0,0,0,0,94000,3320,0,14500],[12,"Farm Lvl 12","",0,0,0,0,221000,4900,0,18200],[13,"Farm Lvl 13","",0,0,0,0,425000,14900,0,22800],[14,"Farm Lvl 14","",0,0,0,0,844000,42240,0,28500],[15,"Farm Lvl 15","",0,0,0,0,1535000,103000,0,35600],
+        [16,"Farm Lvl 16","",0,0,0,0,1679413,117658,0,40080],[17,"Farm Lvl 17","",0,0,0,0,1811160,137633,4458,48058],[18,"Farm Lvl 18","",0,0,0,0,1921696,163859,9923,57421],[19,"Farm Lvl 19","",0,0,0,0,2009132,197224,16583,68433],[20,"Farm Lvl 20","",0,0,0,0,2069223,241203,25460,83129],
+        [21,"Farm Lvl 21","",0,0,0,0,2105798,303289,38028,100402],[22,"Farm Lvl 22","",0,0,0,0,2117582,380983,52872,117856],[23,"Farm Lvl 23","",0,0,0,0,2129409,411449,74813,154822],[24,"Farm Lvl 24","",0,0,0,0,2141381,428599,101494,180814],[25,"Farm Lvl 25","",0,0,0,0,2153618,440474,136304,211112],
+        [26,"Farm Lvl 26","",0,0,0,0,2236013,449474,181262,273991],[27,"Farm Lvl 27","",0,0,0,0,2348711,504950,252637,319089],[28,"Farm Lvl 28","",0,0,0,0,2502883,548135,331337,371780],[29,"Farm Lvl 29","",0,0,0,0,2694924,602020,386516,476613],[30,"Farm Lvl 30","",0,0,0,0,2926836,753567,454135,555318],
+        [31,"Farm Lvl 31","",0,0,0,0,3228961,923085,491556,642797],[32,"Farm Lvl 32","",0,0,0,0,3771995,1278937,627630,816656],[33,"Farm Lvl 33","",0,0,0,0,4595985,1715942,815687,1017007],[34,"Farm Lvl 34","",0,0,0,0,6511771,2274361,1067417,1315655],[35,"Farm Lvl 35","",0,0,0,0,9003415,2948249,1378772,1776041],
+        [36,"Farm Lvl 36","",0,0,0,0,11949783,3480158,1634090,2131249],[37,"Farm Lvl 37","",0,0,0,0,15667483,4108952,1936008,2567496],[38,"Farm Lvl 38","",0,0,0,0,20339481,4851696,2292922,3091396],[39,"Farm Lvl 39","",0,0,0,0,26188959,5728539,2714707,3720484],[40,"Farm Lvl 40","",0,0,0,0,33487929,6763213,3212969,4475805],
+        [41,"Farm Lvl 41","",0,0,0,0,40778318,8128060,3873693,5035282],[42,"Farm Lvl 42","",0,0,0,0,49600829,9771635,4670352,5639516],[43,"Farm Lvl 43","",0,0,0,0,60277281,11750792,5630889,6284032],[44,"Farm Lvl 44","",0,0,0,0,73196058,14134041,6788990,6960775],[45,"Farm Lvl 45","",0,0,0,0,88825957,17003934,8185263,7656852],
+        [46,"Farm Lvl 46","",0,0,0,0,93388230,17425872,8445129,7932499],[47,"Farm Lvl 47","",0,0,0,0,98184829,17858281,8713245,8218069],[48,"Farm Lvl 48","",0,0,0,0,103227791,18301419,8989872,8513919],[49,"Farm Lvl 49","",0,0,0,0,108529770,18755553,9275283,8820420],[50,"Farm Lvl 50","",0,0,0,0,114104068,19220956,9569754,9137955]
+    ],
+    wishing_well: [
+        [1,"Stronghold Lvl 5","",0,0,0,0,2000,0,0,15],[2,"Stronghold Lvl 5","",0,0,0,1000,1500,0,0,30],[3,"Stronghold Lvl 5","",0,0,0,1500,2200,0,0,45],[4,"Stronghold Lvl 5","",0,0,0,2000,3000,0,0,60],[5,"Stronghold Lvl 5","",0,0,0,3000,4000,0,0,120],
+        [6,"Stronghold Lvl 6","",0,0,0,4500,6000,0,0,300],[7,"Stronghold Lvl 7","",0,0,0,8000,10000,0,0,900],[8,"Stronghold Lvl 8","",0,0,0,15000,18000,0,0,2400],[9,"Stronghold Lvl 9","",0,0,0,26000,32000,0,0,4800],[10,"Stronghold Lvl 10","",0,0,0,52000,68000,2200,0,9600],
+        [11,"Stronghold Lvl 11","",0,0,0,90000,120000,4100,0,12000],[12,"Stronghold Lvl 12","",0,0,0,210000,280000,6200,0,15000],[13,"Stronghold Lvl 13","",0,0,0,400000,540000,18500,0,18750],[14,"Stronghold Lvl 14","",0,0,0,800000,1080000,52000,0,23400],[15,"Stronghold Lvl 15","",0,0,0,1450000,1960000,125000,0,29200],
+        [16,"Stronghold Lvl 16","",0,0,0,1510000,2150000,145000,0,32800],[17,"Stronghold Lvl 17","",0,0,0,1580000,2320000,170000,5500,39300],[18,"Stronghold Lvl 18","",0,0,0,1655000,2460000,202000,12200,46900],[19,"Stronghold Lvl 19","",0,0,0,1735000,2570000,243000,20500,55900],[20,"Stronghold Lvl 20","",0,0,0,1825000,2650000,298000,31400,67900],
+        [21,"Stronghold Lvl 21","",0,0,0,1930000,2700000,372000,46900,82000],[22,"Stronghold Lvl 22","",0,0,0,2045000,2715000,470000,64800,96300],[23,"Stronghold Lvl 23","",0,0,0,2195000,2730000,508000,92300,126500],[24,"Stronghold Lvl 24","",0,0,0,2360000,2745000,530000,125800,147700],[25,"Stronghold Lvl 25","",0,0,0,2560000,2760000,544000,168300,172500],
+        [26,"Stronghold Lvl 26","",0,0,0,2794000,2855000,555000,223800,223800],[27,"Stronghold Lvl 27","",0,0,0,3763000,3020000,624000,312200,260600],[28,"Stronghold Lvl 28","",0,0,0,4525000,3215000,677000,408100,303700],[29,"Stronghold Lvl 29","",0,0,0,5417000,3450000,744000,476200,389300],[30,"Stronghold Lvl 30","",0,0,0,6512000,3745000,925000,561300,453600],
+        [31,"Stronghold Lvl 31","",0,0,0,7683000,4130000,1133000,607500,525000],[32,"Stronghold Lvl 32","",0,0,0,9841000,4825000,1570000,775700,667000],[33,"Stronghold Lvl 33","",0,0,0,12806000,5880000,2106000,1008100,830600],[34,"Stronghold Lvl 34","",0,0,0,16766000,8330000,2792000,1319200,1074500],[35,"Stronghold Lvl 35","",0,0,0,21658000,11520000,3619000,1704000,1450500],
+        [36,"Stronghold Lvl 36","",0,0,0,25507000,13740000,4272000,2019500,1740600],[37,"Stronghold Lvl 37","",0,0,0,30030000,16358000,5044000,2392700,2096900],[38,"Stronghold Lvl 38","",0,0,0,35343000,19447000,5956000,2833800,2524800],[39,"Stronghold Lvl 39","",0,0,0,41581000,23094000,7032000,3355100,3038600],[40,"Stronghold Lvl 40","",0,0,0,48902000,27401000,8302000,3971000,3655400],
+        [41,"Stronghold Lvl 41","",0,0,0,59080000,33367000,9978000,4787600,4112400],[42,"Stronghold Lvl 42","",0,0,0,71362000,40586000,11995000,5772300,4605800],[43,"Stronghold Lvl 43","",0,0,0,86181000,49322000,14425000,6959500,5132200],[44,"Stronghold Lvl 44","",0,0,0,104063000,59893000,17350000,8390800,5684900],[45,"Stronghold Lvl 45","",0,0,0,125639000,72681000,20873000,10116500,6253400],
+        [46,"Stronghold Lvl 46","",0,0,0,130167000,76414000,21391000,10437700,6478500],[47,"Stronghold Lvl 47","",0,0,0,134858000,80339000,21922000,10769100,6711700],[48,"Stronghold Lvl 48","",0,0,0,139719000,84465000,22466000,11111000,6953300],[49,"Stronghold Lvl 49","",0,0,0,144755000,88804000,23023000,11463700,7203700],[50,"Stronghold Lvl 50","",0,0,0,149972000,93365000,23595000,11827600,7463000]
+    ],
+    trading_post: [
+        [1,"Stronghold Lvl 6","",0,0,0,0,2000,0,0,15],[2,"Embassy Lvl 2","",0,0,0,1000,1500,0,0,30],[3,"Embassy Lvl 3","",0,0,0,1500,2200,0,0,45],[4,"Embassy Lvl 4","",0,0,0,2000,3000,0,0,60],[5,"Embassy Lvl 5","",0,0,0,3000,4000,0,0,120],
+        [6,"Embassy Lvl 6","",0,0,0,4200,5500,0,0,270],[7,"Embassy Lvl 7","",0,0,0,7500,9500,0,0,720],[8,"Embassy Lvl 8","",0,0,0,14000,17000,0,0,1800],[9,"Embassy Lvl 9","",0,0,0,24000,30000,0,0,3600],[10,"Embassy Lvl 10","",0,0,0,48000,62000,2000,0,7200],
+        [11,"Embassy Lvl 11","",0,0,0,82000,110000,3800,0,9000],[12,"Embassy Lvl 12","",0,0,0,192000,256000,5600,0,11250],[13,"Embassy Lvl 13","",0,0,0,366000,492000,16800,0,14060],[14,"Embassy Lvl 14","",0,0,0,730000,985000,47500,0,17580],[15,"Embassy Lvl 15","",0,0,0,1320000,1780000,114000,0,21980],
+        [16,"Embassy Lvl 16","",0,0,0,1375000,1950000,132000,0,24750],[17,"Embassy Lvl 17","",0,0,0,1440000,2105000,155000,5000,29680],[18,"Embassy Lvl 18","",0,0,0,1510000,2235000,184000,11100,35460],[19,"Embassy Lvl 19","",0,0,0,1585000,2335000,221000,18600,42260],[20,"Embassy Lvl 20","",0,0,0,1665000,2410000,271000,28500,51330],
+        [21,"Embassy Lvl 21","",0,0,0,1760000,2455000,338000,42600,62000],[22,"Embassy Lvl 22","",0,0,0,1865000,2470000,427000,58900,72780],[23,"Embassy Lvl 23","",0,0,0,2000000,2485000,462000,83900,95600],[24,"Embassy Lvl 24","",0,0,0,2150000,2500000,482000,114400,111650],[25,"Embassy Lvl 25","",0,0,0,2330000,2515000,495000,153000,130360],
+        [26,"Embassy Lvl 26","",0,0,0,2540000,2600000,505000,203500,169180],[27,"Embassy Lvl 27","",0,0,0,3420000,2750000,568000,283800,197020],[28,"Embassy Lvl 28","",0,0,0,4115000,2930000,616000,371000,229540],[29,"Embassy Lvl 29","",0,0,0,4925000,3145000,677000,432900,294270],[30,"Embassy Lvl 30","",0,0,0,5920000,3415000,841000,510300,342870],
+        [31,"Embassy Lvl 31","",0,0,0,6985000,3765000,1030000,552300,396890],[32,"Embassy Lvl 32","",0,0,0,8947000,4400000,1427000,705200,504240],[33,"Embassy Lvl 33","",0,0,0,11642000,5360000,1915000,916400,627940],[34,"Embassy Lvl 34","",0,0,0,15242000,7595000,2538000,1199300,812340],[35,"Embassy Lvl 35","",0,0,0,19689000,10500000,3290000,1549100,1096600],
+        [36,"Embassy Lvl 36","",0,0,0,23189000,12525000,3884000,1836000,1315920],[37,"Embassy Lvl 37","",0,0,0,27301000,14912000,4586000,2175200,1585280],[38,"Embassy Lvl 38","",0,0,0,32131000,17728000,5415000,2576200,1908760],[39,"Embassy Lvl 39","",0,0,0,37802000,21052000,6393000,3050100,2297200],[40,"Embassy Lvl 40","",0,0,0,44457000,24978000,7548000,3609900,2763550],
+        [41,"Embassy Lvl 41","",0,0,0,53710000,30416000,9071000,4352200,3108990],[42,"Embassy Lvl 42","",0,0,0,64875000,36997000,10905000,5247300,3482070],[43,"Embassy Lvl 43","",0,0,0,78347000,44960000,13114000,6326500,3880020],[44,"Embassy Lvl 44","",0,0,0,94603000,54596000,15773000,7627700,4297830],[45,"Embassy Lvl 45","",0,0,0,114217000,66254000,18976000,9196400,4727610],
+        [46,"Embassy Lvl 46","",0,0,0,118334000,69657000,19447000,9488400,4897800],[47,"Embassy Lvl 47","",0,0,0,122599000,73235000,19930000,9789700,5074120],[48,"Embassy Lvl 48","",0,0,0,127018000,76996000,20424000,10100500,5256790],[49,"Embassy Lvl 49","",0,0,0,131596000,80951000,20931000,10421100,5446030],[50,"Embassy Lvl 50","",0,0,0,136338000,85109000,21450000,10751900,5642090]
+    ],
+    trap_factory: [
+        [1,"Stronghold Lvl 3","",0,0,0,0,1500,0,0,10],[2,"Sawmill Lvl 2","",0,0,0,1000,1500,0,0,20],[3,"Sawmill Lvl 3","",0,0,0,1500,2200,0,0,35],[4,"Sawmill Lvl 4","",0,0,0,2000,3000,0,0,50],[5,"Sawmill Lvl 5","",0,0,0,3000,4000,0,0,110],
+        [6,"Sawmill Lvl 6","",0,0,0,4200,5500,0,0,260],[7,"Sawmill Lvl 7","",0,0,0,7500,9500,0,0,660],[8,"Sawmill Lvl 8","",0,0,0,14000,17000,0,0,1650],[9,"Sawmill Lvl 9","",0,0,0,24000,30000,0,0,3300],[10,"Sawmill Lvl 10","",0,0,0,48000,62000,2000,0,6600],
+        [11,"Sawmill Lvl 11","",0,0,0,82000,110000,3800,0,8250],[12,"Sawmill Lvl 12","",0,0,0,192000,256000,5600,0,10310],[13,"Sawmill Lvl 13","",0,0,0,366000,492000,16800,0,12890],[14,"Sawmill Lvl 14","",0,0,0,730000,985000,47500,0,16110],[15,"Sawmill Lvl 15","",0,0,0,1320000,1780000,114000,0,20140],
+        [16,"Sawmill Lvl 16","",0,0,0,1375000,1950000,132000,0,22680],[17,"Sawmill Lvl 17","",0,0,0,1440000,2105000,155000,5000,27190],[18,"Sawmill Lvl 18","",0,0,0,1510000,2235000,184000,11100,32490],[19,"Sawmill Lvl 19","",0,0,0,1585000,2335000,221000,18600,38720],[20,"Sawmill Lvl 20","",0,0,0,1665000,2410000,271000,28500,47030],
+        [21,"Sawmill Lvl 21","",0,0,0,1760000,2455000,338000,42600,56800],[22,"Sawmill Lvl 22","",0,0,0,1865000,2470000,427000,58900,66680],[23,"Sawmill Lvl 23","",0,0,0,2000000,2485000,462000,83900,87600],[24,"Sawmill Lvl 24","",0,0,0,2150000,2500000,482000,114400,102300],[25,"Sawmill Lvl 25","",0,0,0,2330000,2515000,495000,153000,119450],
+        [26,"Sawmill Lvl 26","",0,0,0,2540000,2600000,505000,203500,155020],[27,"Sawmill Lvl 27","",0,0,0,3420000,2750000,568000,283800,180530],[28,"Sawmill Lvl 28","",0,0,0,4115000,2930000,616000,371000,210330],[29,"Sawmill Lvl 29","",0,0,0,4925000,3145000,677000,432900,269650],[30,"Sawmill Lvl 30","",0,0,0,5920000,3415000,841000,510300,314180],
+        [31,"Sawmill Lvl 31","",0,0,0,6985000,3765000,1030000,552300,363680],[32,"Sawmill Lvl 32","",0,0,0,8947000,4400000,1427000,705200,462050],[33,"Sawmill Lvl 33","",0,0,0,11642000,5360000,1915000,916400,575400],[34,"Sawmill Lvl 34","",0,0,0,15242000,7595000,2538000,1199300,744370],[35,"Sawmill Lvl 35","",0,0,0,19689000,10500000,3290000,1549100,1004860],
+        [36,"Sawmill Lvl 36","",0,0,0,23189000,12525000,3884000,1836000,1205830],[37,"Sawmill Lvl 37","",0,0,0,27301000,14912000,4586000,2175200,1452640],[38,"Sawmill Lvl 38","",0,0,0,32131000,17728000,5415000,2576200,1749050],[39,"Sawmill Lvl 39","",0,0,0,37802000,21052000,6393000,3050100,2104990],[40,"Sawmill Lvl 40","",0,0,0,44457000,24978000,7548000,3609900,2532320],
+        [41,"Sawmill Lvl 41","",0,0,0,53710000,30416000,9071000,4352200,2848860],[42,"Sawmill Lvl 42","",0,0,0,64875000,36997000,10905000,5247300,3190720],[43,"Sawmill Lvl 43","",0,0,0,78347000,44960000,13114000,6326500,3555380],[44,"Sawmill Lvl 44","",0,0,0,94603000,54596000,15773000,7627700,3938240],[45,"Sawmill Lvl 45","",0,0,0,114217000,66254000,18976000,9196400,4332060],
+        [46,"Sawmill Lvl 46","",0,0,0,118334000,69657000,19447000,9488400,4488010],[47,"Sawmill Lvl 47","",0,0,0,122599000,73235000,19930000,9789700,4649570],[48,"Sawmill Lvl 48","",0,0,0,127018000,76996000,20424000,10100500,4816960],[49,"Sawmill Lvl 49","",0,0,0,131596000,80951000,20931000,10421100,4990370],[50,"Sawmill Lvl 50","",0,0,0,136338000,85109000,21450000,10751900,5170020]
+    ],
+    farm: [
+        [1,"Stronghold Lvl 1","",0,0,0,0,150,0,0,2],[2,"Stronghold Lvl 1","",0,0,0,0,350,0,0,5],[3,"Stronghold Lvl 3","",0,0,0,0,600,0,0,10],[4,"Stronghold Lvl 4","",0,0,0,0,900,0,0,20],[5,"Stronghold Lvl 5","",0,0,0,0,1500,0,0,40],
+        [6,"Stronghold Lvl 6","",0,0,0,0,2600,0,0,90],[7,"Stronghold Lvl 7","",0,0,0,0,4800,0,0,240],[8,"Stronghold Lvl 8","",0,0,0,0,8500,0,0,900],[9,"Stronghold Lvl 9","",0,0,0,0,16000,500,0,2400],[10,"Stronghold Lvl 10","",0,0,0,0,34000,1100,0,5800],
+        [11,"Stronghold Lvl 11","",0,0,0,0,59000,2100,0,7250],[12,"Stronghold Lvl 12","",0,0,0,0,138000,3100,0,9060],[13,"Stronghold Lvl 13","",0,0,0,0,265000,9300,0,11330],[14,"Stronghold Lvl 14","",0,0,0,0,528000,26400,0,14160],[15,"Stronghold Lvl 15","",0,0,0,0,960000,64500,0,17700],
+        [16,"Stronghold Lvl 16","",0,0,0,0,1050000,73600,0,19930],[17,"Stronghold Lvl 17","",0,0,0,0,1132000,86000,2800,23900],[18,"Stronghold Lvl 18","",0,0,0,0,1201000,102400,6200,28550],[19,"Stronghold Lvl 19","",0,0,0,0,1256000,123300,10400,34030],[20,"Stronghold Lvl 20","",0,0,0,0,1293000,150800,15900,41340],
+        [21,"Stronghold Lvl 21","",0,0,0,0,1316000,189600,23800,49930],[22,"Stronghold Lvl 22","",0,0,0,0,1323000,238100,33000,58610],[23,"Stronghold Lvl 23","",0,0,0,0,1331000,257200,46800,76990],[24,"Stronghold Lvl 24","",0,0,0,0,1338000,267900,63400,89910],[25,"Stronghold Lvl 25","",0,0,0,0,1346000,275300,85200,104980],
+        [26,"Stronghold Lvl 26","",0,0,0,0,1397000,280900,113300,136250],[27,"Stronghold Lvl 27","",0,0,0,0,1468000,315600,157900,158680],[28,"Stronghold Lvl 28","",0,0,0,0,1564000,342600,207100,184880],[29,"Stronghold Lvl 29","",0,0,0,0,1684000,376300,241600,237010],[30,"Stronghold Lvl 30","",0,0,0,0,1829000,471000,283800,276150],
+        [31,"Stronghold Lvl 31","",0,0,0,0,2018000,576900,307200,319650],[32,"Stronghold Lvl 32","",0,0,0,0,2357000,799300,392300,406110],[33,"Stronghold Lvl 33","",0,0,0,0,2872000,1072500,509800,505730],[34,"Stronghold Lvl 34","",0,0,0,0,4070000,1421500,667100,654250],[35,"Stronghold Lvl 35","",0,0,0,0,5627000,1842700,861700,883180],
+        [36,"Stronghold Lvl 36","",0,0,0,0,7469000,2175100,1021300,1059820],[37,"Stronghold Lvl 37","",0,0,0,0,9792000,2568100,1210000,1276760],[38,"Stronghold Lvl 38","",0,0,0,0,12712000,3032300,1433100,1537280],[39,"Stronghold Lvl 39","",0,0,0,0,16368000,3580300,1696700,1850110],[40,"Stronghold Lvl 40","",0,0,0,0,20930000,4227000,2008100,2225720],
+        [41,"Stronghold Lvl 41","",0,0,0,0,25486000,5080000,2421100,2503930],[42,"Stronghold Lvl 42","",0,0,0,0,31000000,6107300,2919000,2804400],[43,"Stronghold Lvl 43","",0,0,0,0,37673000,7344200,3519300,3124910],[44,"Stronghold Lvl 44","",0,0,0,0,45748000,8833800,4243100,3461440],[45,"Stronghold Lvl 45","",0,0,0,0,55516000,10627500,5115800,3807580],
+        [46,"Stronghold Lvl 46","",0,0,0,0,58368000,10891200,5278200,3944650],[47,"Stronghold Lvl 47","",0,0,0,0,61366000,11161400,5445800,4086660],[48,"Stronghold Lvl 48","",0,0,0,0,64517000,11438400,5618700,4233780],[49,"Stronghold Lvl 49","",0,0,0,0,67831000,11722200,5797100,4386200],[50,"Stronghold Lvl 50","",0,0,0,0,71315000,12013100,5981100,4544100]
+    ],
+    sawmill: [
+        [1,"Stronghold Lvl 1","",0,0,0,150,0,0,0,2],[2,"Stronghold Lvl 1","",0,0,0,350,0,0,0,5],[3,"Stronghold Lvl 3","",0,0,0,600,0,0,0,10],[4,"Stronghold Lvl 4","",0,0,0,900,0,0,0,20],[5,"Stronghold Lvl 5","",0,0,0,1500,0,0,0,40],
+        [6,"Stronghold Lvl 6","",0,0,0,2600,0,0,0,90],[7,"Stronghold Lvl 7","",0,0,0,4800,0,0,0,240],[8,"Stronghold Lvl 8","",0,0,0,8500,0,0,0,900],[9,"Stronghold Lvl 9","",0,0,0,16000,0,500,0,2400],[10,"Stronghold Lvl 10","",0,0,0,34000,0,1100,0,5800],
+        [11,"Stronghold Lvl 11","",0,0,0,59000,0,2100,0,7250],[12,"Stronghold Lvl 12","",0,0,0,138000,0,3100,0,9060],[13,"Stronghold Lvl 13","",0,0,0,265000,0,9300,0,11330],[14,"Stronghold Lvl 14","",0,0,0,528000,0,26400,0,14160],[15,"Stronghold Lvl 15","",0,0,0,960000,0,64500,0,17700],
+        [16,"Stronghold Lvl 16","",0,0,0,1050000,0,73600,0,19930],[17,"Stronghold Lvl 17","",0,0,0,1132000,0,86000,2800,23900],[18,"Stronghold Lvl 18","",0,0,0,1201000,0,102400,6200,28550],[19,"Stronghold Lvl 19","",0,0,0,1256000,0,123300,10400,34030],[20,"Stronghold Lvl 20","",0,0,0,1293000,0,150800,15900,41340],
+        [21,"Stronghold Lvl 21","",0,0,0,1316000,0,189600,23800,49930],[22,"Stronghold Lvl 22","",0,0,0,1323000,0,238100,33000,58610],[23,"Stronghold Lvl 23","",0,0,0,1331000,0,257200,46800,76990],[24,"Stronghold Lvl 24","",0,0,0,1338000,0,267900,63400,89910],[25,"Stronghold Lvl 25","",0,0,0,1346000,0,275300,85200,104980],
+        [26,"Stronghold Lvl 26","",0,0,0,1397000,0,280900,113300,136250],[27,"Stronghold Lvl 27","",0,0,0,1468000,0,315600,157900,158680],[28,"Stronghold Lvl 28","",0,0,0,1564000,0,342600,207100,184880],[29,"Stronghold Lvl 29","",0,0,0,1684000,0,376300,241600,237010],[30,"Stronghold Lvl 30","",0,0,0,1829000,0,471000,283800,276150],
+        [31,"Stronghold Lvl 31","",0,0,0,2018000,0,576900,307200,319650],[32,"Stronghold Lvl 32","",0,0,0,2357000,0,799300,392300,406110],[33,"Stronghold Lvl 33","",0,0,0,2872000,0,1072500,509800,505730],[34,"Stronghold Lvl 34","",0,0,0,4070000,0,1421500,667100,654250],[35,"Stronghold Lvl 35","",0,0,0,5627000,0,1842700,861700,883180],
+        [36,"Stronghold Lvl 36","",0,0,0,7469000,0,2175100,1021300,1059820],[37,"Stronghold Lvl 37","",0,0,0,9792000,0,2568100,1210000,1276760],[38,"Stronghold Lvl 38","",0,0,0,12712000,0,3032300,1433100,1537280],[39,"Stronghold Lvl 39","",0,0,0,16368000,0,3580300,1696700,1850110],[40,"Stronghold Lvl 40","",0,0,0,20930000,0,4227000,2008100,2225720],
+        [41,"Stronghold Lvl 41","",0,0,0,25486000,0,5080000,2421100,2503930],[42,"Stronghold Lvl 42","",0,0,0,31000000,0,6107300,2919000,2804400],[43,"Stronghold Lvl 43","",0,0,0,37673000,0,7344200,3519300,3124910],[44,"Stronghold Lvl 44","",0,0,0,45748000,0,8833800,4243100,3461440],[45,"Stronghold Lvl 45","",0,0,0,55516000,0,10627500,5115800,3807580],
+        [46,"Stronghold Lvl 46","",0,0,0,58368000,0,10891200,5278200,3944650],[47,"Stronghold Lvl 47","",0,0,0,61366000,0,11161400,5445800,4086660],[48,"Stronghold Lvl 48","",0,0,0,64517000,0,11438400,5618700,4233780],[49,"Stronghold Lvl 49","",0,0,0,67831000,0,11722200,5797100,4386200],[50,"Stronghold Lvl 50","",0,0,0,71315000,0,12013100,5981100,4544100]
+    ],
+    iron_mine: [
+        [1,"Stronghold Lvl 10","",0,0,0,1000,1500,0,0,15],[2,"Stronghold Lvl 10","",0,0,0,1800,2400,0,0,30],[3,"Stronghold Lvl 10","",0,0,0,3000,4000,0,0,60],[4,"Stronghold Lvl 10","",0,0,0,5000,6500,0,0,120],[5,"Stronghold Lvl 10","",0,0,0,8500,11000,0,0,240],
+        [6,"Stronghold Lvl 10","",0,0,0,14000,18000,0,0,480],[7,"Stronghold Lvl 10","",0,0,0,22000,28000,0,0,900],[8,"Stronghold Lvl 10","",0,0,0,34000,42000,0,0,1800],[9,"Stronghold Lvl 10","",0,0,0,50000,62000,0,0,3600],[10,"Stronghold Lvl 10","",0,0,0,72000,88000,0,0,7200],
+        [11,"Stronghold Lvl 11","",0,0,0,115000,145000,0,0,9000],[12,"Stronghold Lvl 12","",0,0,0,195000,250000,0,0,11250],[13,"Stronghold Lvl 13","",0,0,0,340000,440000,0,0,14060],[14,"Stronghold Lvl 14","",0,0,0,620000,820000,0,0,17580],[15,"Stronghold Lvl 15","",0,0,0,1100000,1480000,0,0,21980],
+        [16,"Stronghold Lvl 16","",0,0,0,1180000,1640000,0,0,24750],[17,"Stronghold Lvl 17","",0,0,0,1250000,1780000,0,4400,29680],[18,"Stronghold Lvl 18","",0,0,0,1320000,1900000,0,9800,35460],[19,"Stronghold Lvl 19","",0,0,0,1390000,2000000,0,16400,42260],[20,"Stronghold Lvl 20","",0,0,0,1470000,2080000,0,25200,51330],
+        [21,"Stronghold Lvl 21","",0,0,0,1560000,2130000,0,37800,62000],[22,"Stronghold Lvl 22","",0,0,0,1660000,2150000,0,52400,72780],[23,"Stronghold Lvl 23","",0,0,0,1780000,2170000,0,74200,95600],[24,"Stronghold Lvl 24","",0,0,0,1920000,2190000,0,101000,111650],[25,"Stronghold Lvl 25","",0,0,0,2080000,2210000,0,135500,130360],
+        [26,"Stronghold Lvl 26","",0,0,0,2270000,2290000,0,180200,169180],[27,"Stronghold Lvl 27","",0,0,0,3050000,2430000,0,251500,197020],[28,"Stronghold Lvl 28","",0,0,0,3670000,2590000,0,329000,229540],[29,"Stronghold Lvl 29","",0,0,0,4390000,2780000,0,384000,294270],[30,"Stronghold Lvl 30","",0,0,0,5280000,3020000,0,453000,342870],
+        [31,"Stronghold Lvl 31","",0,0,0,6230000,3330000,0,490500,396890],[32,"Stronghold Lvl 32","",0,0,0,7980000,3890000,0,626300,504240],[33,"Stronghold Lvl 33","",0,0,0,10380000,4740000,0,813900,627940],[34,"Stronghold Lvl 34","",0,0,0,13590000,6720000,0,1065200,812340],[35,"Stronghold Lvl 35","",0,0,0,17560000,9290000,0,1376000,1096600],
+        [36,"Stronghold Lvl 36","",0,0,0,20680000,11080000,0,1630800,1315920],[37,"Stronghold Lvl 37","",0,0,0,24350000,13190000,0,1932100,1585280],[38,"Stronghold Lvl 38","",0,0,0,28660000,15680000,0,2288300,1908760],[39,"Stronghold Lvl 39","",0,0,0,33720000,18620000,0,2709200,2297200],[40,"Stronghold Lvl 40","",0,0,0,39650000,22090000,0,3206500,2763550],
+        [41,"Stronghold Lvl 41","",0,0,0,47900000,26900000,0,3865900,3108990],[42,"Stronghold Lvl 42","",0,0,0,57860000,32720000,0,4660900,3482070],[43,"Stronghold Lvl 43","",0,0,0,69880000,39760000,0,5619500,3880020],[44,"Stronghold Lvl 44","",0,0,0,84380000,48280000,0,6775300,4297830],[45,"Stronghold Lvl 45","",0,0,0,101880000,58590000,0,8168700,4727610],
+        [46,"Stronghold Lvl 46","",0,0,0,105550000,61600000,0,8428000,4897800],[47,"Stronghold Lvl 47","",0,0,0,109350000,64760000,0,8695600,5074120],[48,"Stronghold Lvl 48","",0,0,0,113290000,68090000,0,8971700,5256790],[49,"Stronghold Lvl 49","",0,0,0,117370000,71590000,0,9256500,5446030],[50,"Stronghold Lvl 50","",0,0,0,121600000,75270000,0,9550300,5642090]
+    ],
+    silver_mine: [
+        [1,"Stronghold Lvl 12","",0,0,0,2500,3500,150,0,30],[2,"Stronghold Lvl 12","",0,0,0,4500,6000,300,0,60],[3,"Stronghold Lvl 12","",0,0,0,8000,10500,550,0,120],[4,"Stronghold Lvl 12","",0,0,0,14000,18000,1000,0,240],[5,"Stronghold Lvl 12","",0,0,0,24000,30000,1800,0,480],
+        [6,"Stronghold Lvl 12","",0,0,0,40000,50000,3200,0,900],[7,"Stronghold Lvl 12","",0,0,0,65000,80000,5500,0,1800],[8,"Stronghold Lvl 12","",0,0,0,105000,130000,9200,0,3600],[9,"Stronghold Lvl 12","",0,0,0,165000,205000,15000,0,7200],[10,"Stronghold Lvl 12","",0,0,0,250000,310000,24000,0,10800],
+        [11,"Stronghold Lvl 12","",0,0,0,370000,460000,37000,0,13500],[12,"Stronghold Lvl 12","",0,0,0,540000,680000,56000,0,16880],[13,"Stronghold Lvl 13","",0,0,0,780000,980000,84000,0,21100],[14,"Stronghold Lvl 14","",0,0,0,1120000,1420000,125000,0,26380],[15,"Stronghold Lvl 15","",0,0,0,1580000,2020000,185000,0,32970],
+        [16,"Stronghold Lvl 16","",0,0,0,1680000,2220000,212000,0,37120],[17,"Stronghold Lvl 17","",0,0,0,1780000,2410000,248000,0,44510],[18,"Stronghold Lvl 18","",0,0,0,1880000,2570000,295000,0,53190],[19,"Stronghold Lvl 19","",0,0,0,1980000,2700000,355000,0,63390],[20,"Stronghold Lvl 20","",0,0,0,2090000,2810000,434000,0,76990],
+        [21,"Stronghold Lvl 21","",0,0,0,2220000,2880000,542000,0,93000],[22,"Stronghold Lvl 22","",0,0,0,2360000,2910000,684000,0,109170],[23,"Stronghold Lvl 23","",0,0,0,2530000,2940000,740000,0,143400],[24,"Stronghold Lvl 24","",0,0,0,2730000,2970000,772000,0,167480],[25,"Stronghold Lvl 25","",0,0,0,2960000,3000000,793000,0,195540],
+        [26,"Stronghold Lvl 26","",0,0,0,3230000,3110000,809000,0,253770],[27,"Stronghold Lvl 27","",0,0,0,4350000,3300000,910000,0,295530],[28,"Stronghold Lvl 28","",0,0,0,5230000,3520000,987000,0,344310],[29,"Stronghold Lvl 29","",0,0,0,6260000,3780000,1084000,0,441400],[30,"Stronghold Lvl 30","",0,0,0,7530000,4100000,1347000,0,514300],
+        [31,"Stronghold Lvl 31","",0,0,0,8880000,4520000,1650000,0,595330],[32,"Stronghold Lvl 32","",0,0,0,11380000,5280000,2286000,0,756360],[33,"Stronghold Lvl 33","",0,0,0,14810000,6440000,3067000,0,941920],[34,"Stronghold Lvl 34","",0,0,0,19390000,9120000,4065000,0,1218510],[35,"Stronghold Lvl 35","",0,0,0,25050000,12610000,5270000,0,1644900],
+        [36,"Stronghold Lvl 36","",0,0,0,29500000,15040000,6221000,0,1973880],[37,"Stronghold Lvl 37","",0,0,0,34730000,17900000,7345000,0,2377920],[38,"Stronghold Lvl 38","",0,0,0,40880000,21280000,8672000,0,2863140],[39,"Stronghold Lvl 39","",0,0,0,48090000,25270000,10240000,0,3445800],[40,"Stronghold Lvl 40","",0,0,0,56560000,29980000,12089000,0,4145330],
+        [41,"Stronghold Lvl 41","",0,0,0,68330000,36510000,14529000,0,4663490],[42,"Stronghold Lvl 42","",0,0,0,82530000,44410000,17467000,0,5223110],[43,"Stronghold Lvl 43","",0,0,0,99670000,53970000,21004000,0,5820030],[44,"Stronghold Lvl 44","",0,0,0,120350000,65530000,25264000,0,6446750],[45,"Stronghold Lvl 45","",0,0,0,145310000,79530000,30394000,0,7091420],
+        [46,"Stronghold Lvl 46","",0,0,0,150550000,83610000,31149000,0,7346710],[47,"Stronghold Lvl 47","",0,0,0,155980000,87910000,31922000,0,7611180],[48,"Stronghold Lvl 48","",0,0,0,161600000,92420000,32714000,0,7885190],[49,"Stronghold Lvl 49","",0,0,0,167420000,97170000,33525000,0,8169050],[50,"Stronghold Lvl 50","",0,0,0,173450000,102160000,34357000,0,8463140]
+    ]
+};
+
+// Stronghold 50-55 King's Emblems Sub-Tier Database (6 sub-steps per level: (1)..(5), full)
+const SH50_55_TIERS = {
+    51: { shStep: 84800,  shFull: 106000, troopStep: 42400, troopFull: 53000 },
+    52: { shStep: 92800,  shFull: 116000, troopStep: 46400, troopFull: 58000 },
+    53: { shStep: 101600, shFull: 127000, troopStep: 50800, troopFull: 63500 },
+    54: { shStep: 111200, shFull: 139000, troopStep: 55600, troopFull: 69500 },
+    55: { shStep: 123968, shFull: 154960, troopStep: 61984, troopFull: 77480 }
+};
+
+// Sub-step encoding for L50-55 buildings:
+// 0..50 = Level 0..50
+// 51..56 = Lv 51 (1)..(5), full (56 = Lv 51 full)
+// 57..62 = Lv 52 (1)..(5), full (62 = Lv 52 full)
+// 63..68 = Lv 53 (1)..(5), full (68 = Lv 53 full)
+// 69..74 = Lv 54 (1)..(5), full (74 = Lv 54 full)
+// 75..80 = Lv 55 (1)..(5), full (80 = Lv 55 full)
+function isEmblemBuilding(id) {
+    return id === "stronghold" || id === "barracks" || id === "stables" || id === "range";
+}
+
+function maxRankForBuilding(id) {
+    return isEmblemBuilding(id) ? 80 : 50;
+}
+
+function formatBuildingRank(id, rank) {
+    rank = parseInt(rank, 10) || 0;
+    if (!isEmblemBuilding(id) || rank <= 50) return "Lvl " + rank;
+    var offset = rank - 51;
+    var baseLv = 51 + Math.floor(offset / 6);
+    var sub = offset % 6;
+    if (sub === 5) return "Lvl " + baseLv + " (Full)";
+    return "Lvl " + baseLv + " (" + (sub + 1) + "/5)";
+}
+
+function getEmblemStepCost(id, rank) {
+    var offset = rank - 51;
+    var baseLv = 51 + Math.floor(offset / 6);
+    var sub = offset % 6;
+    var tier = SH50_55_TIERS[baseLv];
+    if (!tier) return 0;
+    if (id === "stronghold") return sub === 5 ? tier.shFull : tier.shStep;
+    return sub === 5 ? tier.troopFull : tier.troopStep;
+}
+
+// ============================================================================
+// 3. STATE MANAGEMENT, PROFILES, ADMIN LOCK & BACKUP ENGINE
+// ============================================================================
+const STORAGE_KEY = "koa_city_calc_v1";
+
+function createDefaultProfile(name) {
+    var bldgs = {};
+    var targets = {};
+    BUILDING_META.forEach(function (b) {
+        bldgs[b.id] = 30;
+        targets[b.id] = 30;
+    });
+    targets.stronghold = 35;
+    return {
+        name: name || "Default Lord",
+        password: "",
+        buildings: bldgs,
+        targets: targets,
+        bag: {
+            food: 0,
+            wood: 0,
+            iron: 0,
+            silver: 0,
+            noble: 0,
+            royal: 0,
+            celestial: 0,
+            emblems: 0,
+            bookOfWar: 0,
+            spDays: 0,
+            spHours: 0,
+            spMins: 0
+        },
+        speed: {
+            hammer: 0,
+            scroll: 0,
+            watcher: 0,
+            corgiBell: false,
+            spell: false,
+            ability: 0,
+            kingSkill: false,
+            knightTitle: false,
+            researchPct: 0,
+            talentPct: 0,
+            gearGemVipPct: 0,
+            alliancePct: 0,
+            helpCount: 25,
+            helpPctPerHelp: 1.0,
+            vipFreeMins: 15
+        }
+    };
+}
+
+var AppState = {
+    activeProfileId: "prof_default",
+    profiles: {
+        prof_default: createDefaultProfile("Default Lord")
+    },
+    adminLocked: false,
+    adminPassword: "",
+    adminUnlockedSession: true,
+    r2Config: { url: "", user: "" },
+    dbFilterBldg: "stronghold",
+    dbSearch: ""
+};
+
+function activeProfile() {
+    if (!AppState.profiles[AppState.activeProfileId]) {
+        var keys = Object.keys(AppState.profiles);
+        AppState.activeProfileId = keys.length ? keys[0] : "prof_default";
+        if (!AppState.profiles[AppState.activeProfileId]) {
+            AppState.profiles[AppState.activeProfileId] = createDefaultProfile("Default Lord");
+        }
+    }
+    return AppState.profiles[AppState.activeProfileId];
+}
+
+function saveAppState() {
+    var payload = JSON.stringify({
+        activeProfileId: AppState.activeProfileId,
+        profiles: AppState.profiles,
+        adminLocked: AppState.adminLocked,
+        adminPassword: AppState.adminPassword,
+        r2Config: AppState.r2Config
+    });
+    var ok = false;
+    try {
+        localStorage.setItem(STORAGE_KEY, payload);
+        ok = true;
+    } catch (e) {}
+    try {
+        document.cookie = STORAGE_KEY + "=" + encodeURIComponent(payload) + "; max-age=31536000; path=/";
+    } catch (e) {}
+    var warn = document.getElementById("storage-warn-box");
+    if (warn) {
+        if (ok) warn.classList.add("hidden");
+        else warn.classList.remove("hidden");
+    }
+    refreshJsonBox();
+}
+
+function loadAppState() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (!raw) {
+        try {
+            var match = document.cookie.match(new RegExp("(?:^|; )" + STORAGE_KEY + "=([^;]*)"));
+            if (match) raw = decodeURIComponent(match[1]);
+        } catch (e) {}
+    }
+    if (raw) {
+        try {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+                AppState.activeProfileId = parsed.activeProfileId || Object.keys(parsed.profiles)[0];
+                AppState.profiles = parsed.profiles;
+                AppState.adminLocked = !!parsed.adminLocked;
+                AppState.adminPassword = parsed.adminPassword || "";
+                AppState.adminUnlockedSession = !AppState.adminLocked;
+                if (parsed.r2Config) AppState.r2Config = parsed.r2Config;
+            }
+        } catch (e) {}
+    }
+}
+
+function showToast(msg) {
+    var el = document.getElementById("c-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(function () { el.style.display = "none"; }, 2600);
+}
+
+// ============================================================================
+// 4. SPEED CALCULATIONS & FORMATTERS
+// ============================================================================
+function calcTotalSpeedBonus(sp) {
+    sp = sp || activeProfile().speed;
+    var total = 0;
+    total += parseFloat(sp.hammer) || 0;
+    total += parseFloat(sp.scroll) || 0;
+    total += parseFloat(sp.watcher) || 0;
+    if (sp.corgiBell) total += 30;
+    if (sp.spell) total += 20;
+    total += parseFloat(sp.ability) || 0;
+    if (sp.kingSkill) total += 20;
+    if (sp.knightTitle) total += 10;
+    total += parseFloat(sp.researchPct) || 0;
+    total += parseFloat(sp.talentPct) || 0;
+    total += parseFloat(sp.gearGemVipPct) || 0;
+    total += parseFloat(sp.alliancePct) || 0;
+    return Math.max(0, total);
+}
+
+function calcEffectiveStepSeconds(baseSec, sp) {
+    sp = sp || activeProfile().speed;
+    if (!baseSec || baseSec <= 0) return { postSpeed: 0, postHelp: 0, finalPay: 0 };
+    var speedPct = calcTotalSpeedBonus(sp);
+    var divisor = 1 + (speedPct / 100);
+    var postSpeed = baseSec / divisor;
+    var helps = Math.max(0, Math.min(30, parseInt(sp.helpCount, 10) || 0));
+    var helpRate = Math.max(0, Math.min(5, parseFloat(sp.helpPctPerHelp) || 0)) / 100;
+    var postHelp = postSpeed;
+    for (var i = 0; i < helps; i++) {
+        var red = Math.max(60, postHelp * helpRate);
+        postHelp = Math.max(0, postHelp - red);
+    }
+    var vipFreeSec = (parseFloat(sp.vipFreeMins) || 0) * 60;
+    var finalPay = Math.max(0, postHelp - vipFreeSec);
+    return { postSpeed: postSpeed, postHelp: postHelp, finalPay: finalPay };
+}
+
+function fmtNum(n) {
+    n = Math.round(Number(n) || 0);
+    if (Math.abs(n) >= 1e9) return (n / 1e9).toFixed(2) + "B";
+    if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(2) + "M";
+    if (Math.abs(n) >= 1e3) return (n / 1e3).toFixed(1) + "K";
+    return n.toLocaleString();
+}
+
+function fmtExact(n) {
+    return Math.round(Number(n) || 0).toLocaleString();
+}
+
+function fmtDuration(sec) {
+    sec = Math.max(0, Math.round(sec));
+    if (sec === 0) return "0m";
+    var d = Math.floor(sec / 86400);
+    var h = Math.floor((sec % 86400) / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    var out = [];
+    if (d > 0) out.push(d + "d");
+    if (h > 0) out.push(h + "h");
+    if (m > 0) out.push(m + "m");
+    if (d === 0 && h === 0 && s > 0) out.push(s + "s");
+    return out.join(" ");
+}
+
+function updateHeaderPills() {
+    var prof = activeProfile();
+    var p1 = document.getElementById("hdr-prof-pill");
+    var p2 = document.getElementById("hdr-speed-pill");
+    if (p1) p1.textContent = "Lord: " + prof.name;
+    if (p2) p2.textContent = "Speed Bonus: +" + calcTotalSpeedBonus(prof.speed).toFixed(1) + "%";
+}
+
+// ============================================================================
+// 5. TOPOLOGICAL PREREQUISITE SOLVER (L1-50 & L50-55 EMBLEM SUB-TIERS)
+// ============================================================================
+const REQ_NAME_MAP = {
+    "stronghold": "stronghold",
+    "wall": "wall",
+    "university": "university",
+    "barracks": "barracks",
+    "stables": "stables",
+    "range": "range",
+    "siege workshop": "siege_workshop",
+    "training ground": "military_tent",
+    "training grounds": "military_tent",
+    "military tent": "military_tent",
+    "hospital": "hospital",
+    "storehouse": "storehouse",
+    "embassy": "embassy",
+    "hall of war": "hall_of_war",
+    "dragon lair": "dragon_lair",
+    "dragon": "dragon_lair",
+    "forge": "forge",
+    "watchtower": "watchtower",
+    "wishing well": "wishing_well",
+    "trading post": "trading_post",
+    "trap factory": "trap_factory",
+    "farm": "farm",
+    "sawmill": "sawmill",
+    "iron mine": "iron_mine",
+    "silver mine": "silver_mine"
+};
+
+function parseReqString(reqStr) {
+    if (!reqStr) return null;
+    var s = reqStr.trim();
+    if (!s || s.toLowerCase() === "book of war" || s.toLowerCase().indexOf("hero council") === 0 || s.toLowerCase().indexOf("sanctum") === 0) {
+        return null;
+    }
+    var m = s.match(/^(.+?)\s+Lvl\s+(\d+)$/i);
+    if (!m) return null;
+    var rawName = m[1].trim().toLowerCase();
+    var lv = parseInt(m[2], 10);
+    var id = REQ_NAME_MAP[rawName];
+    if (!id) return null;
+    return { id: id, rank: lv };
+}
+
+function getPrerequisitesForStep(bldgId, targetRank) {
+    var reqs = [];
+    if (targetRank <= 50) {
+        var rows = RAW_BUILDING_LEVELS[bldgId];
+        if (!rows) return reqs;
+        var row = rows[targetRank - 1];
+        if (!row) return reqs;
+        var r1 = parseReqString(row[1]);
+        var r2 = parseReqString(row[2]);
+        if (r1) reqs.push(r1);
+        if (r2) reqs.push(r2);
+        return reqs;
+    }
+    var offset = targetRank - 51;
+    var lvIdx = Math.floor(offset / 6);
+    var prevFullRank = 50 + lvIdx * 6;
+    var thisFullRank = prevFullRank + 6;
+
+    if (bldgId === "barracks") {
+        reqs.push({ id: "stronghold", rank: prevFullRank });
+    } else if (bldgId === "stables") {
+        reqs.push({ id: "barracks", rank: thisFullRank });
+    } else if (bldgId === "range") {
+        reqs.push({ id: "stables", rank: thisFullRank });
+    } else if (bldgId === "stronghold") {
+        reqs.push({ id: "barracks", rank: thisFullRank });
+        reqs.push({ id: "stables", rank: thisFullRank });
+        reqs.push({ id: "range", rank: thisFullRank });
+    }
+    return reqs;
+}
+
+function solveUpgradePlan() {
+    var prof = activeProfile();
+    var current = prof.buildings;
+    var targets = prof.targets;
+
+    var requiredRank = {};
+    var directTargetRank = {};
+    BUILDING_META.forEach(function (b) {
+        var cur = parseInt(current[b.id], 10) || 0;
+        var tgt = Math.max(cur, parseInt(targets[b.id], 10) || 0);
+        requiredRank[b.id] = tgt;
+        directTargetRank[b.id] = tgt;
+    });
+
+    var changed = true;
+    var guard = 0;
+    while (changed && guard < 200) {
+        changed = false;
+        guard++;
+        BUILDING_META.forEach(function (b) {
+            var cur = parseInt(current[b.id], 10) || 0;
+            var reqTgt = requiredRank[b.id];
+            for (var r = cur + 1; r <= reqTgt; r++) {
+                var prereqs = getPrerequisitesForStep(b.id, r);
+                for (var i = 0; i < prereqs.length; i++) {
+                    var pr = prereqs[i];
+                    if (pr.rank > (requiredRank[pr.id] || 0)) {
+                        requiredRank[pr.id] = pr.rank;
+                        changed = true;
+                    }
+                }
+            }
+        });
+    }
+
+    var simRank = {};
+    BUILDING_META.forEach(function (b) {
+        simRank[b.id] = parseInt(current[b.id], 10) || 0;
+    });
+
+    var steps = [];
+    var stepGuard = 0;
+    while (stepGuard < 2000) {
+        stepGuard++;
+        var progressed = false;
+        for (var i = 0; i < BUILDING_META.length; i++) {
+            var b = BUILDING_META[i];
+            if (simRank[b.id] < requiredRank[b.id]) {
+                var nextR = simRank[b.id] + 1;
+                var prereqs = getPrerequisitesForStep(b.id, nextR);
+                var ready = true;
+                for (var j = 0; j < prereqs.length; j++) {
+                    if (simRank[prereqs[j].id] < prereqs[j].rank) {
+                        ready = false;
+                        break;
+                    }
+                }
+                if (ready) {
+                    var stepData = getStepCostObject(b.id, nextR);
+                    stepData.order = steps.length + 1;
+                    stepData.isDirect = nextR <= directTargetRank[b.id];
+                    steps.push(stepData);
+                    simRank[b.id] = nextR;
+                    progressed = true;
+                }
+            }
+        }
+        if (!progressed) break;
+    }
+
+    var totals = {
+        stepsCount: steps.length,
+        food: 0, wood: 0, iron: 0, silver: 0,
+        noble: 0, royal: 0, celestial: 0, emblems: 0, bookOfWar: 0,
+        baseSec: 0, postSpeedSec: 0, postHelpSec: 0, finalPaySec: 0
+    };
+
+    steps.forEach(function (st) {
+        totals.food += st.food;
+        totals.wood += st.wood;
+        totals.iron += st.iron;
+        totals.silver += st.silver;
+        totals.noble += st.noble;
+        totals.royal += st.royal;
+        totals.celestial += st.celestial;
+        totals.emblems += st.emblems;
+        totals.bookOfWar += st.bookOfWar;
+        totals.baseSec += st.baseSec;
+        totals.postSpeedSec += st.postSpeedSec;
+        totals.postHelpSec += st.postHelpSec;
+        totals.finalPaySec += st.finalPaySec;
+    });
+
+    return { steps: steps, totals: totals, requiredRank: requiredRank, directTargetRank: directTargetRank };
+}
+
+function getStepCostObject(bldgId, rank) {
+    var meta = BUILDING_META.find(function (x) { return x.id === bldgId; });
+    var bName = meta ? meta.name : bldgId;
+    var sp = activeProfile().speed;
+    if (rank <= 50) {
+        var row = RAW_BUILDING_LEVELS[bldgId][rank - 1];
+        var t = calcEffectiveStepSeconds(row[10], sp);
+        var hasBow = (row[2] && row[2].toLowerCase() === "book of war") ? 1 : 0;
+        return {
+            bldgId: bldgId,
+            bldgName: bName,
+            fromLabel: formatBuildingRank(bldgId, rank - 1),
+            toLabel: formatBuildingRank(bldgId, rank),
+            rank: rank,
+            reqText: [row[1], row[2]].filter(Boolean).join(" + ") || "None",
+            noble: row[3],
+            royal: row[4],
+            celestial: row[5],
+            emblems: 0,
+            bookOfWar: hasBow,
+            food: row[6],
+            wood: row[7],
+            iron: row[8],
+            silver: row[9],
+            baseSec: row[10],
+            postSpeedSec: t.postSpeed,
+            postHelpSec: t.postHelp,
+            finalPaySec: t.finalPay
+        };
+    } else {
+        var emb = getEmblemStepCost(bldgId, rank);
+        return {
+            bldgId: bldgId,
+            bldgName: bName,
+            fromLabel: formatBuildingRank(bldgId, rank - 1),
+            toLabel: formatBuildingRank(bldgId, rank),
+            rank: rank,
+            reqText: bldgId === "stronghold" ? "Barracks/Stables/Range Tier" : "Prior Tier Step",
+            noble: 0,
+            royal: 0,
+            celestial: 0,
+            emblems: emb,
+            bookOfWar: 0,
+            food: 0,
+            wood: 0,
+            iron: 0,
+            silver: 0,
+            baseSec: 0,
+            postSpeedSec: 0,
+            postHelpSec: 0,
+            finalPaySec: 0
+        };
+    }
+}
+
+// ============================================================================
+// 6. UI RENDERERS FOR ALL 5 CALCULATOR TABS
+// ============================================================================
+function buildRankOptionsHTML(bldgId, selectedRank) {
+    var maxR = maxRankForBuilding(bldgId);
+    var html = "";
+    for (var r = 0; r <= maxR; r++) {
+        html += '<option value="' + r + '"' + (r === selectedRank ? " selected" : "") + '>' + formatBuildingRank(bldgId, r) + '</option>';
+    }
+    return html;
+}
+
+function renderStatusTab() {
+    var root = document.getElementById("mount-tab-status");
+    if (!root) return;
+    var prof = activeProfile();
+    var bag = prof.bag;
+
+    var html = '';
+    html += '<h2 class="section-title">1. City Building Levels &amp; Bag Inventory</h2>';
+    html += '<div class="section-subtitle">Configure Current Building Levels (L0–55) and Available Resources/Badges</div>';
+
+    html += '<div class="calc-utility-bar">';
+    html += '  <div class="calc-utility-left">';
+    html += '    <span style="font-size:0.76rem;color:#94a3b8;font-weight:700;">Quick Set All 22 Buildings:</span>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="bulkSetCurrentLevels(25)">All Lvl 25</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="bulkSetCurrentLevels(30)">All Lvl 30</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="bulkSetCurrentLevels(35)">All Lvl 35</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="bulkSetCurrentLevels(40)">All Lvl 40</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="bulkSetCurrentLevels(45)">All Lvl 45</button>';
+    html += '    <button type="button" class="cbtn cbtn-gold cbtn-sm" onclick="bulkSetCurrentLevels(50)">All Lvl 50</button>';
+    html += '  </div>';
+    html += '  <div class="calc-utility-right">Auto-saves to active profile</div>';
+    html += '</div>';
+
+    html += '<div class="guide-two-column">';
+    html += '<div class="guide-card" style="margin-top:0;">';
+    html += '  <h3 class="block-title" style="margin-top:0;">Current City Buildings (22)</h3>';
+    html += '  <div class="table-responsive" style="margin:0;">';
+    html += '    <table class="guide-table">';
+    html += '      <thead><tr><th>Building</th><th>Category</th><th class="right">Current Level</th></tr></thead>';
+    html += '      <tbody>';
+    BUILDING_META.forEach(function (b) {
+        var cur = parseInt(prof.buildings[b.id], 10) || 0;
+        html += '<tr>';
+        html += '  <td><strong class="white">' + b.name + '</strong><div class="small gray">' + b.note + '</div></td>';
+        html += '  <td><span class="cpill cpill-blue">' + b.cat + '</span></td>';
+        html += '  <td class="right"><select class="c-mini-select" onchange="onCurrentBldgChange(\'' + b.id + '\', this.value)">' + buildRankOptionsHTML(b.id, cur) + '</select></td>';
+        html += '</tr>';
+    });
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    html += '<div class="guide-card" style="margin-top:0;">';
+    html += '  <h3 class="block-title" style="margin-top:0;">Current Bag Inventory (For Net Deficit Math)</h3>';
+    html += '  <p class="small gray">Enter your current stockpiles to calculate exact remaining deficits after subtracting what you already own.</p>';
+    html += '  <div class="c-grid-2">';
+    html += '    <div><label class="c-label">Food in Bag</label><input type="number" min="0" class="c-input" value="' + bag.food + '" oninput="onBagChange(\'food\', this.value)"></div>';
+    html += '    <div><label class="c-label">Wood in Bag</label><input type="number" min="0" class="c-input" value="' + bag.wood + '" oninput="onBagChange(\'wood\', this.value)"></div>';
+    html += '    <div><label class="c-label">Iron in Bag</label><input type="number" min="0" class="c-input" value="' + bag.iron + '" oninput="onBagChange(\'iron\', this.value)"></div>';
+    html += '    <div><label class="c-label">Silver in Bag</label><input type="number" min="0" class="c-input" value="' + bag.silver + '" oninput="onBagChange(\'silver\', this.value)"></div>';
+    html += '  </div>';
+    html += '  <div class="guide-divider"></div>';
+    html += '  <div class="c-grid-2">';
+    html += '    <div><label class="c-label gold">Noble Badges (L31–45)</label><input type="number" min="0" class="c-input" value="' + bag.noble + '" oninput="onBagChange(\'noble\', this.value)"></div>';
+    html += '    <div><label class="c-label blue">Royal Badges (L41–50)</label><input type="number" min="0" class="c-input" value="' + bag.royal + '" oninput="onBagChange(\'royal\', this.value)"></div>';
+    html += '    <div><label class="c-label purple">Celestial Badges (L46–50)</label><input type="number" min="0" class="c-input" value="' + bag.celestial + '" oninput="onBagChange(\'celestial\', this.value)"></div>';
+    html += '    <div><label class="c-label red">King\'s Emblems (L50–55)</label><input type="number" min="0" class="c-input" value="' + bag.emblems + '" oninput="onBagChange(\'emblems\', this.value)"></div>';
+    html += '  </div>';
+    html += '  <div class="guide-divider"></div>';
+    html += '  <h4 class="gold bold" style="margin-bottom:8px;">Construction / Universal Speedups in Bag</h4>';
+    html += '  <div class="c-grid-3">';
+    html += '    <div><label class="c-label">Speedup Days</label><input type="number" min="0" class="c-input" value="' + bag.spDays + '" oninput="onBagChange(\'spDays\', this.value)"></div>';
+    html += '    <div><label class="c-label">Speedup Hours</label><input type="number" min="0" class="c-input" value="' + bag.spHours + '" oninput="onBagChange(\'spHours\', this.value)"></div>';
+    html += '    <div><label class="c-label">Speedup Minutes</label><input type="number" min="0" class="c-input" value="' + bag.spMins + '" oninput="onBagChange(\'spMins\', this.value)"></div>';
+    html += '  </div>';
+    var bagSec = (parseFloat(bag.spDays) || 0) * 86400 + (parseFloat(bag.spHours) || 0) * 3600 + (parseFloat(bag.spMins) || 0) * 60;
+    html += '  <div class="guide-info" style="margin-bottom:0;" id="bag-speed-summary">Total Bag Speedups: <strong class="gold">' + fmtDuration(bagSec) + '</strong></div>';
+    html += '</div>';
+    html += '</div>';
+
+    root.innerHTML = html;
+}
+
+function renderPlannerTab() {
+    var root = document.getElementById("mount-tab-planner");
+    if (!root) return;
+    var prof = activeProfile();
+    var bag = prof.bag;
+    var plan = solveUpgradePlan();
+    var tot = plan.totals;
+
+    var bagSpeedSec = (parseFloat(bag.spDays) || 0) * 86400 + (parseFloat(bag.spHours) || 0) * 3600 + (parseFloat(bag.spMins) || 0) * 60;
+    var netSpeedDeficit = Math.max(0, tot.finalPaySec - bagSpeedSec);
+
+    var html = '';
+    html += '<h2 class="section-title">2. Prerequisite Chain &amp; Upgrade Cost Solver</h2>';
+    html += '<div class="section-subtitle">Set Target Building Levels — Auto-Resolves Every Required Prerequisite</div>';
+
+    html += '<div class="calc-utility-bar">';
+    html += '  <div class="calc-utility-left">';
+    html += '    <span style="font-size:0.75rem;color:#94a3b8;font-weight:700;">Milestone Presets:</span>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="applyGoalPreset(30, false)">T10 (SH 30)</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="applyGoalPreset(35, false)">T11 (SH 35)</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="applyGoalPreset(40, false)">SH 40</button>';
+    html += '    <button type="button" class="cbtn cbtn-ghost cbtn-sm" onclick="applyGoalPreset(45, false)">T12 (SH 45)</button>';
+    html += '    <button type="button" class="cbtn cbtn-gold cbtn-sm" onclick="applyGoalPreset(50, false)">SH 50 Max</button>';
+    html += '    <button type="button" class="cbtn cbtn-sm" onclick="applyGoalPreset(80, false)">SH 55 + Troops</button>';
+    html += '    <button type="button" class="cbtn cbtn-danger cbtn-sm" onclick="resetGoalsToCurrent()">Reset Targets</button>';
+    html += '  </div>';
+    html += '  <div class="calc-utility-right">Speed Buff: <strong class="green">+' + calcTotalSpeedBonus(prof.speed).toFixed(1) + '%</strong></div>';
+    html += '</div>';
+
+    html += '<div class="c-kpi-row">';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Total Upgrade Steps</div><div class="c-kpi-val">' + tot.stepsCount + '</div><div class="c-kpi-sub">Direct + Auto-Prereqs</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Food (Net Need)</div><div class="c-kpi-val">' + fmtNum(Math.max(0, tot.food - bag.food)) + '</div><div class="c-kpi-sub">Gross: ' + fmtNum(tot.food) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Wood (Net Need)</div><div class="c-kpi-val">' + fmtNum(Math.max(0, tot.wood - bag.wood)) + '</div><div class="c-kpi-sub">Gross: ' + fmtNum(tot.wood) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Iron (Net Need)</div><div class="c-kpi-val">' + fmtNum(Math.max(0, tot.iron - bag.iron)) + '</div><div class="c-kpi-sub">Gross: ' + fmtNum(tot.iron) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Silver (Net Need)</div><div class="c-kpi-val">' + fmtNum(Math.max(0, tot.silver - bag.silver)) + '</div><div class="c-kpi-sub">Gross: ' + fmtNum(tot.silver) + '</div></div>';
+    html += '</div>';
+
+    html += '<div class="c-kpi-row">';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Noble Badges (Net)</div><div class="c-kpi-val">' + fmtExact(Math.max(0, tot.noble - bag.noble)) + '</div><div class="c-kpi-sub">Gross: ' + fmtExact(tot.noble) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Royal Badges (Net)</div><div class="c-kpi-val blue">' + fmtExact(Math.max(0, tot.royal - bag.royal)) + '</div><div class="c-kpi-sub">Gross: ' + fmtExact(tot.royal) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Celestial Badges (Net)</div><div class="c-kpi-val purple">' + fmtExact(Math.max(0, tot.celestial - bag.celestial)) + '</div><div class="c-kpi-sub">Gross: ' + fmtExact(tot.celestial) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">King\'s Emblems (Net)</div><div class="c-kpi-val red">' + fmtExact(Math.max(0, tot.emblems - bag.emblems)) + '</div><div class="c-kpi-sub">Gross: ' + fmtExact(tot.emblems) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Net Timer (Post-Helps)</div><div class="c-kpi-val green">' + fmtDuration(tot.finalPaySec) + '</div><div class="c-kpi-sub">Base: ' + fmtDuration(tot.baseSec) + ' | Deficit: ' + fmtDuration(netSpeedDeficit) + '</div></div>';
+    html += '</div>';
+
+    html += '<div class="guide-card">';
+    html += '  <h3 class="block-title" style="margin-top:0;">Target Destination Matrix (All 22 Buildings)</h3>';
+    html += '  <p class="small gray">Rows highlighted in <span class="gold bold">Gold</span> are your direct targets; rows highlighted in <span class="blue bold">Blue</span> were automatically raised by the prerequisite chain solver.</p>';
+    html += '  <div class="table-responsive" style="margin:0;">';
+    html += '    <table class="guide-table">';
+    html += '      <thead><tr><th>Building</th><th>Current</th><th>Your Target</th><th>Effective Solved Goal</th><th>Status</th></tr></thead>';
+    html += '      <tbody>';
+    BUILDING_META.forEach(function (b) {
+        var cur = parseInt(prof.buildings[b.id], 10) || 0;
+        var tgt = Math.max(cur, parseInt(prof.targets[b.id], 10) || 0);
+        var eff = plan.requiredRank[b.id];
+        var rowCls = "";
+        var statusBadge = '<span class="gray small">No Change</span>';
+        if (eff > cur) {
+            if (tgt > cur && eff === tgt) {
+                rowCls = "c-row-active";
+                statusBadge = '<span class="cpill cpill-gold">Direct Target (+' + (eff - cur) + ')</span>';
+            } else if (eff > tgt) {
+                rowCls = "c-row-prereq";
+                statusBadge = '<span class="cpill cpill-blue">Auto-Prereq &rarr; ' + formatBuildingRank(b.id, eff) + '</span>';
+            }
+        }
+        html += '<tr class="' + rowCls + '">';
+        html += '  <td><strong>' + b.name + '</strong></td>';
+        html += '  <td>' + formatBuildingRank(b.id, cur) + '</td>';
+        html += '  <td><select class="c-mini-select" onchange="onTargetBldgChange(\'' + b.id + '\', this.value)">' + buildRankOptionsHTML(b.id, tgt) + '</select></td>';
+        html += '  <td class="bold">' + formatBuildingRank(b.id, eff) + '</td>';
+        html += '  <td>' + statusBadge + '</td>';
+        html += '</tr>';
+    });
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    html += '<div class="guide-card">';
+    html += '  <h3 class="block-title" style="margin-top:0;">Topological Build Execution Sequence (' + plan.steps.length + ' Steps)</h3>';
+    if (plan.steps.length === 0) {
+        html += '  <div class="guide-info">All target buildings are already satisfied by your current city levels! Raise a target level above to compute the prerequisite path.</div>';
+    } else {
+        html += '  <div class="table-responsive" style="margin:0;max-height:540px;overflow-y:auto;">';
+        html += '    <table class="guide-table">';
+        html += '      <thead><tr><th>#</th><th>Building</th><th>Upgrade</th><th>Type</th><th class="right">Badges / Emblems</th><th class="right">Food / Wood</th><th class="right">Iron / Silver</th><th class="right">Base Time</th><th class="right">Net Time</th></tr></thead>';
+        html += '      <tbody>';
+        plan.steps.forEach(function (st) {
+            var badgeTxt = [];
+            if (st.noble) badgeTxt.push(fmtExact(st.noble) + " Noble");
+            if (st.royal) badgeTxt.push(fmtExact(st.royal) + " Royal");
+            if (st.celestial) badgeTxt.push(fmtExact(st.celestial) + " Cel");
+            if (st.emblems) badgeTxt.push(fmtExact(st.emblems) + " Emb");
+            html += '<tr>';
+            html += '  <td class="gray">' + st.order + '</td>';
+            html += '  <td><strong>' + st.bldgName + '</strong></td>';
+            html += '  <td>' + st.fromLabel + ' &rarr; <strong class="gold">' + st.toLabel + '</strong></td>';
+            html += '  <td>' + (st.isDirect ? '<span class="cpill cpill-gold">Target</span>' : '<span class="cpill cpill-blue">Prereq</span>') + '</td>';
+            html += '  <td class="c-num">' + (badgeTxt.join(", ") || "—") + '</td>';
+            html += '  <td class="c-num">' + fmtNum(st.food) + ' / ' + fmtNum(st.wood) + '</td>';
+            html += '  <td class="c-num">' + fmtNum(st.iron) + ' / ' + fmtNum(st.silver) + '</td>';
+            html += '  <td class="c-num gray">' + fmtDuration(st.baseSec) + '</td>';
+            html += '  <td class="c-num green bold">' + fmtDuration(st.finalPaySec) + '</td>';
+            html += '</tr>';
+        });
+        html += '      </tbody>';
+        html += '    </table>';
+        html += '  </div>';
+    }
+    html += '</div>';
+
+    root.innerHTML = html;
+}
+
+function renderSpeedTab() {
+    var root = document.getElementById("mount-tab-speed");
+    if (!root) return;
+    var sp = activeProfile().speed;
+    var totalPct = calcTotalSpeedBonus(sp);
+    var divisor = 1 + totalPct / 100;
+    var effPct = (100 / divisor).toFixed(2);
+
+    var html = '';
+    html += '<h2 class="section-title">3. Construction Speed Buffs Lab</h2>';
+    html += '<div class="section-subtitle">Configure Mutually Exclusive Hammers, Relics, Skills &amp; Permanent Stats</div>';
+
+    html += '<div class="c-kpi-row">';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Total Speed Bonus</div><div class="c-kpi-val green">+' + totalPct.toFixed(1) + '%</div><div class="c-kpi-sub">Additive Buff Pool</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Timer Divisor</div><div class="c-kpi-val">' + divisor.toFixed(2) + 'x</div><div class="c-kpi-sub">Base &divide; ' + divisor.toFixed(2) + '</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Effective Time %</div><div class="c-kpi-val blue">' + effPct + '%</div><div class="c-kpi-sub">Of Original Base Timer</div></div>';
+    html += '  <div class="c-kpi"><div class="c-kpi-lbl">Alliance Helps</div><div class="c-kpi-val">' + sp.helpCount + ' Helps</div><div class="c-kpi-sub">' + sp.helpPctPerHelp + '% / help + ' + sp.vipFreeMins + 'm VIP</div></div>';
+    html += '</div>';
+
+    html += '<div class="guide-two-column">';
+    html += '<div class="guide-card" style="margin-top:0;">';
+    html += '  <h3 class="block-title" style="margin-top:0;">1. Equipped Hammer (Select Only One)</h3>';
+    html += '  <p class="small gray">You can only equip one craftable/rusted hammer at a time. Selecting one automatically unselects the others.</p>';
+    var hammers = [
+        { val: 0, label: "No Hammer Equipped (+0%)" },
+        { val: 7.5, label: "Rusted Hammer (+7.5%)" },
+        { val: 10, label: "Craftable Hammer — Class D (+10%)" },
+        { val: 20, label: "Craftable Hammer — Class C (+20%)" },
+        { val: 30, label: "Craftable Hammer — Class B / Class A Combined (+30%)" }
+    ];
+    html += '  <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">';
+    hammers.forEach(function (h) {
+        var checked = parseFloat(sp.hammer) === h.val;
+        html += '<label class="c-check-card' + (checked ? ' active' : '') + '">';
+        html += '  <input type="radio" name="calc_hammer_radio" ' + (checked ? 'checked' : '') + ' onchange="onSpeedChange(\'hammer\', ' + h.val + ')">';
+        html += '  <div><strong class="white">' + h.label + '</strong></div>';
+        html += '</label>';
+    });
+    html += '  </div>';
+
+    html += '  <h3 class="block-title">2. Consumable Boost &amp; Relics</h3>';
+    html += '  <div class="c-grid-2">';
+    html += '    <div><label class="c-label">Consumable Scroll</label><select class="c-select" onchange="onSpeedChange(\'scroll\', parseFloat(this.value))">';
+    html += '      <option value="0"' + (sp.scroll == 0 ? ' selected' : '') + '>None (+0%)</option>';
+    html += '      <option value="10"' + (sp.scroll == 10 ? ' selected' : '') + '>Construction Boost (+10%)</option>';
+    html += '      <option value="20"' + (sp.scroll == 20 ? ' selected' : '') + '>Carpenter\'s Hammer 800g (+20%)</option>';
+    html += '    </select></div>';
+    html += '    <div><label class="c-label">Watcher Statue</label><select class="c-select" onchange="onSpeedChange(\'watcher\', parseFloat(this.value))">';
+    [0, 5, 10, 15, 20].forEach(function (w) {
+        html += '<option value="' + w + '"' + (sp.watcher == w ? ' selected' : '') + '>' + (w === 0 ? 'None (+0%)' : 'Watcher Statue (+' + w + '%)') + '</option>';
+    });
+    html += '    </select></div>';
+    html += '  </div>';
+
+    html += '  <div class="c-grid-2">';
+    html += '    <label class="c-check-card' + (sp.corgiBell ? ' active' : '') + '"><input type="checkbox" ' + (sp.corgiBell ? 'checked' : '') + ' onchange="onSpeedChange(\'corgiBell\', this.checked)"><div><strong class="gold">Corgi Bell (+30%)</strong><div class="small gray">Active relic burst</div></div></label>';
+    html += '    <label class="c-check-card' + (sp.spell ? ' active' : '') + '"><input type="checkbox" ' + (sp.spell ? 'checked' : '') + ' onchange="onSpeedChange(\'spell\', this.checked)"><div><strong class="blue">Construction Spell (+20%)</strong><div class="small gray">Sanctum / Rune spell</div></div></label>';
+    html += '  </div>';
+
+    html += '  <div class="c-grid-3">';
+    html += '    <div><label class="c-label">Active Ability</label><select class="c-select" onchange="onSpeedChange(\'ability\', parseFloat(this.value))">';
+    html += '      <option value="0"' + (sp.ability == 0 ? ' selected' : '') + '>None (+0%)</option>';
+    html += '      <option value="10"' + (sp.ability == 10 ? ' selected' : '') + '>Ability Tier I (+10%)</option>';
+    html += '      <option value="15"' + (sp.ability == 15 ? ' selected' : '') + '>Ability Tier II (+15%)</option>';
+    html += '    </select></div>';
+    html += '    <label class="c-check-card' + (sp.kingSkill ? ' active' : '') + '"><input type="checkbox" ' + (sp.kingSkill ? 'checked' : '') + ' onchange="onSpeedChange(\'kingSkill\', this.checked)"><div><strong class="gold">King Skill (+20%)</strong><div class="small gray">Age of Development</div></div></label>';
+    html += '    <label class="c-check-card' + (sp.knightTitle ? ' active' : '') + '"><input type="checkbox" ' + (sp.knightTitle ? 'checked' : '') + ' onchange="onSpeedChange(\'knightTitle\', this.checked)"><div><strong class="green">Humility Title (+10%)</strong><div class="small gray">Royal Knight</div></div></label>';
+    html += '  </div>';
+    html += '</div>';
+
+    html += '<div class="guide-card" style="margin-top:0;">';
+    html += '  <h3 class="block-title" style="margin-top:0;">3. Permanent Account &amp; Alliance Bonuses (%)</h3>';
+    html += '  <div class="c-grid-2">';
+    html += '    <div><label class="c-label">University Research (%)</label><input type="number" step="0.5" min="0" class="c-input" value="' + sp.researchPct + '" oninput="onSpeedChange(\'researchPct\', parseFloat(this.value)||0)"></div>';
+    html += '    <div><label class="c-label">Lord Economy Talents (%)</label><input type="number" step="0.5" min="0" class="c-input" value="' + sp.talentPct + '" oninput="onSpeedChange(\'talentPct\', parseFloat(this.value)||0)"></div>';
+    html += '    <div><label class="c-label">Gear / Gems / Dragon / VIP (%)</label><input type="number" step="0.5" min="0" class="c-input" value="' + sp.gearGemVipPct + '" oninput="onSpeedChange(\'gearGemVipPct\', parseFloat(this.value)||0)"></div>';
+    html += '    <div><label class="c-label">Alliance Territory &amp; Tech (%)</label><input type="number" step="0.5" min="0" class="c-input" value="' + sp.alliancePct + '" oninput="onSpeedChange(\'alliancePct\', parseFloat(this.value)||0)"></div>';
+    html += '  </div>';
+
+    html += '  <h3 class="block-title">4. Alliance Helps &amp; VIP Free Instant Finish</h3>';
+    html += '  <div class="c-grid-3">';
+    html += '    <div><label class="c-label">Max Alliance Helps</label><input type="number" min="0" max="30" class="c-input" value="' + sp.helpCount + '" oninput="onSpeedChange(\'helpCount\', parseInt(this.value,10)||0)"></div>';
+    html += '    <div><label class="c-label">% Reduction / Help</label><input type="number" step="0.1" min="0" max="5" class="c-input" value="' + sp.helpPctPerHelp + '" oninput="onSpeedChange(\'helpPctPerHelp\', parseFloat(this.value)||0)"></div>';
+    html += '    <div><label class="c-label">VIP Free Finish (Mins)</label><input type="number" min="0" class="c-input" value="' + sp.vipFreeMins + '" oninput="onSpeedChange(\'vipFreeMins\', parseFloat(this.value)||0)"></div>';
+    html += '  </div>';
+
+    html += '  <h3 class="block-title">Live Timer Reduction Preview</h3>';
+    html += '  <div class="table-responsive" style="margin:0;">';
+    html += '    <table class="guide-table">';
+    html += '      <thead><tr><th>Sample Base Timer</th><th class="right">After Speed %</th><th class="right">After Helps &amp; VIP</th></tr></thead>';
+    html += '      <tbody>';
+    [864000, 2592000, 8640000, 38811385].forEach(function (sampleSec) {
+        var res = calcEffectiveStepSeconds(sampleSec, sp);
+        html += '<tr>';
+        html += '  <td>' + fmtDuration(sampleSec) + '</td>';
+        html += '  <td class="c-num blue">' + fmtDuration(res.postSpeed) + '</td>';
+        html += '  <td class="c-num green bold">' + fmtDuration(res.finalPay) + '</td>';
+        html += '</tr>';
+    });
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+    html += '</div>';
+
+    root.innerHTML = html;
+}
+
+function renderMilestonesTab() {
+    var root = document.getElementById("mount-tab-milestones");
+    if (!root) return;
+
+    var html = '';
+    html += '<h2 class="section-title">4. Stronghold Milestones, Badges &amp; King\'s Emblems</h2>';
+    html += '<div class="section-subtitle">Key Troop Unlocks, Prerequisite Gates &amp; Lvl 50–55 Sub-Step Breakdown</div>';
+
+    html += '<div class="guide-card">';
+    html += '  <h3 class="block-title" style="margin-top:0;">Stronghold 50 &rarr; 55 King\'s Emblems Matrix (6 Sub-Steps per Level)</h3>';
+    html += '  <p class="small gray">Advancing from Stronghold 50 to 55 requires completing 5 sub-steps <code>(1)–(5)</code> plus <code>full</code> for Stronghold and all three primary troop buildings (<strong>Barracks &rarr; Stables &rarr; Range</strong>).</p>';
+    html += '  <div class="table-responsive" style="margin:0;">';
+    html += '    <table class="guide-table">';
+    html += '      <thead><tr><th>Target Level</th><th class="right">SH Step (1–5)</th><th class="right">SH Full</th><th class="right">SH Level Total</th><th class="right">Troop Step (1–5)</th><th class="right">Troop Full</th><th class="right">All 3 Troops Total</th><th class="right">Combined Level Total</th></tr></thead>';
+    html += '      <tbody>';
+    var grandSh = 0, grandTroop3 = 0;
+    [51, 52, 53, 54, 55].forEach(function (lv) {
+        var t = SH50_55_TIERS[lv];
+        var shTot = t.shStep * 5 + t.shFull;
+        var trOne = t.troopStep * 5 + t.troopFull;
+        var trThree = trOne * 3;
+        grandSh += shTot;
+        grandTroop3 += trThree;
+        html += '<tr>';
+        html += '  <td><strong class="gold">Level ' + lv + '</strong> (' + (lv - 1) + ' &rarr; ' + lv + ')</td>';
+        html += '  <td class="c-num">' + fmtExact(t.shStep) + '</td>';
+        html += '  <td class="c-num">' + fmtExact(t.shFull) + '</td>';
+        html += '  <td class="c-num bold">' + fmtExact(shTot) + '</td>';
+        html += '  <td class="c-num">' + fmtExact(t.troopStep) + '</td>';
+        html += '  <td class="c-num">' + fmtExact(t.troopFull) + '</td>';
+        html += '  <td class="c-num blue">' + fmtExact(trThree) + '</td>';
+        html += '  <td class="c-num red bold">' + fmtExact(shTot + trThree) + '</td>';
+        html += '</tr>';
+    });
+    html += '      <tr class="c-row-active"><td colspan="3" class="bold gold">GRAND TOTAL (SH 50 &rarr; SH 55)</td><td class="c-num bold gold">' + fmtExact(grandSh) + '</td><td colspan="2"></td><td class="c-num bold blue">' + fmtExact(grandTroop3) + '</td><td class="c-num bold red">' + fmtExact(grandSh + grandTroop3) + '</td></tr>';
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    html += '<div class="guide-card">';
+    html += '  <h3 class="block-title" style="margin-top:0;">Major Stronghold Progression Checkpoints (Lvl 10–50)</h3>';
+    html += '  <div class="table-responsive" style="margin:0;">';
+    html += '    <table class="guide-table">';
+    html += '      <thead><tr><th>Stronghold</th><th>Required Buildings</th><th>Special Currency</th><th>Key Feature / Troop Unlock</th></tr></thead>';
+    html += '      <tbody>';
+    var milestones = [
+        ["SH 10", "Wall 9 + Storehouse 9", "Resources Only", "Iron Mine unlocks; Tier 4 troops"],
+        ["SH 12", "Wall 11 + Dragon Lair 11", "Resources Only", "Silver Mine unlocks"],
+        ["SH 16", "Wall 15 + Hospital 15", "Resources Only", "Tier 6 troops; Book of War starts on Hall of War"],
+        ["SH 22", "Wall 21 + Training Ground 21", "Resources Only", "Tier 8 troops"],
+        ["SH 26", "Wall 25 + Barracks 25", "Resources Only", "Tier 9 troops"],
+        ["SH 30", "Wall 29 + Range 29", "Resources Only", "Tier 10 troops (T10 Benchmark)"],
+        ["SH 31", "Wall 30 + University 30", "280 Noble Badges", "Noble Badges era begins (L31–45)"],
+        ["SH 35", "Wall 34 + University 34", "790 Noble Badges", "Tier 11 troops (T11 Benchmark)"],
+        ["SH 40", "Wall 39 + University 39", "1,970 Noble Badges", "Final pure-Noble Stronghold level"],
+        ["SH 41", "Wall 40 + Hall of War 40", "2,100 Noble + 650 Royal", "Royal Badges introduced alongside Noble Badges"],
+        ["SH 45", "Wall 44 + University 44", "2,100 Noble + 1,400 Royal", "Tier 12 troops (T12 Benchmark)"],
+        ["SH 46", "Wall 45 + Hall of War 45", "700 Royal + 800 Celestial", "Noble Badges retired; Celestial Badges introduced"],
+        ["SH 50", "Wall 49 + University 49", "700 Royal + 1,600 Celestial", "Solar max level prior to King's Emblems"]
+    ];
+    milestones.forEach(function (m) {
+        html += '<tr><td class="bold gold">' + m[0] + '</td><td>' + m[1] + '</td><td class="blue">' + m[2] + '</td><td>' + m[3] + '</td></tr>';
+    });
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    root.innerHTML = html;
+}
+
+function renderDatabaseTab() {
+    var root = document.getElementById("mount-tab-database");
+    if (!root) return;
+    var bId = AppState.dbFilterBldg || "stronghold";
+    var meta = BUILDING_META.find(function (b) { return b.id === bId; }) || BUILDING_META[0];
+    var sp = activeProfile().speed;
+
+    var html = '';
+    html += '<h2 class="section-title">5. Complete 22-Building Level Database</h2>';
+    html += '<div class="section-subtitle">Inspect Exact Prerequisites, Badges, Resources &amp; Your Speed-Adjusted Timers</div>';
+
+    html += '<div class="calc-utility-bar">';
+    html += '  <div class="calc-utility-left" style="flex:1;">';
+    html += '    <label class="c-label" style="margin:0 6px 0 0;">Select Building:</label>';
+    html += '    <select class="c-select" style="max-width:280px;" onchange="onDbBuildingSelect(this.value)">';
+    BUILDING_META.forEach(function (b) {
+        html += '<option value="' + b.id + '"' + (b.id === bId ? ' selected' : '') + '>' + b.name + ' (Max Lvl ' + b.maxLv + ')</option>';
+    });
+    html += '    </select>';
+    html += '  </div>';
+    html += '  <div class="calc-utility-right">' + meta.note + '</div>';
+    html += '</div>';
+
+    html += '<div class="guide-card" style="margin-top:0;">';
+    html += '  <div class="table-responsive" style="margin:0;max-height:600px;overflow-y:auto;">';
+    html += '    <table class="guide-table">';
+    html += '      <thead><tr><th>Level</th><th>Prerequisites</th><th class="right">Noble / Royal / Cel</th><th class="right">Food</th><th class="right">Wood</th><th class="right">Iron</th><th class="right">Silver</th><th class="right">Base Time</th><th class="right">Your Time</th></tr></thead>';
+    html += '      <tbody>';
+    var rows = RAW_BUILDING_LEVELS[bId] || [];
+    rows.forEach(function (r) {
+        var reqs = [r[1], r[2]].filter(Boolean).join(" + ") || "None";
+        var badges = (r[3] || r[4] || r[5]) ? (r[3] + " / " + r[4] + " / " + r[5]) : "—";
+        var eff = calcEffectiveStepSeconds(r[10], sp);
+        html += '<tr>';
+        html += '  <td class="bold gold">Lvl ' + r[0] + '</td>';
+        html += '  <td>' + reqs + '</td>';
+        html += '  <td class="c-num blue">' + badges + '</td>';
+        html += '  <td class="c-num">' + fmtExact(r[6]) + '</td>';
+        html += '  <td class="c-num">' + fmtExact(r[7]) + '</td>';
+        html += '  <td class="c-num">' + fmtExact(r[8]) + '</td>';
+        html += '  <td class="c-num">' + fmtExact(r[9]) + '</td>';
+        html += '  <td class="c-num gray">' + fmtDuration(r[10]) + '</td>';
+        html += '  <td class="c-num green bold">' + fmtDuration(eff.finalPay) + '</td>';
+        html += '</tr>';
+    });
+    if (isEmblemBuilding(bId)) {
+        for (var rk = 51; rk <= 80; rk++) {
+            var st = getStepCostObject(bId, rk);
+            html += '<tr class="c-row-active">';
+            html += '  <td class="bold red">' + st.toLabel + '</td>';
+            html += '  <td>' + st.reqText + '</td>';
+            html += '  <td class="c-num red bold">' + fmtExact(st.emblems) + ' King\'s Emblems</td>';
+            html += '  <td class="c-num">—</td><td class="c-num">—</td><td class="c-num">—</td><td class="c-num">—</td><td class="c-num">—</td><td class="c-num">—</td>';
+            html += '</tr>';
+        }
+    }
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    root.innerHTML = html;
+}
+
+function renderAllCalculatorMounts() {
+    updateHeaderPills();
+    renderStatusTab();
+    renderPlannerTab();
+    renderSpeedTab();
+    renderMilestonesTab();
+    renderDatabaseTab();
+}
+
+// ============================================================================
+// 7. EVENT HANDLERS FOR INPUTS & PRESETS
+// ============================================================================
+function checkAdminGuard() {
+    if (AppState.adminLocked && !AppState.adminUnlockedSession) {
+        showToast("Admin Lock active! Unlock in Settings Drawer first.");
+        return false;
+    }
+    return true;
+}
+
+function onCurrentBldgChange(id, val) {
+    var prof = activeProfile();
+    var r = parseInt(val, 10) || 0;
+    prof.buildings[id] = r;
+    if ((prof.targets[id] || 0) < r) prof.targets[id] = r;
+    saveAppState();
+    renderAllCalculatorMounts();
+}
+
+function bulkSetCurrentLevels(lv) {
+    var prof = activeProfile();
+    BUILDING_META.forEach(function (b) {
+        prof.buildings[b.id] = lv;
+        if ((prof.targets[b.id] || 0) < lv) prof.targets[b.id] = lv;
+    });
+    saveAppState();
+    renderAllCalculatorMounts();
+    showToast("All 22 buildings set to Lvl " + lv);
+}
+
+function onBagChange(key, val) {
+    var prof = activeProfile();
+    prof.bag[key] = Math.max(0, parseFloat(val) || 0);
+    saveAppState();
+    var bag = prof.bag;
+    var bagSec = (parseFloat(bag.spDays) || 0) * 86400 + (parseFloat(bag.spHours) || 0) * 3600 + (parseFloat(bag.spMins) || 0) * 60;
+    var sumEl = document.getElementById("bag-speed-summary");
+    if (sumEl) sumEl.innerHTML = 'Total Bag Speedups: <strong class="gold">' + fmtDuration(bagSec) + '</strong>';
+    renderPlannerTab();
+}
+
+function onTargetBldgChange(id, val) {
+    var prof = activeProfile();
+    var cur = parseInt(prof.buildings[id], 10) || 0;
+    prof.targets[id] = Math.max(cur, parseInt(val, 10) || 0);
+    saveAppState();
+    renderPlannerTab();
+}
+
+function applyGoalPreset(shRank, allBldgs) {
+    var prof = activeProfile();
+    BUILDING_META.forEach(function (b) {
+        var cur = parseInt(prof.buildings[b.id], 10) || 0;
+        if (b.id === "stronghold" || allBldgs) {
+            var cap = maxRankForBuilding(b.id);
+            prof.targets[b.id] = Math.max(cur, Math.min(cap, shRank));
+        } else {
+            prof.targets[b.id] = cur;
+        }
+    });
+    saveAppState();
+    renderPlannerTab();
+    showToast("Applied preset: Stronghold " + formatBuildingRank("stronghold", shRank));
+}
+
+function resetGoalsToCurrent() {
+    var prof = activeProfile();
+    BUILDING_META.forEach(function (b) {
+        prof.targets[b.id] = parseInt(prof.buildings[b.id], 10) || 0;
+    });
+    saveAppState();
+    renderPlannerTab();
+    showToast("Targets reset to current building levels.");
+}
+
+function onSpeedChange(key, val) {
+    if (!checkAdminGuard()) { renderSpeedTab(); return; }
+    var prof = activeProfile();
+    prof.speed[key] = val;
+    saveAppState();
+    updateHeaderPills();
+    // Only re-render speed tab if not actively typing inside a numeric input, or update KPIs cleanly
+    var activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+    var activeType = document.activeElement ? (document.activeElement.type || "").toLowerCase() : "";
+    if (activeTag === "input" && activeType === "number") {
+        renderPlannerTab();
+        renderDatabaseTab();
+    } else {
+        renderAllCalculatorMounts();
+    }
+}
+
+function onDbBuildingSelect(val) {
+    AppState.dbFilterBldg = val;
+    renderDatabaseTab();
+}
+
+// ============================================================================
+// 8. SLIDING DRAWER (PROFILES, ADMIN LOCK, .MD/.TXT BACKUP & R2 SYNC)
+// ============================================================================
+function openCalcDrawer() {
+    document.getElementById("c-drawer-backdrop").style.display = "block";
+    document.getElementById("c-sliding-drawer").style.display = "block";
+    syncDrawerUI();
+}
+
+function closeCalcDrawer() {
+    document.getElementById("c-drawer-backdrop").style.display = "none";
+    document.getElementById("c-sliding-drawer").style.display = "none";
+}
+
+function switchCalcDrawerSub(tab) {
+    ["prof", "files", "r2"].forEach(function (k) {
+        document.getElementById("cdsub-btn-" + k).classList.toggle("active", k === tab);
+        document.getElementById("cdsub-panel-" + k).classList.toggle("active", k === tab);
+    });
+}
+
+function syncDrawerUI() {
+    var sel = document.getElementById("c-prof-select");
+    if (sel) {
+        sel.innerHTML = "";
+        Object.keys(AppState.profiles).forEach(function (id) {
+            var p = AppState.profiles[id];
+            var opt = document.createElement("option");
+            opt.value = id;
+            opt.textContent = p.name + (p.password ? " (Locked)" : "");
+            if (id === AppState.activeProfileId) opt.selected = true;
+            sel.appendChild(opt);
+        });
+    }
+    var prof = activeProfile();
+    var nameInp = document.getElementById("c-prof-name");
+    var lockChk = document.getElementById("c-prof-lock-chk");
+    var passInp = document.getElementById("c-prof-pass-inp");
+    if (nameInp) nameInp.value = prof.name;
+    if (lockChk) lockChk.checked = !!prof.password;
+    if (passInp) {
+        passInp.style.display = prof.password ? "block" : "none";
+        passInp.value = prof.password || "";
+    }
+    var admChk = document.getElementById("c-admin-lock-chk");
+    var admBox = document.getElementById("c-admin-setup-box");
+    var admLbl = document.getElementById("c-admin-status-lbl");
+    if (admChk) admChk.checked = AppState.adminLocked;
+    if (admBox) admBox.style.display = AppState.adminLocked ? "block" : "none";
+    if (admLbl) {
+        if (!AppState.adminLocked) {
+            admLbl.textContent = "Global Admin Mode: Open";
+            admLbl.style.color = "#34d399";
+        } else if (AppState.adminUnlockedSession) {
+            admLbl.textContent = "Global Admin Mode: Unlocked for Session";
+            admLbl.style.color = "#ffcc00";
+        } else {
+            admLbl.textContent = "Global Admin Mode: LOCKED";
+            admLbl.style.color = "#ef4444";
+        }
+    }
+    var r2Url = document.getElementById("c-r2-url");
+    var r2User = document.getElementById("c-r2-user");
+    if (r2Url) r2Url.value = AppState.r2Config.url || "";
+    if (r2User) r2User.value = AppState.r2Config.user || "";
+    refreshJsonBox();
+}
+
+function toggleCalcProfPassInput() {
+    var chk = document.getElementById("c-prof-lock-chk");
+    var inp = document.getElementById("c-prof-pass-inp");
+    if (inp) inp.style.display = chk && chk.checked ? "block" : "none";
+}
+
+function onCalcProfileSelect(newId) {
+    var target = AppState.profiles[newId];
+    if (!target) return;
+    if (target.password) {
+        document.getElementById("c-prof-unlock-box").style.display = "block";
+        document.getElementById("c-prof-unlock-pass").value = "";
+        window.__pendingProfileId = newId;
+    } else {
+        document.getElementById("c-prof-unlock-box").style.display = "none";
+        AppState.activeProfileId = newId;
+        saveAppState();
+        syncDrawerUI();
+        renderAllCalculatorMounts();
+        showToast("Switched to profile: " + target.name);
+    }
+}
+
+function unlockCalcProfile() {
+    var pid = window.__pendingProfileId;
+    var target = AppState.profiles[pid];
+    var pass = document.getElementById("c-prof-unlock-pass").value;
+    if (target && target.password === pass) {
+        AppState.activeProfileId = pid;
+        document.getElementById("c-prof-unlock-box").style.display = "none";
+        saveAppState();
+        syncDrawerUI();
+        renderAllCalculatorMounts();
+        showToast("Unlocked profile: " + target.name);
+    } else {
+        showToast("Incorrect profile password.");
+    }
+}
+
+function saveCalcProfile() {
+    var prof = activeProfile();
+    var newName = (document.getElementById("c-prof-name").value || "").trim() || "Default Lord";
+    var useLock = document.getElementById("c-prof-lock-chk").checked;
+    var newPass = useLock ? (document.getElementById("c-prof-pass-inp").value || "").trim() : "";
+    if (useLock && !newPass) {
+        showToast("Enter a password or uncheck the profile lock box.");
+        return;
+    }
+    prof.name = newName;
+    prof.password = newPass;
+    saveAppState();
+    syncDrawerUI();
+    updateHeaderPills();
+    showToast("Saved profile: " + prof.name);
+}
+
+function createNewCalcProfile() {
+    var count = Object.keys(AppState.profiles).length + 1;
+    var newId = "prof_" + Date.now();
+    AppState.profiles[newId] = createDefaultProfile("Lord Profile " + count);
+    AppState.activeProfileId = newId;
+    saveAppState();
+    syncDrawerUI();
+    renderAllCalculatorMounts();
+    showToast("Created new profile: Lord Profile " + count);
+}
+
+function promptDeleteCalcProfile() {
+    if (Object.keys(AppState.profiles).length <= 1) {
+        showToast("Cannot delete the only profile.");
+        return;
+    }
+    document.getElementById("c-del-prof-confirm").style.display = "block";
+}
+
+function cancelDeleteCalcProfile() {
+    document.getElementById("c-del-prof-confirm").style.display = "none";
+}
+
+function confirmDeleteCalcProfile() {
+    var keys = Object.keys(AppState.profiles);
+    if (keys.length <= 1) {
+        cancelDeleteCalcProfile();
+        return;
+    }
+    delete AppState.profiles[AppState.activeProfileId];
+    var remaining = Object.keys(AppState.profiles);
+    AppState.activeProfileId = remaining[0];
+    cancelDeleteCalcProfile();
+    saveAppState();
+    syncDrawerUI();
+    renderAllCalculatorMounts();
+    showToast("Profile deleted.");
+}
+
+function onCalcAdminToggle() {
+    var chk = document.getElementById("c-admin-lock-chk");
+    var box = document.getElementById("c-admin-setup-box");
+    if (!chk.checked) {
+        if (AppState.adminLocked && !AppState.adminUnlockedSession) {
+            chk.checked = true;
+            showToast("Verify Admin Password first to disable Global Admin Lock.");
+            return;
+        }
+        AppState.adminLocked = false;
+        AppState.adminPassword = "";
+        AppState.adminUnlockedSession = true;
+        saveAppState();
+        syncDrawerUI();
+        showToast("Global Admin Safeguard disabled.");
+    } else {
+        if (box) box.style.display = "block";
+    }
+}
+
+function verifyOrSetCalcAdmin() {
+    var val = (document.getElementById("c-admin-pass-inp").value || "").trim();
+    if (!val) {
+        showToast("Enter an Admin Password.");
+        return;
+    }
+    if (!AppState.adminPassword) {
+        AppState.adminPassword = val;
+        AppState.adminLocked = true;
+        AppState.adminUnlockedSession = true;
+        saveAppState();
+        syncDrawerUI();
+        showToast("Global Admin Password set and unlocked for session.");
+    } else if (val === AppState.adminPassword) {
+        AppState.adminUnlockedSession = true;
+        syncDrawerUI();
+        showToast("Global Admin Access unlocked for this session.");
+    } else {
+        showToast("Incorrect Admin Password.");
+    }
+}
+
+function refreshJsonBox() {
+    var box = document.getElementById("c-json-box");
+    if (!box) return;
+    box.value = JSON.stringify({
+        app: "KoA City Building & Upgrade Calculator",
+        version: "1.0",
+        exportedAt: new Date().toISOString(),
+        profile: activeProfile()
+    }, null, 2);
+}
+
+function downloadCalcBackup(ext) {
+    var prof = activeProfile();
+    var plan = solveUpgradePlan();
+    var tot = plan.totals;
+    var slug = prof.name.replace(/[^a-z0-9_-]+/gi, "_").toLowerCase() || "lord_profile";
+    var jsonStr = JSON.stringify({
+        app: "KoA City Building & Upgrade Calculator",
+        version: "1.0",
+        exportedAt: new Date().toISOString(),
+        profile: prof
+    }, null, 2);
+
+    var content = "";
+    var fence = "\x60\x60\x60";
+    if (ext === "md") {
+        content += "# King of Avalon — City Building Profile (" + prof.name + ")\n\n";
+        content += "- **Exported:** " + new Date().toLocaleString() + "\n";
+        content += "- **Construction Speed Bonus:** +" + calcTotalSpeedBonus(prof.speed).toFixed(1) + "%\n";
+        content += "- **Planned Upgrade Steps:** " + tot.stepsCount + "\n";
+        content += "- **Gross Totals:** Food " + fmtNum(tot.food) + " | Wood " + fmtNum(tot.wood) + " | Iron " + fmtNum(tot.iron) + " | Silver " + fmtNum(tot.silver) + "\n";
+        content += "- **Special Currencies:** Noble " + fmtExact(tot.noble) + " | Royal " + fmtExact(tot.royal) + " | Celestial " + fmtExact(tot.celestial) + " | King's Emblems " + fmtExact(tot.emblems) + "\n\n";
+        content += "## Building Levels & Targets\n\n";
+        BUILDING_META.forEach(function (b) {
+            content += "- **" + b.name + ":** " + formatBuildingRank(b.id, prof.buildings[b.id]) + " -> Target: " + formatBuildingRank(b.id, prof.targets[b.id]) + "\n";
+        });
+        content += "\n## Machine-Readable Profile Data\n\n" + fence + "json\n" + jsonStr + "\n" + fence + "\n";
+    } else {
+        content += "KING OF AVALON - CITY BUILDING PROFILE: " + prof.name + "\n";
+        content += "Exported: " + new Date().toLocaleString() + "\n";
+        content += "Speed Bonus: +" + calcTotalSpeedBonus(prof.speed).toFixed(1) + "%\n\n";
+        content += "--- JSON DATA ---\n" + jsonStr + "\n";
+    }
+
+    var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "koa_city_" + slug + "." + ext;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("Downloaded koa_city_" + slug + "." + ext);
+}
+
+function applyImportedProfilePayload(rawText) {
+    var text = String(rawText || "").trim();
+    var jsonCandidate = text;
+    var fencedMatch = text.match(/```json\s*([\s\S]*?)```/i);
+    if (fencedMatch && fencedMatch[1]) {
+        jsonCandidate = fencedMatch[1].trim();
+    } else {
+        var firstBrace = text.indexOf("{");
+        var lastBrace = text.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+            jsonCandidate = text.slice(firstBrace, lastBrace + 1);
+        }
+    }
+    var parsed = JSON.parse(jsonCandidate);
+    var incoming = parsed.profile || parsed;
+    if (!incoming || !incoming.buildings || !incoming.speed) {
+        throw new Error("Invalid profile structure.");
+    }
+    var base = createDefaultProfile(incoming.name || "Imported Lord");
+    base.password = incoming.password || "";
+    BUILDING_META.forEach(function (b) {
+        if (incoming.buildings[b.id] !== undefined) base.buildings[b.id] = parseInt(incoming.buildings[b.id], 10) || 0;
+        if (incoming.targets && incoming.targets[b.id] !== undefined) base.targets[b.id] = parseInt(incoming.targets[b.id], 10) || base.buildings[b.id];
+    });
+    if (incoming.bag) {
+        Object.keys(base.bag).forEach(function (k) {
+            if (incoming.bag[k] !== undefined) base.bag[k] = Number(incoming.bag[k]) || 0;
+        });
+    }
+    if (incoming.speed) {
+        Object.keys(base.speed).forEach(function (k) {
+            if (incoming.speed[k] !== undefined) base.speed[k] = incoming.speed[k];
+        });
+    }
+    AppState.profiles[AppState.activeProfileId] = base;
+    saveAppState();
+    syncDrawerUI();
+    renderAllCalculatorMounts();
+    showToast("Imported profile: " + base.name);
+}
+
+function handleCalcFileImport(input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+        try {
+            applyImportedProfilePayload(e.target.result);
+        } catch (err) {
+            showToast("Failed to parse backup file: " + err.message);
+        }
+        input.value = "";
+    };
+    reader.readAsText(file);
+}
+
+function copyCalcJson() {
+    var box = document.getElementById("c-json-box");
+    if (!box) return;
+    box.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(function () {
+            showToast("JSON copied to clipboard.");
+        }).catch(function () {
+            document.execCommand("copy");
+            showToast("JSON copied to clipboard.");
+        });
+    } else {
+        document.execCommand("copy");
+        showToast("JSON copied to clipboard.");
+    }
+}
+
+function importCalcFromText() {
+    var box = document.getElementById("c-json-box");
+    if (!box) return;
+    try {
+        applyImportedProfilePayload(box.value);
+    } catch (err) {
+        showToast("Invalid JSON data: " + err.message);
+    }
+}
+
+function saveCalcR2Config() {
+    AppState.r2Config.url = (document.getElementById("c-r2-url").value || "").trim();
+    AppState.r2Config.user = (document.getElementById("c-r2-user").value || "").trim();
+    saveAppState();
+}
+
+function calcR2Push() {
+    var url = (document.getElementById("c-r2-url").value || "").trim().replace(/\/+$/, "");
+    var user = (document.getElementById("c-r2-user").value || "").trim();
+    var pass = (document.getElementById("c-r2-pass").value || "").trim();
+    var statusEl = document.getElementById("c-r2-status");
+    if (!url || !user || !pass) {
+        if (statusEl) statusEl.textContent = "Status: Enter Worker URL, Username, and Password.";
+        return;
+    }
+    if (statusEl) statusEl.textContent = "Status: Uploading to Cloudflare R2...";
+    fetch(url + "/push", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            app: "koa_city_calc",
+            user: user,
+            pass: pass,
+            profile: activeProfile()
+        })
+    }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+    }).then(function () {
+        if (statusEl) statusEl.textContent = "Status: Saved to R2 at " + new Date().toLocaleTimeString();
+        showToast("Profile synced to Cloudflare R2.");
+    }).catch(function (err) {
+        if (statusEl) statusEl.textContent = "Status: Sync error (" + err.message + ")";
+        showToast("R2 Push failed: " + err.message);
+    });
+}
+
+function calcR2Pull() {
+    var url = (document.getElementById("c-r2-url").value || "").trim().replace(/\/+$/, "");
+    var user = (document.getElementById("c-r2-user").value || "").trim();
+    var pass = (document.getElementById("c-r2-pass").value || "").trim();
+    var statusEl = document.getElementById("c-r2-status");
+    if (!url || !user || !pass) {
+        if (statusEl) statusEl.textContent = "Status: Enter Worker URL, Username, and Password.";
+        return;
+    }
+    if (statusEl) statusEl.textContent = "Status: Fetching from Cloudflare R2...";
+    fetch(url + "/pull", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            app: "koa_city_calc",
+            user: user,
+            pass: pass
+        })
+    }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+    }).then(function (data) {
+        applyImportedProfilePayload(JSON.stringify(data.profile || data));
+        if (statusEl) statusEl.textContent = "Status: Loaded from R2 at " + new Date().toLocaleTimeString();
+    }).catch(function (err) {
+        if (statusEl) statusEl.textContent = "Status: Pull error (" + err.message + ")";
+        showToast("R2 Pull failed: " + err.message);
+    });
+}
+
+// ============================================================================
+// 9. V4 GUIDE ENGINE MOUNT HOOK & INITIALIZATION
+// ============================================================================
+(function hookV4GuideEngine() {
+    if (typeof renderContent === "function" && !renderContent.__calcHooked) {
+        var origRenderContent = renderContent;
+        window.renderContent = function () {
+            origRenderContent.apply(this, arguments);
+            renderAllCalculatorMounts();
+        };
+        window.renderContent.__calcHooked = true;
+    }
+})();
+
+document.addEventListener("DOMContentLoaded", function () {
+    loadAppState();
+    renderAllCalculatorMounts();
+});
+</script>
+</body>
+</html>
