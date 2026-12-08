@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Skyloft Garden &amp; PvP Guide</title>
+<!-- Developer: Aerith N.A., Discord Contact: the_broken_star -->
+<!-- Author: K16103.The Winged Cradler.AMod | Discord ID: 1481662452381913221 -->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #020912;
+  color: #e2e8f0;
+  line-height: 1.4;
+  padding: 0 8px 60px 30px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 10 Switchable Themes */
+body.theme-cyber { background-color: #040712; color: #e0f2fe; }
+body.theme-cyber .sticky-shell, body.theme-cyber .panel, body.theme-cyber .summary-card { background-color: #091024; border-color: #06b6d4; }
+body.theme-cyber h1, body.theme-cyber .sec-title { color: #22d3ee; }
+body.theme-cyber .btn-gold, body.theme-cyber .tab-btn.active { background-color: #06b6d4; border-color: #22d3ee; color: #031018; }
+
+body.theme-rose { background-color: #14070e; color: #fce7f3; }
+body.theme-rose .sticky-shell, body.theme-rose .panel, body.theme-rose .summary-card { background-color: #230d19; border-color: #be185d; }
+body.theme-rose h1, body.theme-rose .sec-title { color: #f472b6; }
+body.theme-rose .btn-gold, body.theme-rose .tab-btn.active { background-color: #ec4899; border-color: #f472b6; color: #190510; }
+
+body.theme-medieval { background-color: #17120c; color: #fef3c7; }
+body.theme-medieval .sticky-shell, body.theme-medieval .panel, body.theme-medieval .summary-card { background-color: #261d13; border-color: #92400e; }
+body.theme-medieval h1, body.theme-medieval .sec-title { color: #fbbf24; }
+body.theme-medieval .btn-gold, body.theme-medieval .tab-btn.active { background-color: #d97706; border-color: #fbbf24; color: #17120c; }
+
+body.theme-emerald { background-color: #03120c; color: #d1fae5; }
+body.theme-emerald .sticky-shell, body.theme-emerald .panel, body.theme-emerald .summary-card { background-color: #082016; border-color: #059669; }
+body.theme-emerald h1, body.theme-emerald .sec-title { color: #34d399; }
+body.theme-emerald .btn-gold, body.theme-emerald .tab-btn.active { background-color: #10b981; border-color: #34d399; color: #02140d; }
+
+body.theme-void { background-color: #06040d; color: #ede9fe; }
+body.theme-void .sticky-shell, body.theme-void .panel, body.theme-void .summary-card { background-color: #110b22; border-color: #7c3aed; }
+body.theme-void h1, body.theme-void .sec-title { color: #c4b5fd; }
+body.theme-void .btn-gold, body.theme-void .tab-btn.active { background-color: #8b5cf6; border-color: #a78bfa; color: #090414; }
+
+body.theme-crimson { background-color: #140507; color: #fee2e2; }
+body.theme-crimson .sticky-shell, body.theme-crimson .panel, body.theme-crimson .summary-card { background-color: #240a0e; border-color: #b91c1c; }
+body.theme-crimson h1, body.theme-crimson .sec-title { color: #f87171; }
+body.theme-crimson .btn-gold, body.theme-crimson .tab-btn.active { background-color: #dc2626; border-color: #f87171; color: #fff; }
+
+body.theme-frost { background-color: #07111a; color: #e0f2fe; }
+body.theme-frost .sticky-shell, body.theme-frost .panel, body.theme-frost .summary-card { background-color: #0f2030; border-color: #38bdf8; }
+body.theme-frost h1, body.theme-frost .sec-title { color: #7dd3fc; }
+body.theme-frost .btn-gold, body.theme-frost .tab-btn.active { background-color: #38bdf8; border-color: #7dd3fc; color: #041320; }
+
+body.theme-solar { background-color: #120f05; color: #fef9c3; }
+body.theme-solar .sticky-shell, body.theme-solar .panel, body.theme-solar .summary-card { background-color: #211b08; border-color: #ca8a04; }
+body.theme-solar h1, body.theme-solar .sec-title { color: #facc15; }
+body.theme-solar .btn-gold, body.theme-solar .tab-btn.active { background-color: #eab308; border-color: #facc15; color: #120f05; }
+
+body.theme-slate { background-color: #0d1117; color: #e2e8f0; }
+body.theme-slate .sticky-shell, body.theme-slate .panel, body.theme-slate .summary-card { background-color: #161b22; border-color: #475569; }
+body.theme-slate h1, body.theme-slate .sec-title { color: #93c5fd; }
+body.theme-slate .btn-gold, body.theme-slate .tab-btn.active { background-color: #60a5fa; border-color: #93c5fd; color: #0d1117; }
+
+body.admin-mode-active { background-color: #120c04 !important; }
+body.admin-mode-active .sticky-shell { border-bottom-color: #f0b429 !important; background-color: #1d1406 !important; }
+body.admin-mode-active .panel, body.admin-mode-active .summary-card { border-color: #785512 !important; }
+
+.container { width: 100%; max-width: 1180px; margin: 0 auto; }
+.clearfix:after { content: ""; display: table; clear: both; }
+
+/* Left-Edge Smart Navigation Bar */
+.edge-nav {
+  position: fixed; left: 0; top: 14%; z-index: 8600;
+  background-color: #0a1526; border: 1px solid #153258; border-left: none;
+  border-radius: 0 8px 8px 0; padding: 3px 2px; width: 26px;
+}
+.edge-btn {
+  display: block; width: 100%; background: transparent; border: none;
+  color: #38bdf8; font-size: 9px; font-weight: 800; padding: 5px 0;
+  cursor: pointer; text-align: center; border-bottom: 1px solid #153258;
+  touch-action: manipulation;
+}
+.edge-btn:last-child { border-bottom: none; }
+.edge-btn.active { color: #f0b429; background-color: #132847; }
+
+/* Sticky Compact Header + Top Bar + 6 Main Tabs */
+.sticky-shell {
+  position: sticky; top: 0; z-index: 8200;
+  background-color: #0a1526; border: 1px solid #153258; border-top: none;
+  border-bottom: 2px solid #38bdf8; border-radius: 0 0 10px 10px;
+  padding: 6px 8px 4px 8px; margin-bottom: 10px;
+}
+.top-bar { margin-bottom: 5px; overflow: hidden; }
+.top-left { float: left; }
+.top-right { float: right; text-align: right; }
+.pill {
+  display: inline-block; background-color: #10203a; border: 1px solid #38bdf8;
+  color: #38bdf8; padding: 3px 7px; border-radius: 5px; font-size: 0.7rem;
+  font-weight: 700; vertical-align: middle; margin-right: 3px;
+}
+.pill-mode { border-color: #10b981; color: #6ee7b7; background-color: #0b261f; }
+.pill-mode.is-admin { border-color: #f0b429; color: #ffd700; background-color: #3a2606; }
+
+.title-strip { text-align: center; margin-bottom: 5px; }
+.title-strip h1 { font-size: 1.08rem; color: #f0b429; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2; }
+.title-strip .sub-meta { font-size: 0.66rem; color: #94a3b8; margin-top: 2px; }
+body.compact-top .title-strip .sub-meta { display: none; }
+body.compact-top .title-strip { margin-bottom: 4px; }
+body.compact-top .title-strip h1 { font-size: 0.96rem; }
+
+/* 6 Primary Navigation Tabs */
+.tab-bar { font-size: 0; }
+.tab-btn {
+  display: inline-block; width: 15.8%; margin-right: 1%; margin-bottom: 4px;
+  background-color: #060f1d; border: 1px solid #153258; border-radius: 6px;
+  padding: 7px 2px; color: #cbd5e1; font-size: 0.66rem; font-weight: 800;
+  text-transform: uppercase; cursor: pointer; text-align: center; vertical-align: top;
+  touch-action: manipulation;
+}
+.tab-btn:last-child { margin-right: 0; }
+.tab-btn.active { background-color: #38bdf8; border-color: #38bdf8; color: #020912; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Panels & Cards */
+.panel {
+  background-color: #0a1526; border: 1px solid #153258; border-radius: 9px;
+  padding: 10px 12px; margin-bottom: 9px;
+}
+.summary-card {
+  background-color: #0a1526; border: 1px solid #153258; border-radius: 8px;
+  padding: 8px 10px; font-size: 0.78rem; margin-bottom: 8px;
+}
+.sec-title {
+  font-size: 0.84rem; color: #f0b429; text-transform: uppercase; font-weight: 800;
+  border-bottom: 1px solid #153258; padding-bottom: 4px; margin-bottom: 8px;
+}
+.info-box {
+  background-color: #0e1e36; border: 1px solid #1d4ed8; border-left: 3px solid #38bdf8;
+  border-radius: 6px; padding: 7px 10px; font-size: 0.76rem; margin-top: 6px;
+}
+.info-box strong { color: #f0b429; }
+.admin-banner {
+  display: none; background-color: #2e1e05; border: 1px solid #f0b429;
+  border-left: 4px solid #f0b429; color: #fde68a; border-radius: 7px;
+  padding: 6px 10px; font-size: 0.72rem; margin-bottom: 8px; overflow: hidden;
+}
+.storage-warn {
+  display: none; background-color: #3f1515; border: 1px solid #ef4444;
+  color: #fecaca; border-radius: 7px; padding: 7px 10px; font-size: 0.73rem; margin-bottom: 8px;
+}
+
+/* Stylish Multi-Select Toggle Chips (Pool & Rarity Filters) */
+.chip-group-row { margin-bottom: 6px; }
+.chip-group-label {
+  display: inline-block; font-size: 0.62rem; color: #94a3b8; text-transform: uppercase;
+  font-weight: 800; margin-right: 5px; vertical-align: middle;
+}
+.tgl-chip {
+  display: inline-block; padding: 3px 7px; margin: 2px 3px 2px 0;
+  border-radius: 5px; font-size: 0.66rem; font-weight: 800; cursor: pointer;
+  border: 1px solid #1e3a5f; background-color: #060f1d; color: #64748b;
+  opacity: 0.52; vertical-align: middle; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+}
+.tgl-chip.on { opacity: 1; box-shadow: 0 0 0 1px rgba(255,255,255,0.22); }
+.tgl-chip.chip-all { color: #38bdf8; border-color: #38bdf8; opacity: 0.9; }
+
+/* Compact Boxed Badges: G, P, B, S, E, G1-G7 (Progressive Intensity) */
+.bx {
+  display: inline-block; min-width: 22px; padding: 1px 5px; border-radius: 4px;
+  font-size: 0.64rem; font-weight: 900; text-align: center; line-height: 1.3;
+  vertical-align: middle; font-family: monospace;
+}
+.bx-G { background-color: #5c4308; color: #ffd700; border: 1px solid #f0b429; }
+.bx-P { background-color: #3b1764; color: #e9d5ff; border: 1px solid #a855f7; }
+.bx-B { background-color: #0c3559; color: #7dd3fc; border: 1px solid #38bdf8; }
+.bx-S { background-color: #0b3d28; color: #6ee7b7; border: 1px solid #10b981; }
+.bx-E { background-color: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+.bx-G1 { background-color: #0f293a; color: #bae6fd; border: 1px solid #38bdf8; }
+.bx-G2 { background-color: #103254; color: #93c5fd; border: 1px solid #3b82f6; }
+.bx-G3 { background-color: #1c2c66; color: #a5b4fc; border: 1px solid #6366f1; }
+.bx-G4 { background-color: #331e6e; color: #c4b5fd; border: 1px solid #8b5cf6; }
+.bx-G5 { background-color: #521566; color: #f0abfc; border: 1px solid #d946ef; }
+.bx-G6 { background-color: #6b153a; color: #fda4af; border: 1px solid #f43f5e; }
+.bx-G7 { background-color: #7c1d0c; color: #fde047; border: 1px solid #f97316; }
+
+/* Forms & Buttons */
+.row { margin-bottom: 7px; }
+.row:after { content: ""; display: table; clear: both; }
+.col-2 { float: left; width: 49%; margin-right: 2%; }
+.col-2:last-child { margin-right: 0; }
+.col-3 { float: left; width: 32%; margin-right: 2%; }
+.col-3:last-child { margin-right: 0; }
+.col-6 { float: left; width: 15.5%; margin-right: 1.4%; }
+.col-6:last-child { margin-right: 0; }
+
+label { display: block; font-size: 0.63rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+input[type="text"], input[type="password"], input[type="number"], input[type="file"], select, textarea {
+  width: 100%; background-color: #040c18; border: 1px solid #1e3a5f; border-radius: 6px;
+  padding: 5px 7px; color: #f8fafc; font-size: 0.78rem; min-height: 33px; touch-action: manipulation;
+}
+textarea { min-height: 70px; font-family: monospace; font-size: 0.71rem; }
+.notes-ta { min-height: 135px; font-family: inherit; font-size: 0.8rem; line-height: 1.5; }
+.mini-sel { width: 62px; padding: 3px 2px; font-size: 0.73rem; min-height: 29px; }
+.mini-in { width: 52px; padding: 3px 2px; font-size: 0.73rem; min-height: 29px; text-align: right; }
+
+.btn {
+  display: inline-block; background-color: #1d4ed8; border: 1px solid #38bdf8;
+  color: #fff; border-radius: 6px; padding: 6px 9px; font-size: 0.7rem;
+  font-weight: 700; text-transform: uppercase; cursor: pointer; text-align: center;
+  margin-right: 3px; margin-bottom: 3px; touch-action: manipulation;
+}
+.btn-gold { background-color: #f0b429; border-color: #f0b429; color: #020912; }
+.btn-danger { background-color: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+.btn-ghost { background-color: #10203a; border-color: #1e3a5f; color: #cbd5e1; }
+.btn-sm { padding: 4px 7px; font-size: 0.66rem; }
+.btn-block { display: block; width: 100%; margin-right: 0; margin-bottom: 5px; }
+
+/* Drawers (Left Command + Right Speedometer ROI) */
+.backdrop {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(2, 9, 18, 0.8); z-index: 9000;
+}
+.drawer-left {
+  display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 345px; max-width: 94%;
+  background-color: #060f1d; border-right: 2px solid #38bdf8; z-index: 9001;
+  overflow-y: auto; padding: 10px;
+}
+.drawer-right {
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 355px; max-width: 94%;
+  background-color: #060f1d; border-left: 2px solid #f0b429; z-index: 9002;
+  overflow-y: auto; padding: 10px;
+}
+body.admin-mode-active .drawer-left { background-color: #171005; border-right-color: #f0b429; }
+.d-subnav { margin-bottom: 8px; font-size: 0; }
+.d-subbtn {
+  display: inline-block; width: 32%; margin-right: 2%; margin-bottom: 4px;
+  background-color: #0d1b30; border: 1px solid #1e3a5f; border-radius: 5px;
+  padding: 6px 2px; color: #94a3b8; font-size: 0.63rem; font-weight: 800;
+  text-transform: uppercase; text-align: center; cursor: pointer;
+}
+.d-subbtn:nth-child(3n) { margin-right: 0; }
+.d-subbtn.active { background-color: #122947; border-color: #38bdf8; color: #38bdf8; }
+.d-subpanel { display: none; }
+.d-subpanel.active { display: block; }
+.d-card { background-color: #0a1526; border: 1px solid #153258; border-radius: 8px; padding: 9px; margin-bottom: 8px; }
+
+/* Speedometer & $0-$50 Tier Cards */
+.gauge-box { text-align: center; padding: 8px; background: #0a1526; border: 1px solid #153258; border-radius: 8px; margin-bottom: 8px; }
+.tier-card {
+  background-color: #0a1526; border: 1px solid #1e3a5f; border-left: 3px solid #f0b429;
+  border-radius: 7px; padding: 8px; margin-bottom: 6px; font-size: 0.72rem; cursor: pointer;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.tier-card:hover { border-color: #38bdf8; }
+
+/* Compact Tables */
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid #153258; border-radius: 8px; margin-bottom: 10px; }
+table.gtable { width: 100%; border-collapse: collapse; font-size: 0.73rem; }
+table.gtable th, table.gtable td { border-bottom: 1px solid #12243e; padding: 5px 5px; text-align: left; vertical-align: middle; }
+table.gtable th { background-color: #0e1d34; color: #f0b429; font-size: 0.62rem; text-transform: uppercase; font-weight: 800; white-space: nowrap; }
+table.gtable td.num, table.gtable th.num { text-align: right; font-family: monospace; white-space: nowrap; }
+table.gtable tr.row-active { background-color: #11223b; }
+table.gtable tr.row-evt-off { opacity: 0.48; background-color: #070d17; }
+.grp-row { background-color: #0d1b30 !important; cursor: pointer; }
+.grp-row td { color: #38bdf8 !important; font-weight: 800; font-size: 0.71rem; padding: 6px 8px !important; }
+
+.bldg-cell { min-width: 165px; max-width: 240px; }
+.bldg-name-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.75rem; color: #f8fafc; }
+.bldg-sub-line { font-size: 0.64rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hold-target { cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.note-dot { display: inline-block; background: #38bdf8; color: #020912; border-radius: 3px; padding: 0 3px; font-size: 0.56rem; font-weight: 800; margin-left: 3px; }
+.stat-chip {
+  display: inline-block; background: #071324; border: 1px solid #153258; border-radius: 4px;
+  padding: 1px 4px; margin: 1px 2px 1px 0; font-size: 0.64rem; color: #34d399; font-family: monospace; white-space: nowrap;
+}
+.cur-hold-pill {
+  display: inline-block; background: #10203a; border: 1px dashed #38bdf8; color: #e2e8f0;
+  border-radius: 4px; padding: 3px 6px; font-size: 0.71rem; font-weight: 700; font-family: monospace;
+  cursor: pointer; user-select: none; -webkit-user-select: none; white-space: nowrap;
+}
+.ms-btn {
+  display: inline-block; background: #10203a; border: 1px solid #1e3a5f; color: #38bdf8;
+  border-radius: 4px; padding: 1px 4px; font-size: 0.59rem; font-weight: 700; cursor: pointer; margin-left: 3px;
+}
+.ms-row { display: none; background-color: #050d1a; }
+.ms-row.open { display: table-row; }
+.ms-row td { padding: 5px 8px !important; }
+.ms-chip { display: inline-block; background: #0a1526; border: 1px solid #1e3a5f; border-radius: 4px; padding: 2px 5px; margin: 2px 3px 2px 0; font-size: 0.65rem; white-space: nowrap; }
+.ms-chip.unl { border-color: #10b981; color: #34d399; }
+.ms-chip.lck { color: #94a3b8; }
+
+/* KPI Row */
+.kpi-row { margin-bottom: 6px; overflow: hidden; }
+.kpi-card {
+  float: left; width: 23.5%; margin-right: 2%; background: #060f1d;
+  border: 1px solid #153258; border-radius: 6px; padding: 5px 4px; text-align: center;
+}
+.kpi-card:last-child { margin-right: 0; }
+.kpi-lbl { font-size: 0.58rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
+.kpi-val { font-size: 0.84rem; font-weight: 800; color: #f0b429; font-family: monospace; }
+
+/* 1:1 Square Card Gallery with 15% Centered Zoom & Attached Calibrated Bars */
+.gal-showcase {
+  background: #060f1d; border: 1px solid #153258; border-left: 3px solid #f0b429;
+  border-radius: 8px; padding: 10px; margin-bottom: 10px;
+}
+.gal-grid { font-size: 0; }
+.gal-card {
+  display: inline-block; width: 23.5%; margin-right: 2%; margin-bottom: 9px;
+  background-color: #0a1526; border: 1px solid #153258; border-radius: 8px;
+  padding: 6px; vertical-align: top; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.gal-card:nth-child(4n) { margin-right: 0; }
+.gal-card.selected { border: 2px solid #f0b429; background-color: #14223a; }
+.gal-sq {
+  position: relative; width: 100%; padding-top: 100%; background: #020912;
+  border-radius: 6px; overflow: hidden; border: 1px solid #1e3a5f; margin-bottom: 5px;
+}
+.gal-sq img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.15); transform-origin: center center;
+}
+.gal-tl { position: absolute; top: 4px; left: 4px; z-index: 3; }
+.gal-tr { position: absolute; top: 4px; right: 4px; z-index: 3; }
+.gal-bars {
+  position: absolute; bottom: 4px; left: 4px; right: 4px; z-index: 3;
+  background: rgba(2, 9, 18, 0.84); border: 1px solid #1e3a5f; border-radius: 4px; padding: 3px 4px;
+}
+.gbar-row { font-size: 9px; color: #e2e8f0; margin-bottom: 2px; overflow: hidden; }
+.gbar-track { height: 4px; background: #1e293b; border-radius: 2px; overflow: hidden; margin-top: 1px; }
+.gbar-leth { height: 100%; background: #f0b429; }
+.gbar-roi { height: 100%; background: #38bdf8; }
+
+/* Sub-tabs inside Primer */
+.subtab-bar { margin-bottom: 8px; font-size: 0; }
+.subtab-btn {
+  display: inline-block; width: 24.2%; margin-right: 1%; background: #060f1d;
+  border: 1px solid #1e3a5f; border-radius: 6px; padding: 6px 2px; color: #94a3b8;
+  font-size: 0.66rem; font-weight: 700; text-transform: uppercase; cursor: pointer; text-align: center;
+}
+.subtab-btn:last-child { margin-right: 0; }
+.subtab-btn.active { background: #f0b429; border-color: #f0b429; color: #020912; }
+.subtab-panel { display: none; }
+.subtab-panel.active { display: block; }
+
+/* Modals */
+.modal-bg {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(2, 9, 18, 0.84); z-index: 9500; padding: 14px; overflow-y: auto;
+}
+.modal-box {
+  background: #0a1526; border: 2px solid #38bdf8; border-radius: 10px;
+  max-width: 440px; margin: 32px auto 0 auto; padding: 14px;
+}
+.modal-box.gold { border-color: #f0b429; }
+
+.chk-lbl { display: inline-block; font-size: 0.72rem; color: #cbd5e1; cursor: pointer; margin-top: 3px; }
+.chk-lbl input { width: auto; min-height: auto; margin-right: 4px; vertical-align: middle; }
+.toast {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  background: #0a1526; border: 1px solid #f0b429; color: #f0b429;
+  padding: 7px 14px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; z-index: 9999; display: none;
+}
+footer { text-align: center; margin-top: 18px; padding-top: 8px; border-top: 1px solid #153258; font-size: 0.68rem; color: #94a3b8; }
+
+@media (max-width: 720px) {
+  .tab-btn { width: 32.2%; margin-right: 1.7%; }
+  .tab-btn:nth-child(3n) { margin-right: 0; }
+  .subtab-btn { width: 49%; margin-right: 2%; margin-bottom: 4px; }
+  .subtab-btn:nth-child(2n) { margin-right: 0; }
+  .col-2, .col-3 { float: none; width: 100%; margin-right: 0; margin-bottom: 5px; }
+  .col-6 { width: 32%; margin-right: 2%; margin-bottom: 4px; }
+  .col-6:nth-child(3n) { margin-right: 0; }
+  .kpi-card { width: 49%; margin-right: 2%; margin-bottom: 5px; }
+  .kpi-card:nth-child(2n) { margin-right: 0; }
+  .gal-card { width: 48.5%; margin-right: 3%; }
+  .gal-card:nth-child(4n) { margin-right: 3%; }
+  .gal-card:nth-child(2n) { margin-right: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT-EDGE SMART NAVIGATION BAR -->
+<div class="edge-nav" id="edge-nav">
+  <button type="button" class="edge-btn" onclick="window.scrollTo(0,0)">TOP</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('Standard')">S</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G1')">G1</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G2')">G2</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G3')">G3</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G4')">G4</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G5')">G5</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G6')">G6</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('G7')">G7</button>
+  <button type="button" class="edge-btn" onclick="smartJumpPool('Event')">E</button>
+  <button type="button" class="edge-btn" style="color:#f0b429;" onclick="openSpeedoDrawer()">ROI</button>
+</div>
+
+<!-- FIRST-TIME WELCOME MODAL -->
+<div id="first-time-modal" class="modal-bg">
+  <div class="modal-box gold" onclick="event.stopPropagation()">
+    <div class="sec-title">New to Skyloft Gardens?</div>
+    <p style="font-size:0.76rem; color:#cbd5e1; margin-bottom:8px;">
+      <strong>Skyloft Gardens</strong> grant permanent <strong>Troop Damage</strong>, <strong>Damage Reduction</strong>, <strong>March Capacity</strong>, and milestone buffs as you upgrade monuments and grow your garden's <strong>Tree</strong>.
+    </p>
+    <label class="chk-lbl" style="display:block; margin-bottom:10px;">
+      <input type="checkbox" id="welcome-dont-show"> Don't show this welcome prompt again
+    </label>
+    <button type="button" class="btn btn-gold btn-block" onclick="openPrimerFromWelcome()">Open "What Is Skyloft?" &amp; Tree Guide</button>
+    <button type="button" class="btn btn-ghost btn-block" onclick="closeWelcomeModal()">Go Straight to Calculator</button>
+  </div>
+</div>
+
+<!-- QUICK EDIT OWNED MODAL (LONG-PRESS CUR LV) -->
+<div id="quick-edit-modal" class="modal-bg" onclick="closeModal('quick-edit-modal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="sec-title" id="qem-title">Edit Owned Status</div>
+    <input type="hidden" id="qem-id">
+    <div class="row">
+      <div class="col-3"><label>Cur Lv</label><select id="qem-lv"></select></div>
+      <div class="col-3"><label>Spare Lv.1</label><input type="number" id="qem-spare" min="0" value="0"></div>
+      <div class="col-3"><label>Frags</label><input type="number" id="qem-frags" min="0" value="0"></div>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" onclick="saveQuickEdit()">Apply</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('quick-edit-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- BUILDING NOTE MODAL (1.5s HOLD IN USER MODE) -->
+<div id="note-modal" class="modal-bg" onclick="closeModal('note-modal')">
+  <div class="modal-box gold" onclick="event.stopPropagation()">
+    <div class="sec-title" id="nm-title">Building Notes</div>
+    <input type="hidden" id="nm-id">
+    <textarea id="nm-text" class="notes-ta" style="min-height:110px;" placeholder="Write notes for this monument..."></textarea>
+    <div style="margin-top:7px;">
+      <button type="button" class="btn btn-gold btn-sm" onclick="saveNoteModal()">Save Note</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('note-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN STAT EDIT MODAL (1.5s HOLD IN ADMIN MODE) -->
+<div id="admin-stat-modal" class="modal-bg" onclick="closeModal('admin-stat-modal')">
+  <div class="modal-box gold" onclick="event.stopPropagation()">
+    <div class="sec-title" id="asm-title">&#9889; Admin: Edit Building Stats</div>
+    <input type="hidden" id="asm-id">
+    <div style="margin-bottom:6px;">
+      <label>Override Scope</label>
+      <select id="asm-scope">
+        <option value="global" selected>Global (All Users)</option>
+        <option value="profile">User Profile Only</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="col-2"><label>Name</label><input type="text" id="asm-name"></div>
+      <div class="col-2"><label>Pool</label>
+        <select id="asm-gen"><option value="Standard">Standard</option><option value="G1">G1</option><option value="G2">G2</option><option value="G3">G3</option><option value="G4">G4</option><option value="G5">G5</option><option value="G6">G6</option><option value="G7">G7</option><option value="Event">Event</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-3"><label>Rarity</label><select id="asm-rar"><option value="Gold">Gold</option><option value="Purple">Purple</option><option value="Blue">Blue</option></select></div>
+      <div class="col-3"><label>Max Lv</label><input type="number" id="asm-max" min="1" max="150"></div>
+      <div class="col-3"><label>Lv.1 Val</label><input type="number" id="asm-lv1" step="0.01"></div>
+    </div>
+    <div class="row">
+      <div class="col-2"><label>Primary Stat</label><select id="asm-stat"></select></div>
+      <div class="col-2"><label>Step / Lv</label><input type="number" id="asm-step" step="0.001"></div>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" onclick="saveAdminStatModal()">Save Stats</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="openNoteFromAdminModal()">Open Note Instead</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('admin-stat-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- CUSTOM USD BUDGET MODAL (LONG-PRESS $0 TIER IN SPEEDOMETER) -->
+<div id="custom-usd-modal" class="modal-bg" onclick="closeModal('custom-usd-modal')">
+  <div class="modal-box gold" onclick="event.stopPropagation()">
+    <div class="sec-title">Custom USD Budget (Replaces $0 Tier)</div>
+    <label for="custom-usd-input">Enter Custom Budget (USD $)</label>
+    <input type="number" id="custom-usd-input" min="0" step="1" value="15" style="margin-bottom:8px;">
+    <button type="button" class="btn btn-gold btn-sm" onclick="applyCustomUsdTier()">Calculate Custom Budget</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('custom-usd-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- GALLERY IMAGE POPUP MODAL -->
+<div id="gal-popup-modal" class="modal-bg" onclick="closeModal('gal-popup-modal')">
+  <div class="modal-box gold" onclick="event.stopPropagation()">
+    <div class="sec-title" id="gpm-title">Monument Preview</div>
+    <div id="gpm-body"></div>
+    <div style="margin-top:8px;">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('gal-popup-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- PASSWORD-PROTECTED PROFILE DELETE MODAL -->
+<div id="del-prof-modal" class="modal-bg" onclick="closeModal('del-prof-modal')">
+  <div class="modal-box" style="border-color:#ef4444;" onclick="event.stopPropagation()">
+    <div class="sec-title" style="color:#f87171;">Confirm Profile Deletion</div>
+    <p id="dpm-msg" style="font-size:0.75rem; color:#fecaca; margin-bottom:8px;"></p>
+    <div id="dpm-pass-wrap" style="display:none; margin-bottom:8px;">
+      <label for="dpm-pass-in">Enter Profile Password (or Master Key)</label>
+      <input type="password" id="dpm-pass-in" placeholder="Password required...">
+    </div>
+    <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteProfileFinal()">Delete Permanently</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('del-prof-modal')">Cancel</button>
+  </div>
+</div>
+
+<div id="backdrop" class="backdrop" onclick="closeAllDrawers()"></div>
+
+<!-- LEFT SLIDE-OUT COMMAND DRAWER -->
+<div id="drawer-left" class="drawer-left" onclick="event.stopPropagation()">
+  <div class="clearfix" style="border-bottom:1px solid #153258; padding-bottom:6px; margin-bottom:8px;">
+    <strong id="drawer-title" style="color:#f0b429; font-size:0.84rem; text-transform:uppercase;">&#9881; Profiles &amp; Settings</strong>
+    <button type="button" class="btn btn-ghost btn-sm" style="float:right;" onclick="closeAllDrawers()">Close &#10005;</button>
+  </div>
+  <div class="d-subnav">
+    <button type="button" class="d-subbtn active" id="dsb-prof" onclick="switchDSub('prof')">Profiles</button>
+    <button type="button" class="d-subbtn" id="dsb-price" onclick="switchDSub('price')">Season/Cost</button>
+    <button type="button" class="d-subbtn" id="dsb-io" onclick="switchDSub('io')">Files/Img</button>
+    <button type="button" class="d-subbtn" id="dsb-admin" style="display:none;" onclick="switchDSub('admin')">Admin/Edit</button>
+    <button type="button" class="d-subbtn" id="dsb-r2" style="display:none;" onclick="switchDSub('r2')">Cloud/R2</button>
+  </div>
+
+  <!-- SUB 1: PROFILES, THEMES & MASTER KEY -->
+  <div id="dsp-prof" class="d-subpanel active">
+    <div class="d-card">
+      <div class="sec-title">Lord Profiles &amp; Security</div>
+      <label>Switch Profile</label>
+      <select id="prof-sel" onchange="onProfileSelectChange(this.value)" style="margin-bottom:6px;"></select>
+      <div id="prof-unlock-box" style="display:none; background:#1e1b10; border:1px solid #f0b429; padding:7px; border-radius:6px; margin-bottom:6px;">
+        <div style="font-size:0.68rem; color:#f0b429; font-weight:700; margin-bottom:4px;">&#128274; Password-Protected Profile</div>
+        <input type="password" id="prof-unlock-in" placeholder="Profile password or Master Key..." style="margin-bottom:5px;">
+        <button type="button" class="btn btn-gold btn-sm btn-block" onclick="unlockProfileSubmit()">Unlock Profile</button>
+      </div>
+      <label>Profile / Lord Name</label>
+      <input type="text" id="prof-name-in" placeholder="Lord Name" style="margin-bottom:5px;">
+      <label class="chk-lbl" style="margin-bottom:5px;">
+        <input type="checkbox" id="prof-lock-chk" onchange="toggleProfPassField()"> Protect Profile with Password
+      </label>
+      <input type="password" id="prof-pass-in" placeholder="Set profile password..." style="display:none; margin-bottom:6px;">
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="saveAllToProfile()">Save Profile &amp; Plan</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-block" onclick="createBlankProfile()">+ New Blank Profile</button>
+      <button type="button" class="btn btn-danger btn-sm btn-block" onclick="openDeleteProfileModal()">Delete Selected Profile</button>
+    </div>
+
+    <div class="d-card">
+      <div class="sec-title">Visual Theme (10 Styles)</div>
+      <select id="theme-sel" onchange="applyTheme(this.value)">
+        <option value="default">1. Command Hub (Deep Navy &amp; Gold)</option>
+        <option value="cyber">2. Cyber-Frontier (Neon Cyan)</option>
+        <option value="rose">3. Romance Serenade (Rose &amp; Crimson)</option>
+        <option value="medieval">4. High Medieval (Bronze &amp; Amber)</option>
+        <option value="emerald">5. Emerald Forest (Deep Pine &amp; Jade)</option>
+        <option value="void">6. Void Obsidian (Pitch Black &amp; Violet)</option>
+        <option value="crimson">7. Royal Crimson (Burgundy &amp; Gold)</option>
+        <option value="frost">8. Frost Citadel (Glacier &amp; Ice Blue)</option>
+        <option value="solar">9. Solar Gold (Charcoal &amp; Sunburst)</option>
+        <option value="slate">10. Slate Tactical (Steel &amp; Sky)</option>
+      </select>
+    </div>
+
+    <div class="d-card">
+      <div class="sec-title">Admin Session Unlock</div>
+      <input type="password" id="master-key-in" placeholder="Enter Master Key..." style="margin-bottom:5px;">
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="unlockAdminKey()">Unlock Admin &amp; R2 Tabs</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-block" id="btn-exit-admin" style="display:none;" onclick="exitAdminMode()">Exit Admin Mode</button>
+    </div>
+  </div>
+
+  <!-- SUB 2: SEASON TEMPLATES, TIER LIMITS & EVENT OVERRIDES -->
+  <div id="dsp-price" class="d-subpanel">
+    <div class="d-card">
+      <div class="sec-title">Season Availability &amp; Pricing Template</div>
+      <label>Active Kingdom Season</label>
+      <select id="season-sel" onchange="onSeasonChange()" style="margin-bottom:6px;">
+        <option value="ENDGAME" selected>Endgame / All Pools (S + G1–G7)</option>
+        <option value="LATE">Late Realm (S + G1–G6)</option>
+        <option value="MID">Mid Realm (S + G1–G4)</option>
+        <option value="EARLY">Early Realm (S + G1–G2)</option>
+      </select>
+      <div style="font-size:0.66rem; color:#94a3b8; margin-bottom:6px;">
+        Monuments from pools unavailable in your selected Season are excluded from your efficiency rating.
+      </div>
+      <label class="chk-lbl" style="margin-bottom:6px;">
+        <input type="checkbox" id="cfg-all-events" onchange="onPricingChange()"> Enable All Event Monuments Globally
+      </label>
+      <div class="row">
+        <div class="col-2"><label>Currency</label><input type="text" id="cfg-curr" value="Diamonds" oninput="onPricingChange()"></div>
+        <div class="col-2"><label>USD / Unit</label><input type="number" id="cfg-usd" value="0.01" step="0.001" oninput="onPricingChange()"></div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>Gold/Ch</label><input type="number" id="cfg-fg" value="1" step="0.1" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>Purp/Ch</label><input type="number" id="cfg-fp" value="2" step="0.1" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>Blue/Ch</label><input type="number" id="cfg-fb" value="10" step="0.1" oninput="onPricingChange()"></div>
+      </div>
+      <div class="row">
+        <div class="col-2"><label>Reward I Frags</label><input type="number" id="cfg-rw1" value="20" min="1" oninput="onPricingChange()"></div>
+        <div class="col-2"><label>Reward II Frags</label><input type="number" id="cfg-rw2" value="5" min="1" oninput="onPricingChange()"></div>
+      </div>
+      <div style="font-size:0.64rem; color:#f0b429; font-weight:700; margin:4px 0;">BUNDLE TIERS &amp; BUY CAPS (DEFAULT: 5 AT FIRST 4):</div>
+      <div id="tier-limits-box"></div>
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="savePricingScope()">Save Pricing to Profile</button>
+    </div>
+  </div>
+
+  <!-- SUB 3: USER-FRIENDLY FILES & IMAGES -->
+  <div id="dsp-io" class="d-subpanel">
+    <div class="d-card">
+      <div class="sec-title">1. Save or Load Your Garden Backup</div>
+      <p style="font-size:0.7rem; color:#cbd5e1; margin-bottom:7px;">
+        <strong>Why use this?</strong> Download a backup file to move your saved garden, plan, and notes to another phone, tablet, or PC—or keep a safe copy offline.
+      </p>
+      <div class="row">
+        <div class="col-2"><button type="button" class="btn btn-gold btn-sm btn-block" onclick="exportBackupFile('md')">Save Backup (.MD)</button></div>
+        <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" onclick="exportBackupFile('txt')">Save Backup (.TXT)</button></div>
+      </div>
+      <label style="margin-top:4px;">Load a Saved Backup File (.MD, .TXT, or .JSON)</label>
+      <input type="file" accept=".md,.txt,.json" onchange="importBackupFile(this)" style="margin-bottom:6px;">
+      <label>Quick Copy / Paste Backup Data</label>
+      <textarea id="backup-textarea" style="margin-bottom:5px;"></textarea>
+      <div class="row" style="margin-bottom:0;">
+        <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" onclick="copyBackupText()">Copy Text</button></div>
+        <div class="col-2"><button type="button" class="btn btn-sm btn-block" onclick="loadBackupFromText()">Load Pasted</button></div>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div class="sec-title">2. Monument Pictures (Offline &amp; Online)</div>
+      <p style="font-size:0.7rem; color:#cbd5e1; margin-bottom:6px;">
+        <strong>Offline Android / PC:</strong> Put your <code>skyloft_img</code> folder in the <em>same folder</em> as this HTML file. If a picture is missing locally, it automatically checks your online fallback links below.
+      </p>
+      <label>Local Image Folder</label>
+      <input type="text" id="img-local" value="skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:5px;">
+      <label>Online Fallback #1 (Cloudflare R2 URL)</label>
+      <input type="text" id="img-r2" placeholder="https://pub-xxxx.r2.dev/skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:5px;">
+      <label>Online Fallback #2 (GitHub Raw URL)</label>
+      <input type="text" id="img-gh" placeholder="https://raw.githubusercontent.com/user/repo/main/skyloft_img/" oninput="onImgDirChange()">
+    </div>
+  </div>
+
+  <!-- SUB 4: ADMIN / EDIT (HIDDEN UNLESS ADMIN MODE) -->
+  <div id="dsp-admin" class="d-subpanel">
+    <div class="d-card" style="border-color:#f0b429;">
+      <div class="sec-title">&#9889; Admin Building Editor</div>
+      <label>Apply Edit To</label>
+      <select id="ed-scope" style="margin-bottom:5px;">
+        <option value="global" selected>Global (All Users)</option>
+        <option value="profile">Current Profile Only</option>
+      </select>
+      <label>Select Building</label>
+      <select id="ed-sel" onchange="loadBuildingIntoDrawerEditor(this.value)" style="margin-bottom:5px;"></select>
+      <input type="hidden" id="ed-id">
+      <div class="row">
+        <div class="col-2"><label>Name</label><input type="text" id="ed-name"></div>
+        <div class="col-2"><label>Pool</label>
+          <select id="ed-gen"><option value="Standard">Standard</option><option value="G1">G1</option><option value="G2">G2</option><option value="G3">G3</option><option value="G4">G4</option><option value="G5">G5</option><option value="G6">G6</option><option value="G7">G7</option><option value="Event">Event</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>Rarity</label><select id="ed-rar"><option value="Gold">Gold</option><option value="Purple">Purple</option><option value="Blue">Blue</option></select></div>
+        <div class="col-3"><label>Max Lv</label><input type="number" id="ed-max" value="30"></div>
+        <div class="col-3"><label>Lv.1</label><input type="number" id="ed-lv1" step="0.01"></div>
+      </div>
+      <div class="row">
+        <div class="col-2"><label>Primary Stat</label><select id="ed-stat"></select></div>
+        <div class="col-2"><label>Step/Lv</label><input type="number" id="ed-step" step="0.001"></div>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="saveDrawerEditor(false)">Save Changes</button>
+      <button type="button" class="btn btn-sm btn-block" onclick="saveDrawerEditor(true)">+ Add New Monument</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-block" onclick="revertSelectedOverride()">Revert Override</button>
+    </div>
+  </div>
+
+  <!-- SUB 5: CLOUDFLARE R2 SYNC (HIDDEN UNLESS ADMIN MODE) -->
+  <div id="dsp-r2" class="d-subpanel">
+    <div class="d-card" style="border-color:#38bdf8;">
+      <div class="sec-title">Cloudflare R2 Sync (Admin)</div>
+      <label>Worker URL</label>
+      <input type="text" id="r2-url" value="https://skyloft-garden-sync.aerith.workers.dev" style="margin-bottom:5px;">
+      <div class="row">
+        <div class="col-2"><label>Username</label><input type="text" id="r2-user" placeholder="Lord Username"></div>
+        <div class="col-2"><label>Password</label><input type="password" id="r2-pass" placeholder="Password"></div>
+      </div>
+      <label>Admin / Master Secret</label>
+      <input type="password" id="r2-secret" placeholder="Optional Worker Secret" style="margin-bottom:6px;">
+      <div class="row">
+        <div class="col-2"><button type="button" class="btn btn-gold btn-sm btn-block" onclick="r2Sync('pull')">Load R2</button></div>
+        <div class="col-2"><button type="button" class="btn btn-sm btn-block" onclick="r2Sync('push','profile')">Save Profile</button></div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm btn-block" onclick="r2Sync('push','global')">Push Global Overrides to R2</button>
+      <div id="r2-msg" style="font-size:0.69rem; color:#38bdf8; margin-top:4px;">Ready &bull; skyloft-garden-sync.aerith.workers.dev</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT SLIDE-OUT SPEEDOMETER & $0-$50 ROI ANALYTICS DRAWER -->
+<div id="drawer-right" class="drawer-right" onclick="event.stopPropagation()">
+  <div class="clearfix" style="border-bottom:1px solid #153258; padding-bottom:6px; margin-bottom:8px;">
+    <strong style="color:#f0b429; font-size:0.84rem; text-transform:uppercase;">&#9889; Efficiency &amp; ROI Speedometer</strong>
+    <button type="button" class="btn btn-ghost btn-sm" style="float:right;" onclick="closeAllDrawers()">Close &#10005;</button>
+  </div>
+  <div class="gauge-box">
+    <svg width="210" height="110" viewBox="0 0 210 110">
+      <path d="M 18 96 A 87 87 0 0 1 192 96" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+      <path id="gauge-arc" d="M 18 96 A 87 87 0 0 1 192 96" fill="none" stroke="#f0b429" stroke-width="14" stroke-linecap="round" stroke-dasharray="273" stroke-dashoffset="273"/>
+      <text id="gauge-pct-txt" x="105" y="78" text-anchor="middle" fill="#f0b429" font-size="22" font-weight="bold" font-family="monospace">0%</text>
+      <text x="105" y="96" text-anchor="middle" fill="#94a3b8" font-size="9">SEASON LETHALITY EFFICIENCY</text>
+    </svg>
+    <div id="gauge-details" style="font-size:0.71rem; color:#cbd5e1;"></div>
+  </div>
+  <div style="font-size:0.67rem; color:#94a3b8; margin-bottom:6px;">
+    <strong>Best Upgrades by Budget</strong> (Tap to load into Planner &bull; <strong>Hold $0 Tier</strong> for custom USD):
+  </div>
+  <div id="speedo-tiers-list"></div>
+</div>
+
+<div class="container">
+  <!-- STICKY COMPACT SHELL: TOP BUTTONS + SHORT TITLE + 6 MAIN TABS -->
+  <div class="sticky-shell">
+    <div class="top-bar clearfix">
+      <div class="top-left">
+        <button type="button" class="btn btn-gold btn-sm" onclick="openLeftDrawer()">&#9776; Profiles</button>
+        <span class="pill" id="hdr-lord">Lord: Default</span>
+        <span class="pill pill-mode" id="hdr-mode">Lord Mode</span>
+      </div>
+      <div class="top-right">
+        <button type="button" class="btn btn-sm" onclick="openSpeedoDrawer()">&#9889; ROI</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="saveAllToProfile()">Save</button>
+      </div>
+    </div>
+
+    <div class="title-strip">
+      <h1>Skyloft Garden &amp; PvP Guide</h1>
+      <div class="sub-meta">106 Verified Monuments (S, G1–G7 &amp; Events) &bull; Android 5.1 Offline Ready</div>
+    </div>
+
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" id="nav-tab-status" onclick="switchTab('tab-status')">1. Status</button>
+      <button type="button" class="tab-btn" id="nav-tab-planner" onclick="switchTab('tab-planner')">2. Planner</button>
+      <button type="button" class="tab-btn" id="nav-tab-budget" onclick="switchTab('tab-budget')">3. Budget ROI</button>
+      <button type="button" class="tab-btn" id="nav-tab-gallery" onclick="switchTab('tab-gallery')">4. Gallery</button>
+      <button type="button" class="tab-btn" id="nav-tab-notes" onclick="switchTab('tab-notes')">5. Notes</button>
+      <button type="button" class="tab-btn" id="nav-tab-primer" onclick="switchTab('tab-primer')">6. What Is Skyloft?</button>
+    </div>
+  </div>
+
+  <div id="admin-banner" class="admin-banner clearfix">
+    <div style="float:left;"><strong>&#9889; ADMIN SESSION ACTIVE:</strong> Hold any building name to edit stats (Global/User). Admin &amp; R2 tabs unlocked.</div>
+    <button type="button" class="btn btn-ghost btn-sm" style="float:right; margin:0;" onclick="exitAdminMode()">Exit Admin</button>
+  </div>
+
+  <div id="storage-warn" class="storage-warn">
+    <strong>Offline Storage Notice:</strong> Browser storage is restricted. Use <em>Profiles &rarr; Files/Img</em> to download a <code>.md</code> or <code>.txt</code> backup before closing.
+  </div>
+
+  <!-- TAB 1: CURRENT STATUS -->
+  <div id="tab-status" class="tab-panel active">
+    <div class="panel">
+      <div class="sec-title clearfix">
+        <span>Unopened Chests &amp; Garden Summary</span>
+        <div style="float:right;">
+          <button type="button" class="btn btn-danger btn-sm" onclick="toggleClearConfirm(true)">Clear Status</button>
+        </div>
+      </div>
+      <div id="clear-confirm-box" style="display:none; background:#3b1219; border:1px solid #ef4444; border-radius:6px; padding:7px; margin-bottom:7px; font-size:0.73rem;">
+        Reset all building levels, spare copies, fragments, targets, and chests for this profile to 0?
+        <div style="margin-top:5px;">
+          <button type="button" class="btn btn-danger btn-sm" onclick="confirmClearAllStatus()">Yes, Reset to 0</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleClearConfirm(false)">Cancel</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6"><label>S Chests</label><input type="number" id="inv-Standard" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>G1</label><input type="number" id="inv-G1" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>G2</label><input type="number" id="inv-G2" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>G3</label><input type="number" id="inv-G3" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>G4</label><input type="number" id="inv-G4" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>G5</label><input type="number" id="inv-G5" value="0" min="0" oninput="onInvChange()"></div>
+      </div>
+      <div class="row">
+        <div class="col-2"><label>G6 Chests</label><input type="number" id="inv-G6" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-2"><label>G7 Chests</label><input type="number" id="inv-G7" value="0" min="0" oninput="onInvChange()"></div>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <div class="col-6"><label>Rw I (G)</label><input type="number" id="inv-rw-I_Gold" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>Rw I (P)</label><input type="number" id="inv-rw-I_Purple" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>Rw I (B)</label><input type="number" id="inv-rw-I_Blue" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>Rw II (G)</label><input type="number" id="inv-rw-II_Gold" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>Rw II (P)</label><input type="number" id="inv-rw-II_Purple" value="0" min="0" oninput="onInvChange()"></div>
+        <div class="col-6"><label>Rw II (B)</label><input type="number" id="inv-rw-II_Blue" value="0" min="0" oninput="onInvChange()"></div>
+      </div>
+      <div class="info-box" id="status-totals-box"></div>
+    </div>
+
+    <div class="summary-card">
+      <div class="row">
+        <div class="col-2"><label>Search Name or Ability (incl. Locked)</label><input type="text" id="st-search" placeholder="March, Crit, Dragon..." oninput="renderStatus()"></div>
+        <div class="col-2"><label>Sort Status By</label>
+          <select id="st-sort" onchange="renderStatus()">
+            <option value="gen">Pool (Collapsible)</option>
+            <option value="rarity">Rarity (G &rarr; B)</option>
+            <option value="pct">% Max (High &rarr; Low)</option>
+            <option value="leth">Active Lethality</option>
+            <option value="name">Name (A &rarr; Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="st-pool-chips" class="chip-group-row"></div>
+      <div id="st-rar-chips" class="chip-group-row"></div>
+      <div>
+        <label class="chk-lbl" style="margin-right:10px;"><input type="checkbox" id="st-only-owned" onchange="renderStatus()"> Hide Unowned</label>
+        <label class="chk-lbl"><input type="checkbox" id="st-hide-maxed" onchange="renderStatus()"> Hide Maxed</label>
+        <span style="font-size:0.65rem; color:#94a3b8; margin-left:8px;">Hold Event badge (0.6s) to toggle Event ON/OFF &bull; Hold Name (1.5s) for Note/Admin</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="gtable">
+        <thead>
+          <tr><th>Monument</th><th>Pool</th><th>Tier</th><th>Cur Lv</th><th class="num">Spare</th><th class="num">Frags</th><th class="num">%</th><th>Active Stats</th></tr>
+        </thead>
+        <tbody id="st-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 2: UPGRADE PLANNER -->
+  <div id="tab-planner" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title clearfix">
+        <span>Upgrade Planner (Targets Save Automatically)</span>
+        <div style="float:right;">
+          <button type="button" class="btn btn-gold btn-sm" onclick="applyPlannerToStatus()">Apply Upgrades</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="resetTargets()">Reset Targets</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>Search Name or Stat</label><input type="text" id="pl-search" placeholder="Troop Damage, March..." oninput="renderPlanner()"></div>
+        <div class="col-3"><label>Ability Filter</label>
+          <select id="pl-abil" onchange="renderPlanner()">
+            <option value="ALL">All Abilities</option>
+            <option value="Troop Damage">Troop Damage (+%)</option>
+            <option value="Troop Damage Received">Damage Received (-%)</option>
+            <option value="Crit">Critical Hit Stats</option>
+            <option value="March Capacity">March Capacity (+)</option>
+            <option value="Element">Elemental Attack</option>
+            <option value="Base">Attack / Defense / Health</option>
+          </select>
+        </div>
+        <div class="col-3"><label>Sort Planner By</label>
+          <select id="pl-sort" onchange="renderPlanner()">
+            <option value="gen">Pool (Collapsible)</option>
+            <option value="rarity">Rarity (G &rarr; B)</option>
+            <option value="leth">Lethality Gain</option>
+            <option value="roi">Best ROI (Cost / Leth)</option>
+            <option value="cost">Split Cost</option>
+            <option value="name">Name (A &rarr; Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="pl-pool-chips" class="chip-group-row"></div>
+      <div id="pl-rar-chips" class="chip-group-row"></div>
+      <div style="margin-bottom:6px;">
+        <label class="chk-lbl" style="margin-right:10px;"><input type="checkbox" id="pl-hide-unused" onchange="renderPlanner()"> Hide Unused</label>
+        <label class="chk-lbl"><input type="checkbox" id="pl-hide-maxed" onchange="renderPlanner()"> Hide Maxed</label>
+        <span style="font-size:0.65rem; color:#94a3b8; margin-left:8px;">Hold <code>Lv.X</code> (0.5s) to edit owned &bull; Hold Event <code>E</code> (0.6s) to toggle</span>
+      </div>
+      <div class="kpi-row" id="pl-kpis"></div>
+      <div class="info-box" id="pl-breakdown"></div>
+      <div class="info-box" id="pl-stat-sum" style="background:#060f1d; border-color:#153258;"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="gtable">
+        <thead>
+          <tr><th>Monument</th><th>Pool</th><th>Tier</th><th>Cur</th><th>Dest</th><th class="num">Frags</th><th class="num">Chests</th><th class="num">Split Cost</th><th class="num">Leth</th><th>Net Gain</th></tr>
+        </thead>
+        <tbody id="pl-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: BUDGET ROI MAXIMIZER -->
+  <div id="tab-budget" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">Budget, Season &amp; Inventory Stat Maximizer</div>
+      <div class="row">
+        <div class="col-3"><label>Budget (<span id="bgt-curr">Diamonds</span>)</label><input type="number" id="bgt-amt" value="495" min="0" step="1"></div>
+        <div class="col-3"><label>Goal</label>
+          <select id="bgt-obj">
+            <option value="pvp_lethality">Maximize PvP Lethality</option>
+            <option value="pvp_survival">Maximize PvP Mitigation</option>
+            <option value="pvp_balanced">Balanced PvP Power</option>
+            <option value="Troop Damage">Troop Damage (+%)</option>
+            <option value="Troop Damage Received">Damage Received (-%)</option>
+            <option value="March Capacity">March Capacity (+)</option>
+            <option value="Crit">Critical Hit Stats</option>
+          </select>
+        </div>
+        <div class="col-3"><label>Inventory</label>
+          <label class="chk-lbl"><input type="checkbox" id="bgt-use-inv" checked> Use owned chests &amp; frags first</label>
+        </div>
+      </div>
+      <div id="bgt-pool-chips" class="chip-group-row"></div>
+      <button type="button" class="btn btn-gold" onclick="runBudgetMaximizer()">Calculate Optimal Plan</button>
+      <button type="button" class="btn" onclick="loadBudgetToPlanner()">Load into Planner</button>
+      <button type="button" class="btn btn-ghost" onclick="openSpeedoDrawer()">Open $0–$50 Speedometer</button>
+    </div>
+    <div id="bgt-results"></div>
+  </div>
+
+  <!-- TAB 4: 1:1 SQUARE CARD GALLERY (15% CENTERED ZOOM) -->
+  <div id="tab-gallery" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">Monument Gallery (Tap for Showcase &bull; Hold 1.5s for Note/Admin)</div>
+      <div class="gal-showcase" id="gal-showcase"></div>
+      <div class="row" style="margin-bottom:4px;">
+        <div class="col-2"><label>Search Gallery</label><input type="text" id="gal-search" placeholder="Name or ability..." oninput="renderGallery()"></div>
+        <div class="col-2"><label>Display Options</label>
+          <div style="font-size:0.68rem; color:#94a3b8; padding-top:6px;">Images zoomed 15% centered to hide screenshot HUD borders.</div>
+        </div>
+      </div>
+      <div id="gal-pool-chips" class="chip-group-row"></div>
+      <div id="gal-rar-chips" class="chip-group-row" style="margin-bottom:0;"></div>
+    </div>
+    <div class="gal-grid" id="gal-grid"></div>
+  </div>
+
+  <!-- TAB 5: GENERAL & PER-BUILDING NOTES -->
+  <div id="tab-notes" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">General Tactical Notes</div>
+      <textarea id="gen-notes-ta" class="notes-ta" placeholder="Write rally plans, chest priorities, or reminders..." oninput="onGeneralNotesInput()"></textarea>
+    </div>
+    <div class="summary-card">
+      <div class="sec-title">Building-Specific Notes (Or Hold Any Building Name 1.5s)</div>
+      <div class="row">
+        <div class="col-2"><label>Select Building</label><select id="notes-bldg-sel" onchange="loadTabBldgNote()"></select></div>
+        <div class="col-2" style="padding-top:15px;"><button type="button" class="btn btn-gold btn-sm" onclick="saveTabBldgNote()">Save Building Note</button></div>
+      </div>
+      <textarea id="tab-bldg-note-ta" class="notes-ta" style="min-height:95px;" placeholder="Notes for selected building..."></textarea>
+    </div>
+  </div>
+
+  <!-- TAB 6: WHAT IS SKYLOFT? (OVERVIEW, TREE FUNCTION, CURVES & SETS, AUTHORS) -->
+  <div id="tab-primer" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">About Skyloft Garden &amp; Tactical Guide</div>
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" id="sub-btn-overview" onclick="switchPrimerSub('overview')">About &amp; Overview</button>
+        <button type="button" class="subtab-btn" id="sub-btn-tree" onclick="switchPrimerSub('tree')">Eternal Golden Tree</button>
+        <button type="button" class="subtab-btn" id="sub-btn-curves" onclick="switchPrimerSub('curves')">Curves &amp; Sets</button>
+        <button type="button" class="subtab-btn" id="sub-btn-authors" onclick="switchPrimerSub('authors')">Authors</button>
+      </div>
+
+      <div id="sub-panel-overview" class="subtab-panel active">
+        <div class="info-box" style="margin-top:0; line-height:1.55;">
+          <div style="font-size:0.86rem; font-weight:800; color:#f0b429; text-transform:uppercase; margin-bottom:6px;">More Than Just a Pretty Garden</div>
+          <p style="margin-bottom:7px;">Skyloft Garden is a permanent stat development system in King of Avalon that allows players to collect, build, and upgrade decorative structures to increase their combat statistics. Although it may appear to be an aesthetic feature, the Garden provides substantial opportunities to strengthen your troops.</p>
+          <p style="margin-bottom:7px;">Buildings and building fragments are obtained through various events, rewards, and other in-game opportunities. Every <strong>100 matching fragments</strong> can be synthesized into one Level 1 building. These buildings can be placed in your Garden or used to upgrade existing structures.</p>
+          <p style="margin-bottom:7px;">Upgrading buildings increases their <strong>Aesthetic Value</strong> and associated combat statistics, while certain level milestones unlock additional advanced stats. Building upgrades can also generate <strong>Golden Essence</strong>, which is used to increase the blessing level of the <strong>Eternal Golden Tree</strong>.</p>
+          <p style="margin-bottom:7px;">Some buildings are part of <strong>combination sets</strong>. These sets provide additional combat bonuses and contain individual components that <strong>must be upgraded manually</strong>, as they are not included in the Garden's Auto Upgrade function.</p>
+          <p style="margin-bottom:7px;">The Eternal Golden Tree provides a second avenue for stat development. Players can accumulate Golden Essence through building upgrades or by extracting unwanted buildings and fragments. Golden Essence is then used to upgrade the Tree's blessing level, increasing multiple combat statistics simultaneously.</p>
+          <p style="margin-bottom:7px;">Managing your Garden effectively means understanding when to build, when to upgrade, when to save, and when to extract. Even surplus fragments from maxed buildings continue to have value through the Eternal Golden Tree.</p>
+          <p style="color:#f0b429; font-weight:700; margin-bottom:0;">The Garden may be decorative, but its purpose is anything but. Every building, fragment, upgrade, and blessing is another opportunity to strengthen your account.</p>
+        </div>
+
+        <div class="info-box" style="line-height:1.55;">
+          <div style="font-size:0.86rem; font-weight:800; color:#38bdf8; text-transform:uppercase; margin-bottom:6px;">Why the Calculator Changes Everything</div>
+          <p style="margin-bottom:7px;">With <strong>over 100 monuments</strong>, multiple generations of buildings, different rarities, fragments, choice chests, upgrade requirements, and combination set bonuses, determining the best path forward can quickly become overwhelming.</p>
+          <p style="margin-bottom:7px;">The <strong>Skyloft Garden Upgrade Calculator &amp; PvP Optimizer (Skyloft Garden &amp; PvP Guide)</strong> was developed by <strong>The Broken Star</strong> (Aerith Natalia A., FFS R4 Master Tactician and Engineer) to take the guesswork out of Garden development.</p>
+          <p style="margin-bottom:7px;">Rather than evaluating buildings individually or spending resources based on whichever upgrade happens to be available, players can evaluate their Garden as an interconnected system.</p>
+          <p style="margin-bottom:7px;">The calculator brings together your existing buildings, current levels, spare copies, fragments, unopened choice chests, available upgrade paths, and budget considerations. It allows you to explore potential investments before committing valuable resources.</p>
+          <p style="margin-bottom:7px;">The most expensive building, the highest rarity building, or even the building with the largest visible stat increase may not necessarily represent the most efficient investment for your account. Two players with identical budgets may benefit from entirely different upgrade strategies based on what they already own and which combat statistics they want to strengthen.</p>
+          <p style="margin-bottom:7px;">That is what makes this tool so valuable. It is not simply a database of buildings or a calculator that adds up stats. It is a personalized strategic planning tool designed to help players recognize opportunities, maximize the value of their existing resources, and make informed decisions about future investments.</p>
+          <p style="margin-bottom:7px;">Whether you have been actively developing your Garden for years or have accumulated buildings and fragments without fully understanding their potential, this tool offers an opportunity to approach Garden development with a greater understanding of what your resources can accomplish.</p>
+          <p style="color:#34d399; font-weight:700; margin-bottom:5px;">The Garden is not just decoration. The calculator is not just math. Together, they represent an opportunity to build a stronger account with greater intention and efficiency.</p>
+          <p style="color:#f0b429; font-weight:800; margin-bottom:0;">Build with purpose. Upgrade with intention. Make every fragment count.</p>
+        </div>
+      </div>
+
+      <div id="sub-panel-tree" class="subtab-panel">
+        <div class="info-box" style="margin-top:0; line-height:1.55;">
+          <div style="font-size:0.86rem; font-weight:800; color:#f0b429; text-transform:uppercase; margin-bottom:6px;">Eternal Golden Tree &amp; Golden Essence</div>
+          <p style="margin-bottom:7px;">The <strong>Eternal Golden Tree</strong> provides a dedicated second avenue for permanent combat stat development inside your Skyloft Garden.</p>
+          <ul style="margin-left:18px; margin-bottom:7px; color:#cbd5e1;">
+            <li><strong>Earning Golden Essence:</strong> Accumulate Golden Essence automatically through building upgrades or by <strong>extracting</strong> unwanted buildings and spare fragments.</li>
+            <li><strong>Blessing Level Upgrades:</strong> Spend Golden Essence to raise the Tree's blessing level, increasing <strong>multiple combat statistics simultaneously</strong>.</li>
+            <li><strong>Zero Wasted Surplus:</strong> Even extra fragments from already maxed-out monuments retain ongoing combat value because they can be extracted into Golden Essence for the Eternal Golden Tree.</li>
+            <li><strong>Combination Set Reminder:</strong> Monuments belonging to Combination Sets (such as <em>Romance Serenade Box Set</em> and <em>Shipwreck Expedition</em>) are skipped by Auto Upgrade and must be upgraded manually.</li>
+          </ul>
+          <p style="color:#34d399; font-weight:700; margin-bottom:0;">Know when to build, when to upgrade, when to save, and when to extract—every fragment strengthens your account.</p>
+        </div>
+      </div>
+
+      <div id="sub-panel-curves" class="subtab-panel">
+        <div class="table-wrap">
+          <table class="gtable">
+            <thead><tr><th>Bracket</th><th class="num">Copies/Lv</th><th class="num">Total Copies</th><th class="num">Total Frags</th></tr></thead>
+            <tbody>
+              <tr><td>Lv. 1 &rarr; Lv. 3</td><td class="num">1</td><td class="num">3</td><td class="num">300</td></tr>
+              <tr><td>Lv. 3 &rarr; Lv. 6</td><td class="num">2</td><td class="num">9</td><td class="num">900</td></tr>
+              <tr><td>Lv. 6 &rarr; Lv. 8</td><td class="num">3</td><td class="num">15</td><td class="num">1,500</td></tr>
+              <tr><td>Lv. 8 &rarr; Lv. 10</td><td class="num">4</td><td class="num">23</td><td class="num">2,300</td></tr>
+              <tr><td>Lv. 10 &rarr; Lv. 13</td><td class="num">5</td><td class="num">38</td><td class="num">3,800</td></tr>
+              <tr><td>Lv. 13 &rarr; Lv. 20</td><td class="num">6</td><td class="num">80</td><td class="num">8,000</td></tr>
+              <tr><td>Lv. 20 &rarr; Lv. 30 (Std Max)</td><td class="num">8</td><td class="num">160</td><td class="num">16,000</td></tr>
+              <tr><td>Lv. 30 &rarr; Lv. 40</td><td class="num">10</td><td class="num">260</td><td class="num">26,000</td></tr>
+              <tr><td>Lv. 40 &rarr; Lv. 50 (G1 Max)</td><td class="num">12</td><td class="num">380</td><td class="num">38,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-box" style="margin-bottom:0;">
+          <strong>Gallery Sets:</strong> <em>Romance Serenade Box Set</em> (Draconic Bond +2.3%) &bull; <em>Shipwreck Expedition</em> (Troop Crit DMG +0.9%).
+        </div>
+      </div>
+
+      <div id="sub-panel-authors" class="subtab-panel">
+        <div class="info-box" style="margin-top:0; line-height:1.6;">
+          <div style="font-size:0.86rem; font-weight:800; color:#f0b429; text-transform:uppercase; margin-bottom:6px;">Authors &amp; Contributors</div>
+          <p style="margin-bottom:6px;"><strong>Design, Coding, Research &amp; Editing:</strong><br>
+          The Broken Star (<strong>K16103.The Winged Cradler.AMod</strong> &bull; Aerith Natalia A., FFS R4 Master Tactician and Engineer)<br>
+          Discord: <code>the_broken_star</code> (ID: <code>1481662452381913221</code>)</p>
+          <p style="margin-bottom:6px;"><strong>Foreword / About Skyloft Garden:</strong><br>
+          <strong>K5216.The Realm Moulder.Amod</strong></p>
+          <span style="color:#94a3b8; font-size:0.72rem;">Additional contributor credits and notes can be added here as the guide library grows.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Skyloft Garden &amp; PvP Guide &bull; Offline Android 5.1 Compatible</footer>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+// 1. ANDROID 5.1 ES5 FILE:// COOKIE SHIM & PURE-ES5 SHA-256
+(function () {
+  if (typeof location !== "undefined" && location.protocol === "file:") {
+    try {
+      Object.defineProperty(document, "cookie", {
+        get: function () { try { return localStorage.getItem("__file_cookies") || ""; } catch (e) { return ""; } },
+        set: function (val) {
+          try {
+            var raw = localStorage.getItem("__file_cookies") || "";
+            var existing = raw ? raw.split("; ") : [];
+            var pair = String(val).split(";")[0], key = pair.split("=")[0], updated = [], i;
+            for (i = 0; i < existing.length; i++) {
+              if (existing[i] && existing[i].indexOf(key + "=") !== 0) updated.push(existing[i]);
+            }
+            if (val.indexOf("max-age=0") === -1 && val.indexOf("1970") === -1) updated.push(pair);
+            localStorage.setItem("__file_cookies", updated.join("; "));
+          } catch (e) {}
+        }
+      });
+    } catch (err) {}
+  }
+})();
+
+function sha256Es5(ascii) {
+  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+  var mp = Math.pow, mw = mp(2, 32), i, j, res = "", words = [], abl = ascii.length * 8;
+  var hash = sha256Es5.h = sha256Es5.h || [], k = sha256Es5.k = sha256Es5.k || [], pc = k.length, ip = {};
+  for (var cand = 2; pc < 64; cand++) {
+    if (!ip[cand]) {
+      for (i = 0; i < 313; i += cand) ip[i] = cand;
+      hash[pc] = (mp(cand, 0.5) * mw) | 0;
+      k[pc++] = (mp(cand, 1 / 3) * mw) | 0;
+    }
+  }
+  ascii += "\x80";
+  while (ascii.length % 64 - 56) ascii += "\x00";
+  for (i = 0; i < ascii.length; i++) {
+    j = ascii.charCodeAt(i);
+    if (j >> 8) return "";
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((abl / mw) | 0);
+  words[words.length] = abl;
+  for (j = 0; j < words.length;) {
+    var w = words.slice(j, j += 16), oh = hash.slice(0);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+      var t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+        (w[i] = (i < 16) ? w[i] : ((w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0));
+      var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(t1 + t2) | 0].concat(hash);
+      hash[4] = (hash[4] + t1) | 0;
+      hash.pop();
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oh[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      var b = (hash[i] >> (j * 8)) & 255;
+      res += ((b < 16) ? 0 : "") + b.toString(16);
+    }
+  }
+  return res;
+}
+
+var MASTER_SALT = "koa_skyloft_r4_salt_v11";
+var MASTER_HASH_1 = sha256Es5(MASTER_SALT + ":" + "pl4n3t");
+var MASTER_HASH_2 = sha256Es5(MASTER_SALT + ":" + "The Winged Cradler");
+function isMasterKey(val) {
+  if (!val) return false;
+  var h = sha256Es5(MASTER_SALT + ":" + String(val));
+  return h === MASTER_HASH_1 || h === MASTER_HASH_2;
+}
+
+// 2. VERIFIED COPY CURVE & REWARD CHEST POOLS
+var STEP_COPIES = [0,1,1,1,2,2,2,3,3,4,4,5,5,5,6,6,6,6,6,6,6];
+function copiesToReachLevel(lv) {
+  lv = parseInt(lv, 10) || 0;
+  if (lv <= 0) return 0;
+  var tot = 0, i;
+  for (i = 1; i <= lv; i++) {
+    if (i <= 20) tot += STEP_COPIES[i];
+    else if (i <= 30) tot += 8;
+    else if (i <= 40) tot += 10;
+    else tot += 12;
+  }
+  return tot;
+}
+
+var REWARD_POOLS = {
+  I_Gold: ["church_red_dragon","oceans_embrace","romantic_ode","love_paradise","dragon_breath_fortress","eternal_lighthouse","luminous_christmas_tree","crystal_citadel","tower_of_memories","shipwreck_park","frostflame_citadel","pirate_octopus","golden_bastion","fortune_koi_paradise","floating_gardens","romance_serenade_box","sweet_dreamer","dazzling_christmas_tree","inferno_stronghold"],
+  II_Gold: ["emerald_shrine","poseidons_sanctuary","evernight_pumpkin_fortress","guardian_dragon_relic","gilded_sands_citadel","pavilion_of_endless_serenade","holly_gingerbread_sanctum","spartan_warrior","blazing_snow_citadel","celestial_crown_sanctuary","crab_lifted_coral_palace","crimson_flame_citadel","silverriver_vow_terrace","sunwheel_nexus_citadel"],
+  I_Purple: ["watcher_statue","sentinel_of_the_tides","wings_of_cupid","cupids_arrow","void_sanctuary","golden_koi_pavilion","crystal_snowflake","tower_of_glory","rubber_ducky_splash","tower_of_the_sword","golden_sanctum","lucky_lion_dance","whitestone_tower","melody_of_love","christmas_hot_air_balloon","frostflame_sanctuary","frost_castle"],
+  II_Purple: ["desert_haven","tide_beacon","evernight_enigma_spire","tidal_resonance_tower","cupids_sweet_covenant","sugarcrystal_gingerbread_isle","thunderlit_sandspire_tower","cerberus","frostfire_sanctum","turtle_guardian_fort","windwhisper_cloudhall","radiant_goddess_court","lotus_lantern_tower","gear_council_bastion","azure_tidesong_tower"],
+  I_Blue: ["oak_of_tintagel","relaxed_capybara","vow_of_roses","ring_of_roses","stellar_tower","lantern_blossom_tree","santa_claus","tower_of_eternity","black_sail","summer_beach_chair","bell_tower_of_tintagel","golden_cannon","festive_lantern","love_key","loveheart_kitty","christmas_carousel","frostflame_hall","statue_of_the_lady","enigma_tower"],
+  II_Blue: ["dawnlight_beacon","ocean_astrolabe","greeting_jack_o_lantern","wyrmling_lighthouse","crispy_gingerbread_outcrop","heartbound_departure_point","quicksand_spring_platform","manticore","astral_sentinel_statue","coconut_breeze_sandcastle","emberhold_tower","dawnlight_altar","firefly_romance_pavilion","sandvein_energy_tower"]
+};
+
+// 3. COMPLETE 106-MONUMENT VERIFIED DATABASE (COMPACT ES5 ARRAY)
+// Format: [id, name, gen, rarity, maxLv, baseStat, baseLv1, baseStep, milestones[[lv,stat,val]...], imgFile]
+var MS_GOLD_DEF = [[5,"Infantry Damage Received",-2.8],[10,"Bowmen Damage Received",-1.4],[15,"Cavalry Damage Received",-1.4],[20,"Infantry Damage",2.8],[25,"Troop Critical Hit Damage Reduction",1.0]];
+var MS_GOLD_ATK = [[5,"Cavalry Critical Hit Damage Reduction",1.4],[10,"Troop Critical Hit Damage Reduction",1.4],[15,"Infantry Critical Hit Damage Reduction",2.1],[20,"Bowmen Damage Received",-3.5],[25,"March Capacity",20000]];
+var MS_PURP_A = [[5,"Bowmen Damage Received",-0.6],[10,"Cavalry Damage Received",-0.6],[15,"Troop Damage Received",-0.6],[20,"Bowmen Critical Hit Damage",0.6],[25,"Bowmen Critical Hit Damage Reduction",0.4]];
+var MS_PURP_B = [[5,"Cavalry Critical Hit Damage Reduction",0.6],[10,"Troop Critical Hit Damage Reduction",1.5],[15,"Infantry Critical Hit Damage Reduction",0.9],[20,"Bowmen Damage Received",-1.5],[25,"March Capacity",10000]];
+var MS_BLUE_A = [[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4],[15,"Troop Damage",0.4],[20,"Troop Damage Received",-0.4],[25,"Infantry Damage",0.4]];
+var MS_BLUE_B = [[5,"Cavalry Critical Hit Damage Reduction",0.4],[10,"Troop Critical Hit Damage Reduction",0.4],[15,"Infantry Critical Hit Damage Reduction",0.6],[20,"Bowmen Damage Received",-1.0],[25,"March Capacity",5000]];
+
+var RAW_BUILDINGS = [
+  // STANDARD (18)
+  ["romance_serenade_box","Romance Serenade Box","Standard","Gold",30,"Troop Damage",3.0,0.9,[],"std_g_romance_serenade_box.jpg"],
+  ["shipwreck_park","Shipwreck Park","Standard","Gold",30,"Troop Damage",2.6,0.85,[],"std_g_shipwreck_park.jpg"],
+  ["sweet_dreamer","Sweet Dreamer","Standard","Gold",30,"Troop Damage Received",-3.0,-0.95,[],"std_g_sweet_dreamer.jpg"],
+  ["pirate_octopus","Pirate Octopus","Standard","Gold",30,"Troop Damage Received",-2.6,-0.88,[],"std_g_pirate_octopus.jpg"],
+  ["floating_gardens","Floating Gardens","Standard","Gold",30,"Troop Damage Received",-2.6,-0.5,[[5,"Infantry Critical Hit Resistance Chance",3.5],[10,"Cavalry Critical Hit Resistance Chance",3.5],[15,"Troop Critical Hit Damage",7.0]],"std_g_floating_gardens.jpg"],
+  ["fortune_koi_paradise","Fortune Koi Paradise","Standard","Gold",30,"Troop Damage",2.0,0.655,MS_GOLD_ATK,"std_g_fortune_koi_paradise.jpg"],
+  ["golden_bastion","Golden Bastion","Standard","Gold",30,"Troop Damage",2.0,0.65,[[5,"Bowmen Critical Hit Damage",1.4],[10,"Bowmen Critical Hit Damage Reduction",1.4],[15,"Infantry Damage Received",-1.4],[20,"Bowmen Damage Received",-1.4],[25,"Troop Critical Hit Damage Reduction",1.0]],"std_g_golden_bastion.jpg"],
+  ["melody_of_love","Melody of Love","Standard","Purple",30,"Troop Damage",1.7,0.55,[],"std_p_melody_of_love.jpg"],
+  ["rubber_ducky_splash","Rubber Ducky Splash","Standard","Purple",30,"Troop Damage",1.5,0.5,[],"std_p_rubber_ducky_splash.jpg"],
+  ["whitestone_tower","Whitestone Tower","Standard","Purple",30,"Troop Damage Received",-1.5,-0.3,[[5,"Infantry Critical Hit Resistance Chance",1.5],[10,"Cavalry Critical Hit Resistance Chance",1.5],[15,"Troop Critical Hit Damage",3.0]],"std_p_whitestone_tower.jpg"],
+  ["lucky_lion_dance","Lucky Lion Dance","Standard","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"std_p_lucky_lion_dance.jpg"],
+  ["golden_sanctum","Golden Sanctum","Standard","Purple",30,"Cavalry Damage",1.5,0.5,[[5,"Bowmen Critical Hit Damage",0.6],[10,"Bowmen Critical Hit Damage Reduction",0.6],[15,"Infantry Damage Received",-0.6],[20,"Bowmen Damage Received",-0.6],[25,"Troop Critical Hit Damage Reduction",0.4]],"std_p_golden_sanctum.jpg"],
+  ["relaxed_capybara","Relaxed Capybara","Standard","Blue",30,"Troop Damage",0.8,0.25,[],"std_b_relaxed_capybara.jpg"],
+  ["summer_beach_chair","Summer Beach Chair","Standard","Blue",30,"Troop Damage",0.6,0.2,[],"std_b_summer_beach_chair.jpg"],
+  ["loveheart_kitty","Loveheart Kitty","Standard","Blue",30,"Troop Damage",0.8,0.25,[],"std_b_loveheart_kitty.jpg"],
+  ["love_key","Love Key","Standard","Blue",30,"Troop Damage Received",-0.8,-0.25,[],"std_b_love_key.jpg"],
+  ["golden_cannon","Golden Cannon","Standard","Blue",30,"Troop Damage",0.6,0.2,MS_BLUE_B,"std_b_golden_cannon.jpg"],
+  ["festive_lantern","Festive Lantern","Standard","Blue",30,"Troop Damage",0.6,0.2,MS_BLUE_A,"std_b_festive_lantern.jpg"],
+  // G1 (13 - MAX LV 50)
+  ["crystal_citadel","Crystal Citadel","G1","Gold",50,"Troop Damage Received",-2.6,-0.426,[[5,"Bowmen Defense",800],[15,"Bowmen Damage",6.0],[35,"Additional Dark Element Attack",100],[40,"Troop Damage",10.0]],"g1_g_crystal_citadel.jpg"],
+  ["eternal_lighthouse","Eternal Lighthouse","G1","Gold",50,"Troop Damage Received",-2.6,-0.426,[[5,"Cavalry Defense",800],[15,"Cavalry Damage",6.0],[35,"Additional Light Element Attack",100],[40,"Troop Damage",10.0]],"g1_g_eternal_lighthouse.jpg"],
+  ["luminous_christmas_tree","Luminous Christmas Tree","G1","Gold",50,"Infantry Damage",2.6,0.5,[[5,"Bowmen Critical Hit Chance",3.5],[10,"Cavalry Critical Hit Chance",3.5],[15,"Troop Critical Hit Chance",3.5],[20,"Additional Light Element Attack",50]],"g1_g_luminous_christmas_tree.jpg"],
+  ["oceans_embrace","Ocean's Embrace","G1","Gold",50,"Troop Damage Received",-2.0,-0.65,[[5,"Infantry Damage Received",-2.8],[10,"Infantry Critical Hit Damage",1.4],[15,"Bowmen Critical Hit Damage",1.4],[20,"Infantry Damage",2.8],[25,"Troop Critical Hit Damage Reduction",1.0]],"g1_g_oceans_embrace.jpg"],
+  ["tower_of_memories","Tower of Memories","G1","Gold",50,"Troop Damage Received",-2.6,-0.426,[[5,"Infantry Defense",800],[15,"Infantry Damage",6.0],[35,"Additional Light Element Attack",100],[40,"Troop Damage",10.0]],"g1_g_tower_of_memories.jpg"],
+  ["sentinel_of_the_tides","Sentinel of the Tides","G1","Purple",50,"Cavalry Damage",1.5,0.5,[[5,"Bowmen Critical Hit Damage",0.6],[10,"Bowmen Critical Hit Damage Reduction",0.6],[15,"Infantry Damage Received",-0.6],[20,"Bowmen Damage Received",-0.6],[25,"Troop Critical Hit Damage Reduction",0.4]],"g1_p_sentinel_of_the_tides.jpg"],
+  ["tower_of_glory","Tower of Glory","G1","Purple",50,"Troop Damage",1.1,0.35,MS_PURP_B,"g1_p_tower_of_glory.jpg"],
+  ["crystal_snowflake","Crystal Snowflake","G1","Purple",50,"Troop Damage",1.1,0.35,[[5,"Troop Attack",30],[10,"Infantry Defense",45],[15,"Infantry Health",45],[20,"Bowmen Defense",45],[25,"Bowmen Health",45],[30,"Troop Damage",3.0]],"g1_p_crystal_snowflake.jpg"],
+  ["golden_koi_pavilion","Golden Koi Pavilion","G1","Purple",50,"Troop Damage Received",-1.1,-0.15,[[10,"Cavalry Damage",3.0],[20,"Infantry Damage",3.0],[30,"Bowmen Damage",3.0]],"g1_p_golden_koi_pavilion.jpg"],
+  ["black_sail","Black Sail","G1","Blue",50,"Troop Attack",20.0,15.0,[[5,"Instant Building Speedup (s)",60],[10,"Troop Defense",60],[15,"Troop Health",60]],"g1_b_black_sail.jpg"],
+  ["tower_of_eternity","Tower of Eternity","G1","Blue",50,"Troop Health",20.0,15.0,[[5,"Instant Building Speedup (s)",60],[10,"Troop Attack",60],[15,"Troop Defense",60]],"g1_b_tower_of_eternity.jpg"],
+  ["santa_claus","Santa Claus","G1","Blue",50,"Troop Health",15.0,12.0,[[15,"Troop Defense",45],[30,"Troop Attack",45],[45,"Troop Damage Received",-2.0]],"g1_b_santa_claus.jpg"],
+  ["lantern_blossom_tree","Lantern Blossom Tree","G1","Blue",50,"Troop Defense",15.0,12.0,[[15,"Troop Attack",45],[30,"Troop Health",45],[45,"Troop Damage",2.0]],"g1_b_lantern_blossom_tree.jpg"],
+  // G2 (12)
+  ["dragon_breath_fortress","Dragon Breath Fortress","G2","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"g2_g_dragon_breath_fortress.jpg"],
+  ["inferno_stronghold","Inferno Stronghold","G2","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g2_g_inferno_stronghold.jpg"],
+  ["love_paradise","Love Paradise","G2","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"g2_g_love_paradise.jpg"],
+  ["romantic_ode","Romantic Ode","G2","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g2_g_romantic_ode.jpg"],
+  ["frost_castle","Frost Castle","G2","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g2_p_frost_castle.jpg"],
+  ["void_sanctuary","Void Sanctuary","G2","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g2_p_void_sanctuary.jpg"],
+  ["cupids_arrow","Cupid's Arrow","G2","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"g2_p_cupids_arrow.jpg"],
+  ["wings_of_cupid","Wings of Cupid","G2","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"g2_p_wings_of_cupid.jpg"],
+  ["enigma_tower","Enigma Tower","G2","Blue",30,"Troop Health",150.0,67.24,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4]],"g2_b_enigma_tower.jpg"],
+  ["stellar_tower","Stellar Tower","G2","Blue",30,"Troop Health",150.0,67.24,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4]],"g2_b_stellar_tower.jpg"],
+  ["ring_of_roses","Ring of Roses","G2","Blue",30,"Troop Health",150.0,67.24,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4]],"g2_b_ring_of_roses.jpg"],
+  ["vow_of_roses","Vow of Roses","G2","Blue",30,"Troop Health",150.0,67.24,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4]],"g2_b_vow_of_roses.jpg"],
+  // G3 (12)
+  ["dazzling_christmas_tree","Dazzling Christmas Tree","G3","Gold",30,"Infantry Damage",2.6,0.65,[[5,"Bowmen Critical Hit Chance",3.5],[10,"Cavalry Critical Hit Chance",3.5],[15,"Troop Critical Hit Chance",3.5]],"g3_g_dazzling_christmas_tree.jpg"],
+  ["frostflame_citadel","Frostflame Citadel","G3","Gold",30,"Bowmen Damage",2.6,0.65,[[5,"Troop Damage Received",-2.6],[10,"Infantry Critical Hit Chance",3.5],[15,"Troop Damage",2.6]],"g3_g_frostflame_citadel.jpg"],
+  ["church_red_dragon","The Church of the Red Dragon","G3","Gold",30,"Cavalry Damage",2.6,0.65,[[5,"Bowmen Critical Hit Chance",3.5],[10,"Cavalry Critical Hit Chance",3.5],[15,"Troop Critical Hit Chance",3.5]],"g3_g_the_church_of_the_red_dr.jpg"],
+  ["christmas_hot_air_balloon","Christmas Hot Air Balloon","G3","Purple",30,"Infantry Damage Received",-1.1,-0.35,[[5,"Troop Damage Received",-1.1],[10,"Infantry Critical Hit Chance",1.5],[15,"Troop Damage",1.1]],"g3_p_christmas_hot_air_balloo.jpg"],
+  ["frostflame_sanctuary","Frostflame Sanctuary","G3","Purple",30,"Infantry Damage Received",-1.1,-0.35,[[5,"Troop Damage Received",-1.1],[10,"Infantry Critical Hit Chance",1.5],[15,"Troop Damage",1.1]],"g3_p_frostflame_sanctuary.jpg"],
+  ["tower_of_the_sword","The Tower of the Sword","G3","Purple",30,"Troop Damage",1.1,0.35,[[5,"Bowmen Critical Hit Chance",1.5],[10,"Cavalry Critical Hit Chance",1.5],[15,"Troop Critical Hit Chance",1.5]],"g3_p_the_tower_of_the_sword.jpg"],
+  ["watcher_statue","Watcher Statue","G3","Purple",30,"Troop Damage",1.1,0.35,[[5,"Bowmen Critical Hit Chance",1.5],[10,"Cavalry Critical Hit Chance",1.5],[15,"Troop Critical Hit Chance",1.5]],"g3_p_watcher_statue.jpg"],
+  ["christmas_carousel","Christmas Carousel","G3","Blue",30,"Troop Attack",100.0,50.0,[[5,"Infantry Health",100],[10,"Cavalry Health",100],[15,"Bowmen Health",100]],"g3_b_christmas_carousel.jpg"],
+  ["frostflame_hall","Frostflame Hall","G3","Blue",30,"Troop Defense",100.0,50.0,[[5,"Infantry Attack",100],[10,"Cavalry Attack",100],[15,"Bowmen Attack",100]],"g3_b_frostflame_hall.jpg"],
+  ["statue_of_the_lady","Statue of the Lady","G3","Blue",30,"Troop Health",100.0,50.0,[[5,"Infantry Defense",100],[10,"Cavalry Defense",100],[15,"Bowmen Defense",100]],"g3_b_statue_of_the_lady.jpg"],
+  ["bell_tower_of_tintagel","The Bell Tower of Tintagel","G3","Blue",30,"Troop Defense",100.0,50.0,[[5,"Infantry Attack",100],[10,"Cavalry Attack",100],[15,"Bowmen Attack",100]],"g3_b_the_bell_tower_of_tintag.jpg"],
+  ["oak_of_tintagel","The Oak of Tintagel","G3","Blue",30,"Troop Attack",100.0,50.0,[[5,"Infantry Health",100],[10,"Cavalry Health",100],[15,"Bowmen Health",100]],"g3_b_the_oak_of_tintagel.jpg"],
+  // G4 (6)
+  ["emerald_shrine","Emerald Shrine","G4","Gold",30,"Troop Damage Received",-2.0,-0.7,[[5,"Troop Critical Hit Damage",7.0],[10,"Troop Critical Hit Damage Reduction Chance",3.5],[15,"Troop Critical Hit Chance",3.5]],"g4_g_emerald_shrine.jpg"],
+  ["evernight_pumpkin_fortress","Evernight Pumpkin Fortress","G4","Gold",30,"Troop Damage Received",-2.0,-0.7,[[5,"Troop Critical Hit Damage",7.0],[10,"Troop Critical Hit Damage Reduction Chance",3.5],[15,"Troop Critical Hit Chance",3.5]],"g4_g_evernight_pumpkin_fortre.jpg"],
+  ["desert_haven","Desert Haven","G4","Purple",30,"Troop Damage Received",-1.1,-0.35,[[5,"Troop Critical Hit Damage",3.0],[10,"Troop Critical Hit Damage Reduction Chance",1.5],[15,"Troop Critical Hit Chance",1.5]],"g4_p_desert_haven.jpg"],
+  ["evernight_enigma_spire","Evernight Enigma Spire","G4","Purple",30,"Troop Damage Received",-1.1,-0.35,[[5,"Troop Critical Hit Damage",3.0],[10,"Troop Critical Hit Damage Reduction Chance",1.5],[15,"Troop Critical Hit Chance",1.5]],"g4_p_evernight_enigma_spire.jpg"],
+  ["dawnlight_beacon","Dawnlight Beacon","G4","Blue",30,"Troop Health",150.0,68.0,[[5,"Infantry Health",100],[10,"Cavalry Health",100],[15,"Bowmen Health",100]],"g4_b_dawnlight_beacon.jpg"],
+  ["greeting_jack_o_lantern","Greeting Jack-o'-lantern","G4","Blue",30,"Troop Health",150.0,68.0,[[5,"Infantry Health",100],[10,"Cavalry Health",100],[15,"Bowmen Health",100]],"g4_b_greeting_jack_o_lantern.jpg"],
+  // G5 (18)
+  ["gilded_sands_citadel","Gilded Sands Citadel","G5","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g5_g_gilded_sands_citadel.jpg"],
+  ["guardian_dragon_relic","Guardian Dragon Relic","G5","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"g5_g_guardian_dragon_relic.jpg"],
+  ["holly_gingerbread_sanctum","Holly Gingerbread Sanctum","G5","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"g5_g_holly_gingerbread_sanctu.jpg"],
+  ["pavilion_of_endless_serenade","Pavilion of Endless Serenade","G5","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g5_g_pavilion_of_endless_sere.jpg"],
+  ["poseidons_sanctuary","Poseidon's Sanctuary","G5","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g5_g_poseidons_sanctuary.jpg"],
+  ["spartan_warrior","Spartan Warrior","G5","Gold",30,"Troop Damage Received",-2.0,-0.65,[[5,"Bowmen Damage Received",-1.4],[10,"Cavalry Damage Received",-1.4],[15,"Troop Damage Received",-1.4],[20,"Bowmen Critical Hit Damage",1.4],[25,"Bowmen Critical Hit Damage Reduction",1.0],[30,"Troop Damage",2.0]],"g5_g_spartan_warrior.jpg"],
+  ["cupids_sweet_covenant","Cupid's Sweet Covenant","G5","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g5_p_cupids_sweet_covenant.jpg"],
+  ["sugarcrystal_gingerbread_isle","Sugarcrystal Gingerbread Isle","G5","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"g5_p_sugarcrystal_gingerbread.jpg"],
+  ["thunderlit_sandspire_tower","Thunderlit Sandspire Tower","G5","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g5_p_thunderlit_sandspire_tow.jpg"],
+  ["tidal_resonance_tower","Tidal Resonance Tower","G5","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"g5_p_tidal_resonance_tower.jpg"],
+  ["tide_beacon","Tide Beacon","G5","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g5_p_tide_beacon.jpg"],
+  ["cerberus","Cerberus","G5","Purple",30,"Troop Damage Received",-1.1,-0.35,[[5,"Bowmen Damage Received",-0.6],[10,"Cavalry Damage Received",-0.6],[15,"Troop Damage Received",-0.6],[20,"Bowmen Critical Hit Damage",0.6],[25,"Bowmen Critical Hit Damage Reduction",0.4],[30,"Troop Damage",1.1]],"g5_p_cerberus.jpg"],
+  ["crispy_gingerbread_outcrop","Crispy Gingerbread Outcrop","G5","Blue",30,"Troop Damage",0.6,0.2,MS_BLUE_B,"g5_b_crispy_gingerbread_outcr.jpg"],
+  ["heartbound_departure_point","Heartbound Departure Point","G5","Blue",30,"Troop Health",196.9,90.0,MS_BLUE_A,"g5_b_heartbound_departure_poi.jpg"],
+  ["ocean_astrolabe","Ocean Astrolabe","G5","Blue",30,"Troop Damage",0.6,0.2,MS_BLUE_B,"g5_b_ocean_astrolabe.jpg"],
+  ["quicksand_spring_platform","Quicksand Spring Platform","G5","Blue",30,"Troop Health",196.9,90.0,MS_BLUE_A,"g5_b_quicksand_spring_platfor.jpg"],
+  ["wyrmling_lighthouse","Wyrmling Lighthouse","G5","Blue",30,"Troop Health",196.9,90.0,MS_BLUE_A,"g5_b_wyrmling_lighthouse.jpg"],
+  ["manticore","Manticore","G5","Blue",30,"Troop Damage Received",-0.6,-0.2,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4],[15,"Troop Damage Received",-0.4],[20,"Bowmen Critical Hit Damage",0.4],[25,"Bowmen Critical Hit Damage Reduction",0.3],[30,"Troop Damage",0.6]],"g5_b_manticore.jpg"],
+  // G6 (9)
+  ["blazing_snow_citadel","Blazing Snow Citadel","G6","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g6_g_blazing_snow_citadel.jpg"],
+  ["celestial_crown_sanctuary","Celestial Crown Sanctuary","G6","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g6_g_celestial_crown_sanctuar.jpg"],
+  ["crab_lifted_coral_palace","Crab-Lifted Coral Palace","G6","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"g6_g_crab_lifted_coral_palace.jpg"],
+  ["frostfire_sanctum","Frostfire Sanctum","G6","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g6_p_frostfire_sanctum.jpg"],
+  ["turtle_guardian_fort","Turtle Guardian Fort","G6","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"g6_p_turtle_guardian_fort.jpg"],
+  ["windwhisper_cloudhall","Windwhisper Cloudhall","G6","Purple",30,"Troop Damage",1.1,0.35,MS_PURP_B,"g6_p_windwhisper_cloudhall.jpg"],
+  ["astral_sentinel_statue","Astral Sentinel Statue","G6","Blue",30,"Troop Damage",0.6,0.2,MS_BLUE_B,"g6_b_astral_sentinel_statue.jpg"],
+  ["coconut_breeze_sandcastle","Coconut Breeze Sandcastle","G6","Blue",30,"Troop Health",196.9,90.0,MS_BLUE_A,"g6_b_coconut_breeze_sandcastl.jpg"],
+  ["emberhold_tower","Emberhold Tower","G6","Blue",30,"Troop Health",196.9,90.0,MS_BLUE_A,"g6_b_emberhold_tower.jpg"],
+  // G7 (10 - VERIFIED FROM MASTER SHEET)
+  ["crimson_flame_citadel","Crimson Flame Citadel","G7","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g7_g_crimson_flame_citadel.jpg"],
+  ["silverriver_vow_terrace","Silverriver Vow Terrace","G7","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g7_g_silverriver_vow_terrace.jpg"],
+  ["sunwheel_nexus_citadel","Sunwheel Nexus Citadel","G7","Gold",30,"Troop Damage Received",-2.0,-0.65,MS_GOLD_DEF,"g7_g_sunwheel_nexus_citadel.jpg"],
+  ["radiant_goddess_court","Radiant Goddess Court","G7","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g7_p_radiant_goddess_court.jpg"],
+  ["lotus_lantern_tower","Lotus Lantern Tower","G7","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g7_p_lotus_lantern_tower.jpg"],
+  ["gear_council_bastion","Gear Council Bastion","G7","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g7_p_gear_council_bastion.jpg"],
+  ["azure_tidesong_tower","Azure Tidesong Tower","G7","Purple",30,"Troop Damage",1.5,0.5,MS_PURP_A,"g7_p_azure_tidesong_tower.jpg"],
+  ["dawnlight_altar","Dawnlight Altar","G7","Blue",30,"Troop Health",196.9,65.63,MS_BLUE_A,"g7_b_dawnlight_altar.jpg"],
+  ["firefly_romance_pavilion","Firefly Romance Pavilion","G7","Blue",30,"Troop Health",196.9,65.63,MS_BLUE_A,"g7_b_firefly_romance_pavilion.jpg"],
+  ["sandvein_energy_tower","Sandvein Energy Tower","G7","Blue",30,"Troop Health",196.9,65.63,MS_BLUE_A,"g7_b_sandvein_energy_tower.jpg"],
+  // EVENTS (8 - DISABLED BY DEFAULT UNLESS LONG-PRESSED OR ENABLED IN SETTINGS)
+  ["dragonblaze_arena","Dragonblaze Arena","Event","Gold",90,"Troop Attack",35.0,12.0,[[10,"Troop Damage",2.1],[30,"Troop Critical Hit Damage Reduction",3.5],[50,"Troop Damage",2.1],[70,"Troop Critical Hit Damage Reduction",3.5],[90,"Troop Damage",2.1]],"evt_g_dragonblaze_arena.jpg"],
+  ["gemini_zodiac","Gemini","Event","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"evt_g_gemini.jpg"],
+  ["aries_zodiac","Aries","Event","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"evt_g_aries.jpg"],
+  ["aquarius_zodiac","Aquarius","Event","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"evt_g_aquarius.jpg"],
+  ["taurus_zodiac","Taurus","Event","Gold",30,"Troop Damage",2.0,0.65,MS_GOLD_ATK,"evt_g_taurus.jpg"],
+  ["blazing_dragon_stronghold","Blazing Dragon Stronghold","Event","Purple",90,"Troop Health",20.0,7.0,[[10,"Troop Damage",0.9],[30,"Troop Critical Hit Damage Reduction",1.5],[50,"Troop Damage",0.9],[70,"Troop Critical Hit Damage Reduction",1.5],[90,"Troop Damage",0.9]],"evt_p_blazing_dragon_stronghold.jpg"],
+  ["tidebreath_spirit_pool","Tidebreath Spirit Pool","Event","Blue",30,"Troop Health",196.9,65.63,MS_BLUE_A,"evt_b_tidebreath_spirit_pool.jpg"],
+  ["scarlet_drake_city","Scarlet Drake City","Event","Blue",90,"Troop Defense",7.5,2.5,[[10,"Infantry Damage",0.7],[30,"Troop Damage",0.4],[50,"Cavalry Damage",0.7],[70,"Troop Damage",0.4],[90,"Bowmen Damage",0.7]],"evt_b_scarlet_drake_city.jpg"]
+];
+
+var ABILITY_OPTIONS = [
+  "Troop Damage","Troop Damage Received","Infantry Damage","Cavalry Damage","Bowmen Damage",
+  "Infantry Damage Received","Cavalry Damage Received","Bowmen Damage Received",
+  "Troop Attack","Troop Defense","Troop Health","Infantry Attack","Cavalry Attack","Bowmen Attack",
+  "Infantry Defense","Cavalry Defense","Bowmen Defense","Infantry Health","Cavalry Health","Bowmen Health",
+  "Troop Critical Hit Chance","Infantry Critical Hit Chance","Cavalry Critical Hit Chance","Bowmen Critical Hit Chance",
+  "Troop Critical Hit Resistance Chance","Infantry Critical Hit Resistance Chance","Cavalry Critical Hit Resistance Chance",
+  "Troop Critical Hit Damage","Infantry Critical Hit Damage","Cavalry Critical Hit Damage","Bowmen Critical Hit Damage",
+  "Troop Critical Hit Damage Reduction","Infantry Critical Hit Damage Reduction","Cavalry Critical Hit Damage Reduction","Bowmen Critical Hit Damage Reduction",
+  "Troop Critical Hit Damage Reduction Chance","March Capacity","Rally Capacity",
+  "Additional Light Element Attack","Additional Dark Element Attack","Instant Building Speedup (s)"
+];
+
+var ALL_POOLS = ["Standard","G1","G2","G3","G4","G5","G6","G7","Event"];
+var ALL_RARS = ["Gold","Purple","Blue"];
+var POOL_SHORT = { Standard:"S", G1:"G1", G2:"G2", G3:"G3", G4:"G4", G5:"G5", G6:"G6", G7:"G7", Event:"E" };
+var RAR_SHORT = { Gold:"G", Purple:"P", Blue:"B" };
+
+function defaultPricing() {
+  return {
+    season: "ENDGAME",
+    allowAllEvents: false,
+    curr: "Diamonds",
+    usdPerUnit: 0.01,
+    fragsPerBldg: 100,
+    fragPerChest: { Gold: 1, Purple: 2, Blue: 10 },
+    rw1: 20, rw2: 5,
+    tiers: [
+      { lbl: "$0.99", cost: 99, std: 4000, g57: 1000, lim: 5 },
+      { lbl: "$4.99", cost: 499, std: 20000, g57: 20000, lim: 5 },
+      { lbl: "$9.99", cost: 999, std: 30000, g57: 30000, lim: 5 },
+      { lbl: "$19.99", cost: 1999, std: 40000, g57: 40000, lim: 5 },
+      { lbl: "$49.99", cost: 4999, std: 50000, g57: 50000, lim: 0 },
+      { lbl: "$99.99", cost: 9999, std: 100000, g57: 100000, lim: 0 }
+    ]
+  };
+}
+
+// 4. STATE, MULTI-SELECT FILTERS & DEBOUNCED ES5 STORAGE
+var STORE_KEY = "koa_skyloft_v11_master";
+var BUILDINGS = [];
+var collapsedGroups = {};
+var expandedMs = {};
+var selectedGalId = "crystal_citadel";
+var adminActive = false;
+var unlockedProfs = {};
+var holdCurTimer = null, holdNameTimer = null, holdEvtTimer = null, holdUsdTimer = null, saveTimer = null;
+var customZeroUsd = 0;
+var lastSpeedoPlans = [];
+var lastBudgetPlan = [];
+
+var filterState = {
+  st:  { pools: {Standard:1,G1:1,G2:1,G3:1,G4:1,G5:1,G6:1,G7:1,Event:1}, rars: {Gold:1,Purple:1,Blue:1} },
+  pl:  { pools: {Standard:1,G1:1,G2:1,G3:1,G4:1,G5:1,G6:1,G7:1,Event:1}, rars: {Gold:1,Purple:1,Blue:1} },
+  gal: { pools: {Standard:1,G1:1,G2:1,G3:1,G4:1,G5:1,G6:1,G7:1,Event:1}, rars: {Gold:1,Purple:1,Blue:1} },
+  bgt: { pools: {Standard:1,G1:1,G2:1,G3:1,G4:1,G5:1,G6:1,G7:1}, rars: {Gold:1,Purple:1,Blue:1} }
+};
+
+var storeData = {
+  activeProf: "default",
+  welcomeSeen: false,
+  theme: "default",
+  imgCfg: { local: "skyloft_img/", r2: "", gh: "" },
+  cloudCfg: { url: "https://skyloft-garden-sync.aerith.workers.dev", user: "", adminPersisted: false },
+  globalOverrides: { pricing: defaultPricing(), edits: {}, custom: [] },
+  profiles: {}
+};
+
+function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmtNum(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function toast(msg) {
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(function(){ el.style.display = "none"; }, 2400);
+}
+
+function getActiveProf() { return storeData.profiles[storeData.activeProf]; }
+function findBldg(id) {
+  var i;
+  for (i = 0; i < BUILDINGS.length; i++) if (BUILDINGS[i].id === id) return BUILDINGS[i];
+  return null;
+}
+
+function createBlankProfileObj(name) {
+  return {
+    name: name || "Default Lord",
+    passHash: "",
+    chests: { Standard:0, G1:0, G2:0, G3:0, G4:0, G5:0, G6:0, G7:0 },
+    rwChests: { I_Gold:0, I_Purple:0, I_Blue:0, II_Gold:0, II_Purple:0, II_Blue:0 },
+    owned: {},
+    targets: {},
+    enabledEvents: {},
+    generalNotes: "",
+    bldgNotes: {},
+    overrides: { pricing: null, edits: {}, custom: [] }
+  };
+}
+
+function rebuildBuildings() {
+  var list = [], i, j, r, mArr;
+  var gOv = storeData.globalOverrides || { edits:{}, custom:[] };
+  var pOv = (getActiveProf() && getActiveProf().overrides) || { edits:{}, custom:[] };
+
+  for (i = 0; i < RAW_BUILDINGS.length; i++) {
+    r = RAW_BUILDINGS[i];
+    mArr = [];
+    for (j = 0; j < r[8].length; j++) mArr.push({ lv: r[8][j][0], stat: r[8][j][1], val: r[8][j][2] });
+    var b = { id:r[0], name:r[1], gen:r[2], rarity:r[3], maxLv:r[4], baseStat:r[5], baseLv1:r[6], baseStep:r[7], milestones:mArr, imgFile:r[9], isCustom:false, isMod:false };
+    var ed = (pOv.edits && pOv.edits[b.id]) || (gOv.edits && gOv.edits[b.id]);
+    if (ed) {
+      b.name = ed.name || b.name; b.gen = ed.gen || b.gen; b.rarity = ed.rarity || b.rarity;
+      b.maxLv = parseInt(ed.maxLv,10) || b.maxLv; b.baseStat = ed.baseStat || b.baseStat;
+      b.baseLv1 = (ed.baseLv1 !== undefined) ? parseFloat(ed.baseLv1) : b.baseLv1;
+      b.baseStep = (ed.baseStep !== undefined) ? parseFloat(ed.baseStep) : b.baseStep;
+      b.isMod = true;
+    }
+    list.push(b);
+  }
+  var customs = (gOv.custom || []).concat(pOv.custom || []);
+  for (i = 0; i < customs.length; i++) {
+    var c = cloneObj(customs[i]);
+    c.isCustom = true; c.isMod = true;
+    if (!c.milestones) c.milestones = [];
+    if (!c.imgFile) c.imgFile = "custom.jpg";
+    list.push(c);
+  }
+  BUILDINGS = list;
+  populateEditorSelects();
+}
+
+function persistDiskNow() {
+  var jsonStr = JSON.stringify(storeData);
+  var ta = document.getElementById("backup-textarea");
+  if (ta) ta.value = jsonStr;
+  var ok = false;
+  try { localStorage.setItem(STORE_KEY, jsonStr); if (localStorage.getItem(STORE_KEY) === jsonStr) ok = true; } catch (e) {}
+  document.getElementById("storage-warn").style.display = ok ? "none" : "block";
+  return ok;
+}
+function queueSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(persistDiskNow, 260);
+}
+
+function loadPersistence() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.profiles) storeData = parsed;
+    }
+  } catch (e) {}
+  if (!storeData.globalOverrides) storeData.globalOverrides = { pricing: defaultPricing(), edits:{}, custom:[] };
+  if (!storeData.globalOverrides.pricing) storeData.globalOverrides.pricing = defaultPricing();
+  if (!storeData.imgCfg) storeData.imgCfg = { local:"skyloft_img/", r2:"", gh:"" };
+  if (!storeData.cloudCfg) storeData.cloudCfg = { url:"https://skyloft-garden-sync.aerith.workers.dev", user:"", adminPersisted:false };
+  if (!storeData.profiles || Object.keys(storeData.profiles).length === 0) {
+    storeData.activeProf = "default";
+    storeData.profiles["default"] = createBlankProfileObj("Default Lord");
+  }
+  if (!storeData.profiles[storeData.activeProf]) storeData.activeProf = Object.keys(storeData.profiles)[0];
+
+  adminActive = !!storeData.cloudCfg.adminPersisted;
+  document.getElementById("img-local").value = storeData.imgCfg.local || "skyloft_img/";
+  document.getElementById("img-r2").value = storeData.imgCfg.r2 || "";
+  document.getElementById("img-gh").value = storeData.imgCfg.gh || "";
+  document.getElementById("r2-url").value = storeData.cloudCfg.url || "https://skyloft-garden-sync.aerith.workers.dev";
+  document.getElementById("r2-user").value = storeData.cloudCfg.user || "";
+  document.getElementById("theme-sel").value = storeData.theme || "default";
+
+  applyTheme(storeData.theme || "default", true);
+  loadActiveProfileToUI();
+  updateAdminUI();
+}
+
+// 5. SEASON AVAILABILITY & EVENT ENABLE LOGIC
+function isPoolInSeason(gen, season) {
+  if (gen === "Event") return true;
+  if (season === "EARLY") return (gen === "Standard" || gen === "G1" || gen === "G2");
+  if (season === "MID") return (gen === "Standard" || gen === "G1" || gen === "G2" || gen === "G3" || gen === "G4");
+  if (season === "LATE") return (gen !== "G7");
+  return true;
+}
+
+function isEventEnabled(bId) {
+  if (document.getElementById("cfg-all-events").checked) return true;
+  var p = getActiveProf();
+  return !!(p && p.enabledEvents && p.enabledEvents[bId]);
+}
+
+function isBuildingActiveForCalc(b, cfg) {
+  if (b.gen === "Event") return isEventEnabled(b.id);
+  return isPoolInSeason(b.gen, cfg.season);
+}
+
+function startEventToggleHold(bId) {
+  clearTimeout(holdEvtTimer);
+  holdEvtTimer = setTimeout(function () {
+    var p = getActiveProf();
+    if (!p.enabledEvents) p.enabledEvents = {};
+    p.enabledEvents[bId] = !p.enabledEvents[bId];
+    queueSave();
+    renderAll();
+    toast(p.enabledEvents[bId] ? "Event monument ENABLED in calculations!" : "Event monument DISABLED from calculations.");
+  }, 600);
+}
+function cancelEventToggleHold() { clearTimeout(holdEvtTimer); }
+
+// 6. PRICING, TIERS & STAT MATH
+function buildTierInputsHtml() {
+  var html = "", i;
+  for (i = 0; i < 6; i++) {
+    html += '<div style="background:#040c18; border:1px solid #1e3a5f; border-radius:5px; padding:4px; margin-bottom:4px;">' +
+      '<div style="font-size:0.62rem; color:#f0b429; font-weight:700;" id="t-lbl-' + i + '">Tier ' + (i+1) + '</div>' +
+      '<div class="row" style="margin-bottom:0;">' +
+        '<div style="float:left;width:24%;margin-right:1.3%;"><label>Price</label><input type="number" id="t-cost-' + i + '" min="0" oninput="onPricingChange()"></div>' +
+        '<div style="float:left;width:26%;margin-right:1.3%;"><label>S-G4</label><input type="number" id="t-std-' + i + '" min="1" oninput="onPricingChange()"></div>' +
+        '<div style="float:left;width:26%;margin-right:1.3%;"><label>G5-7</label><input type="number" id="t-g57-' + i + '" min="1" oninput="onPricingChange()"></div>' +
+        '<div style="float:left;width:20%;"><label>Cap</label><input type="number" id="t-lim-' + i + '" min="0" oninput="onPricingChange()"></div>' +
+      '</div></div>';
+  }
+  document.getElementById("tier-limits-box").innerHTML = html;
+}
+
+function applyPricingToUI(pr) {
+  document.getElementById("season-sel").value = pr.season || "ENDGAME";
+  document.getElementById("cfg-all-events").checked = !!pr.allowAllEvents;
+  document.getElementById("cfg-curr").value = pr.curr || "Diamonds";
+  document.getElementById("cfg-usd").value = (pr.usdPerUnit !== undefined) ? pr.usdPerUnit : 0.01;
+  document.getElementById("cfg-fg").value = pr.fragPerChest.Gold || 1;
+  document.getElementById("cfg-fp").value = pr.fragPerChest.Purple || 2;
+  document.getElementById("cfg-fb").value = pr.fragPerChest.Blue || 10;
+  document.getElementById("cfg-rw1").value = pr.rw1 || 20;
+  document.getElementById("cfg-rw2").value = pr.rw2 || 5;
+  var tiers = pr.tiers || defaultPricing().tiers, i;
+  for (i = 0; i < 6; i++) {
+    var t = tiers[i] || defaultPricing().tiers[i];
+    document.getElementById("t-lbl-" + i).textContent = t.lbl;
+    document.getElementById("t-cost-" + i).value = t.cost;
+    document.getElementById("t-std-" + i).value = t.std;
+    document.getElementById("t-g57-" + i).value = t.g57;
+    document.getElementById("t-lim-" + i).value = t.lim;
+  }
+}
+
+function getPricing() {
+  var tiers = [], i;
+  for (i = 0; i < 6; i++) {
+    tiers.push({
+      lbl: document.getElementById("t-lbl-" + i).textContent,
+      cost: Math.max(0, parseFloat(document.getElementById("t-cost-" + i).value) || 0),
+      std: Math.max(1, parseInt(document.getElementById("t-std-" + i).value, 10) || 1),
+      g57: Math.max(1, parseInt(document.getElementById("t-g57-" + i).value, 10) || 1),
+      lim: Math.max(0, parseInt(document.getElementById("t-lim-" + i).value, 10) || 0)
+    });
+  }
+  return {
+    season: document.getElementById("season-sel").value,
+    allowAllEvents: document.getElementById("cfg-all-events").checked,
+    curr: document.getElementById("cfg-curr").value || "Diamonds",
+    usdPerUnit: parseFloat(document.getElementById("cfg-usd").value) || 0.01,
+    fragsPerBldg: 100,
+    fragPerChest: {
+      Gold: Math.max(0.1, parseFloat(document.getElementById("cfg-fg").value) || 1),
+      Purple: Math.max(0.1, parseFloat(document.getElementById("cfg-fp").value) || 2),
+      Blue: Math.max(0.1, parseFloat(document.getElementById("cfg-fb").value) || 10)
+    },
+    rw1: Math.max(1, parseInt(document.getElementById("cfg-rw1").value, 10) || 20),
+    rw2: Math.max(1, parseInt(document.getElementById("cfg-rw2").value, 10) || 5),
+    tiers: tiers
+  };
+}
+
+function isHighGen(g) { return g === "G5" || g === "G6" || g === "G7"; }
+
+function calcTieredPurchase(pool, shortChests, cfg) {
+  if (shortChests <= 0) return { packs:0, chests:0, cost:0, brk:[] };
+  var high = isHighGen(pool), rem = shortChests, packs = 0, chests = 0, cost = 0, brk = [], i;
+  for (i = 0; i < cfg.tiers.length; i++) {
+    if (rem <= 0) break;
+    var t = cfg.tiers[i];
+    if (t.lim <= 0) continue;
+    var sz = high ? t.g57 : t.std;
+    var take = Math.min(t.lim, Math.ceil(rem / sz));
+    if (take > 0) {
+      packs += take; chests += take * sz; cost += take * t.cost;
+      rem = Math.max(0, rem - take * sz);
+      brk.push(take + "x@" + t.cost);
+    }
+  }
+  if (rem > 0) {
+    var fb = cfg.tiers[0];
+    for (i = cfg.tiers.length - 1; i >= 0; i--) if (cfg.tiers[i].lim > 0) { fb = cfg.tiers[i]; break; }
+    var fsz = high ? fb.g57 : fb.std;
+    var ex = Math.ceil(rem / fsz);
+    packs += ex; chests += ex * fsz; cost += ex * fb.cost;
+    brk.push("+" + ex + "x@" + fb.cost);
+  }
+  return { packs:packs, chests:chests, cost:cost, brk:brk };
+}
+
+function getStatsAtLv(b, lv) {
+  lv = parseInt(lv, 10) || 0;
+  var m = {}, i;
+  if (lv <= 0) return m;
+  m[b.baseStat] = (m[b.baseStat] || 0) + (b.baseLv1 + (lv - 1) * b.baseStep);
+  for (i = 0; i < b.milestones.length; i++) {
+    if (lv >= b.milestones[i].lv) {
+      var st = b.milestones[i].stat;
+      m[st] = (m[st] || 0) + b.milestones[i].val;
+    }
+  }
+  return m;
+}
+
+function getStatDelta(b, cur, dest) {
+  var cM = getStatsAtLv(b, cur), dM = getStatsAtLv(b, dest), out = {}, k;
+  for (k in dM) if (dM.hasOwnProperty(k)) {
+    var diff = dM[k] - (cM[k] || 0);
+    if (Math.abs(diff) > 0.0001) out[k] = diff;
+  }
+  return out;
+}
+
+function scoreLethality(map) {
+  var s = 0, k, v;
+  for (k in map) {
+    if (!map.hasOwnProperty(k)) continue;
+    v = Math.abs(map[k]);
+    if (k === "Troop Damage" || k === "Troop Damage Received") s += v * 10.0;
+    else if (k.indexOf("Damage") !== -1 && k.indexOf("Critical") === -1) s += v * 4.5;
+    else if (k.indexOf("Critical Hit Chance") !== -1 || k.indexOf("Critical Hit Resistance") !== -1) s += v * 3.5;
+    else if (k.indexOf("Critical Hit Damage") !== -1) s += v * 2.5;
+    else if (k === "March Capacity" || k === "Rally Capacity") s += (v / 1000) * 1.8;
+    else if (k.indexOf("Element") !== -1) s += v * 0.25;
+    else if (k.indexOf("Attack") !== -1 || k.indexOf("Defense") !== -1 || k.indexOf("Health") !== -1) s += v * 0.04;
+  }
+  return s;
+}
+
+function fmtStatVal(st, v) {
+  if (st === "March Capacity" || st === "Rally Capacity" || st.indexOf("Element") !== -1 || st.indexOf("(s)") !== -1) {
+    return (v >= 0 ? "+" : "") + fmtNum(v);
+  }
+  return (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
+}
+function fmtCost(v, cfg) {
+  if (v === 0) return "0 " + cfg.curr;
+  return (v >= 100 ? fmtNum(v) : (v >= 1 ? v.toFixed(1) : v.toFixed(2))) + " " + cfg.curr;
+}
+function statChipsHtml(map, prev) {
+  var arr = [], k;
+  for (k in map) if (map.hasOwnProperty(k) && Math.abs(map[k]) > 0.0001) {
+    arr.push('<span class="stat-chip">' + esc(k) + ' ' + fmtStatVal(k, map[k]) + '</span>');
+  }
+  if (!arr.length) return '<span style="color:#64748b;">None</span>';
+  return (prev ? '<span style="color:#64748b;font-size:0.62rem;">Ref: </span>' : '') + arr.join("");
+}
+
+function poolBadgeHtml(b) {
+  var code = POOL_SHORT[b.gen] || b.gen;
+  if (b.gen === "Event") {
+    var on = isEventEnabled(b.id);
+    return '<span class="bx bx-E hold-target" title="Hold 0.6s to toggle Event ON/OFF" ' +
+      'onmousedown="startEventToggleHold(\'' + b.id + '\')" onmouseup="cancelEventToggleHold()" onmouseleave="cancelEventToggleHold()" ' +
+      'ontouchstart="startEventToggleHold(\'' + b.id + '\')" ontouchend="cancelEventToggleHold()" ontouchcancel="cancelEventToggleHold()" ' +
+      'style="' + (on ? 'box-shadow:0 0 0 2px #10b981;' : 'opacity:0.55;') + '">' + code + '</span>';
+  }
+  return '<span class="bx bx-' + code + '">' + code + '</span>';
+}
+function rarBadgeHtml(rar) {
+  var code = RAR_SHORT[rar] || "G";
+  return '<span class="bx bx-' + code + '">' + code + '</span>';
+}
+
+// 7. STYLISH MULTI-SELECT TOGGLE CHIPS
+function renderFilterChips(scope) {
+  var pEl = document.getElementById(scope + "-pool-chips");
+  var rEl = document.getElementById(scope + "-rar-chips");
+  var fs = filterState[scope];
+  var pools = (scope === "bgt") ? ["Standard","G1","G2","G3","G4","G5","G6","G7"] : ALL_POOLS;
+  var i, p, code;
+
+  if (pEl) {
+    var ph = '<span class="chip-group-label">Pools:</span><span class="tgl-chip chip-all" onclick="toggleAllChips(\'' + scope + '\',\'pools\')">ALL</span>';
+    for (i = 0; i < pools.length; i++) {
+      p = pools[i]; code = POOL_SHORT[p];
+      ph += '<span class="tgl-chip bx-' + code + (fs.pools[p] ? ' on' : '') + '" onclick="toggleChip(\'' + scope + '\',\'pools\',\'' + p + '\')">' + code + '</span>';
+    }
+    pEl.innerHTML = ph;
+  }
+  if (rEl) {
+    var rh = '<span class="chip-group-label">Rarity:</span><span class="tgl-chip chip-all" onclick="toggleAllChips(\'' + scope + '\',\'rars\')">ALL</span>';
+    for (i = 0; i < ALL_RARS.length; i++) {
+      p = ALL_RARS[i]; code = RAR_SHORT[p];
+      rh += '<span class="tgl-chip bx-' + code + (fs.rars[p] ? ' on' : '') + '" onclick="toggleChip(\'' + scope + '\',\'rars\',\'' + p + '\')">' + code + '</span>';
+    }
+    rEl.innerHTML = rh;
+  }
+}
+
+function toggleChip(scope, kind, key) {
+  filterState[scope][kind][key] = filterState[scope][kind][key] ? 0 : 1;
+  renderFilterChips(scope);
+  if (scope === "st") renderStatus();
+  else if (scope === "pl") renderPlanner();
+  else if (scope === "gal") renderGallery();
+}
+
+function toggleAllChips(scope, kind) {
+  var map = filterState[scope][kind], keys = Object.keys(map), allOn = true, i;
+  for (i = 0; i < keys.length; i++) if (!map[keys[i]]) { allOn = false; break; }
+  for (i = 0; i < keys.length; i++) map[keys[i]] = allOn ? 0 : 1;
+  renderFilterChips(scope);
+  if (scope === "st") renderStatus();
+  else if (scope === "pl") renderPlanner();
+  else if (scope === "gal") renderGallery();
+}
+
+function smartJumpPool(pool) {
+  var activePanel = document.querySelector(".tab-panel.active");
+  var scope = (activePanel && activePanel.id === "tab-planner") ? "pl" : (activePanel && activePanel.id === "tab-gallery" ? "gal" : "st");
+  var map = filterState[scope].pools, keys = Object.keys(map), i;
+  for (i = 0; i < keys.length; i++) map[keys[i]] = (keys[i] === pool) ? 1 : 0;
+  renderFilterChips(scope);
+  if (scope === "pl") renderPlanner();
+  else if (scope === "gal") renderGallery();
+  else { switchTab("tab-status"); renderStatus(); }
+  toast("Filtered to Pool: " + POOL_SHORT[pool]);
+}
+
+// 8. HOLDABLE NAME, MILESTONES & LONG-PRESS ACTIONS
+function matchesSearch(b, q) {
+  if (!q) return true;
+  q = q.toLowerCase();
+  var hay = (b.name + " " + b.gen + " " + b.rarity + " " + b.baseStat).toLowerCase(), i;
+  for (i = 0; i < b.milestones.length; i++) hay += " lv" + b.milestones[i].lv + " " + b.milestones[i].stat.toLowerCase();
+  return hay.indexOf(q) !== -1;
+}
+
+function holdNameHtml(b) {
+  var p = getActiveProf();
+  var hasN = !!(p && p.bldgNotes && p.bldgNotes[b.id]);
+  return '<span class="hold-target" title="Hold 1.5s for Note (or Admin Stat Editor)" ' +
+    'onmousedown="startNameHold(\'' + b.id + '\')" onmouseup="cancelNameHold()" onmouseleave="cancelNameHold()" ' +
+    'ontouchstart="startNameHold(\'' + b.id + '\')" ontouchend="cancelNameHold()" ontouchcancel="cancelNameHold()">' +
+    '<strong>' + esc(b.name) + '</strong>' + (hasN ? '<span class="note-dot">N</span>' : '') + '</span>';
+}
+
+function startNameHold(bId) {
+  clearTimeout(holdNameTimer);
+  holdNameTimer = setTimeout(function () {
+    if (adminActive) openAdminStatModal(bId);
+    else openNoteModal(bId);
+  }, 1500);
+}
+function cancelNameHold() { clearTimeout(holdNameTimer); }
+
+function msBtnHtml(b, pref) {
+  if (!b.milestones || !b.milestones.length) return "";
+  var k = pref + "_" + b.id, open = !!expandedMs[k];
+  return '<button type="button" class="ms-btn" onclick="toggleMs(\'' + k + '\')">' + (open ? '&#9650;' : '&#9660;') + b.milestones.length + '</button>';
+}
+function msRowHtml(b, curLv, pref, span) {
+  if (!b.milestones || !b.milestones.length) return "";
+  var k = pref + "_" + b.id, open = !!expandedMs[k], chips = [], i;
+  for (i = 0; i < b.milestones.length; i++) {
+    var m = b.milestones[i], unl = curLv >= m.lv;
+    chips.push('<span class="ms-chip ' + (unl ? 'unl' : 'lck') + '">' + (unl ? '&#10004;' : '&#128274;') + ' Lv.' + m.lv + ': ' + esc(m.stat) + ' ' + fmtStatVal(m.stat, m.val) + '</span>');
+  }
+  return '<tr class="ms-row' + (open ? ' open' : '') + '"><td colspan="' + span + '">' + chips.join("") + '</td></tr>';
+}
+function toggleMs(k) { expandedMs[k] = !expandedMs[k]; renderStatus(); renderPlanner(); }
+function toggleGrp(k) { collapsedGroups[k] = !collapsedGroups[k]; renderStatus(); renderPlanner(); }
+
+// 9. TAB 1: CURRENT STATUS
+function onInvChange() {
+  var p = getActiveProf(), i;
+  var pools = ["Standard","G1","G2","G3","G4","G5","G6","G7"];
+  for (i = 0; i < pools.length; i++) p.chests[pools[i]] = Math.max(0, parseInt(document.getElementById("inv-" + pools[i]).value, 10) || 0);
+  var rws = ["I_Gold","I_Purple","I_Blue","II_Gold","II_Purple","II_Blue"];
+  for (i = 0; i < rws.length; i++) p.rwChests[rws[i]] = Math.max(0, parseInt(document.getElementById("inv-rw-" + rws[i]).value, 10) || 0);
+  queueSave();
+  renderAll();
+}
+
+function setOwnedField(id, field, val) {
+  collapseHeader();
+  var b = findBldg(id), p = getActiveProf();
+  if (!b || !p) return;
+  if (!p.owned[id]) p.owned[id] = { lv:0, spare:0, frags:0 };
+  var n = Math.max(0, parseInt(val, 10) || 0);
+  if (field === "lv") {
+    n = Math.min(b.maxLv, n);
+    p.owned[id].lv = n;
+    if ((p.targets[id] || 0) < n) p.targets[id] = n;
+  } else {
+    p.owned[id][field] = n;
+  }
+  queueSave();
+  renderAll();
+}
+
+function renderStatus() {
+  var p = getActiveProf(), cfg = getPricing();
+  var q = document.getElementById("st-search").value;
+  var sortBy = document.getElementById("st-sort").value;
+  var onlyOwned = document.getElementById("st-only-owned").checked;
+  var hideMax = document.getElementById("st-hide-maxed").checked;
+  var fs = filterState.st;
+
+  var ownedCnt = 0, activeStats = {}, curLethTot = 0, maxSeasonLeth = 0, i, k;
+  var items = [];
+  var gOrd = {Standard:1,G1:2,G2:3,G3:4,G4:5,G5:6,G6:7,G7:8,Event:9};
+  var rOrd = {Gold:1,Purple:2,Blue:3};
+
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i];
+    var st = p.owned[b.id] || { lv:0, spare:0, frags:0 };
+    var activeCalc = isBuildingActiveForCalc(b, cfg);
+    var aMap = getStatsAtLv(b, st.lv);
+    var leth = scoreLethality(aMap);
+    if (activeCalc) {
+      maxSeasonLeth += scoreLethality(getStatsAtLv(b, b.maxLv));
+      curLethTot += leth;
+      if (st.lv > 0) {
+        ownedCnt++;
+        for (k in aMap) if (aMap.hasOwnProperty(k)) activeStats[k] = (activeStats[k] || 0) + aMap[k];
+      }
+    }
+
+    if (!fs.pools[b.gen] || !fs.rars[b.rarity]) continue;
+    if (onlyOwned && st.lv === 0 && st.spare === 0 && st.frags === 0) continue;
+    if (hideMax && st.lv >= b.maxLv) continue;
+    if (!matchesSearch(b, q)) continue;
+    items.push({ b:b, st:st, activeCalc:activeCalc, pct:(b.maxLv ? (st.lv/b.maxLv)*100 : 0), aMap:aMap, leth:leth });
+  }
+
+  var effPct = maxSeasonLeth > 0 ? ((curLethTot / maxSeasonLeth) * 100) : 0;
+  document.getElementById("status-totals-box").innerHTML =
+    "<strong>Active Monuments:</strong> " + ownedCnt +
+    " &nbsp;|&nbsp; <strong>Season Efficiency:</strong> <span style='color:#34d399;'>" + effPct.toFixed(1) + "%</span> (" + curLethTot.toFixed(1) + " / " + maxSeasonLeth.toFixed(0) + ")" +
+    "<div style='margin-top:3px;'><strong>Active Stats:</strong> " + statChipsHtml(activeStats, false) + "</div>";
+
+  items.sort(function (a, z) {
+    if (sortBy === "gen") return (gOrd[a.b.gen] - gOrd[z.b.gen]) || (rOrd[a.b.rarity] - rOrd[z.b.rarity]);
+    if (sortBy === "rarity") return (rOrd[a.b.rarity] - rOrd[z.b.rarity]) || (gOrd[a.b.gen] - gOrd[z.b.gen]);
+    if (sortBy === "pct") return z.pct - a.pct;
+    if (sortBy === "leth") return z.leth - a.leth;
+    return a.b.name.localeCompare(z.b.name);
+  });
+
+  var html = "", lastG = "";
+  for (i = 0; i < items.length; i++) {
+    var it = items[i], b2 = it.b;
+    if (sortBy === "gen" && b2.gen !== lastG) {
+      lastG = b2.gen;
+      var gk = "st_" + lastG, col = !!collapsedGroups[gk];
+      html += '<tr class="grp-row" onclick="toggleGrp(\'' + gk + '\')"><td colspan="8">' + (col ? '&#9654; ' : '&#9660; ') + (lastG === "Event" ? "Events" : "Pool " + lastG) + '</td></tr>';
+    }
+    if (sortBy === "gen" && collapsedGroups["st_" + b2.gen]) continue;
+
+    var evtOff = (b2.gen === "Event" && !it.activeCalc);
+    var rowCls = evtOff ? "row-evt-off" : (it.st.lv > 0 ? "row-active" : "");
+    var lvCtrl = evtOff ? '<span style="color:#64748b;font-size:0.66rem;">Hold E</span>' :
+      '<select class="mini-sel" onchange="setOwnedField(\'' + b2.id + '\',\'lv\',this.value)">' + lvOpts(b2.maxLv, it.st.lv, 0) + '</select>';
+
+    html += '<tr class="' + rowCls + '">' +
+      '<td class="bldg-cell"><div class="bldg-name-line">' + holdNameHtml(b2) + msBtnHtml(b2, "st") + '</div>' +
+      '<div class="bldg-sub-line">' + esc(b2.baseStat) + ' &bull; Max ' + b2.maxLv + '</div></td>' +
+      '<td>' + poolBadgeHtml(b2) + '</td>' +
+      '<td>' + rarBadgeHtml(b2.rarity) + '</td>' +
+      '<td>' + lvCtrl + '</td>' +
+      '<td class="num"><input type="number" class="mini-in" min="0" value="' + it.st.spare + '"' + (evtOff ? ' disabled' : '') + ' onchange="setOwnedField(\'' + b2.id + '\',\'spare\',this.value)"></td>' +
+      '<td class="num"><input type="number" class="mini-in" min="0" value="' + it.st.frags + '"' + (evtOff ? ' disabled' : '') + ' onchange="setOwnedField(\'' + b2.id + '\',\'frags\',this.value)"></td>' +
+      '<td class="num">' + it.pct.toFixed(0) + '%</td>' +
+      '<td>' + (it.st.lv > 0 ? statChipsHtml(it.aMap, false) : '<span style="color:#64748b;">Lv.0</span>') + '</td>' +
+    '</tr>' + msRowHtml(b2, it.st.lv, "st", 8);
+  }
+  document.getElementById("st-tbody").innerHTML = html || '<tr><td colspan="8" style="text-align:center;padding:12px;color:#94a3b8;">No monuments match your selected chips.</td></tr>';
+}
+
+// 10. TAB 2: UPGRADE PLANNER (WHOLE-BUNDLE + REWARD CHESTS + SAVED TARGETS)
+function setTargetLv(id, val) {
+  collapseHeader();
+  var b = findBldg(id), p = getActiveProf();
+  if (!b || !p) return;
+  var cur = (p.owned[id] && p.owned[id].lv) || 0;
+  p.targets[id] = Math.max(cur, Math.min(b.maxLv, parseInt(val, 10) || 0));
+  queueSave();
+  renderPlanner();
+  renderSpeedometer();
+}
+
+function resetTargets() {
+  var p = getActiveProf(), i;
+  p.targets = {};
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var id = BUILDINGS[i].id;
+    p.targets[id] = (p.owned[id] && p.owned[id].lv) || 0;
+  }
+  queueSave();
+  renderAll();
+  toast("Targets reset to Current Status.");
+}
+
+function computePlan(cfg) {
+  var p = getActiveProf();
+  var pools = {}, i, pk;
+  for (i = 0; i < ALL_POOLS.length; i++) {
+    pk = ALL_POOLS[i];
+    pools[pk] = { pool:pk, chestsNeed:0, invUsed:0, short:0, packs:0, bought:0, left:(p.chests[pk]||0), cost:0, brk:[] };
+  }
+  var remRw = cloneObj(p.rwChests || { I_Gold:0,I_Purple:0,I_Blue:0,II_Gold:0,II_Purple:0,II_Blue:0 });
+  var rwUsed = { I_Gold:0,I_Purple:0,I_Blue:0,II_Gold:0,II_Purple:0,II_Blue:0 };
+  var perB = {}, totCopies = 0, totDelta = {}, curLeth = 0, destLeth = 0, maxSeasonLeth = 0;
+
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i];
+    if (!isBuildingActiveForCalc(b, cfg)) continue;
+    var st = p.owned[b.id] || { lv:0, spare:0, frags:0 };
+    var dest = Math.max(st.lv, p.targets[b.id] || 0);
+    maxSeasonLeth += scoreLethality(getStatsAtLv(b, b.maxLv));
+    curLeth += scoreLethality(getStatsAtLv(b, st.lv));
+    destLeth += scoreLethality(getStatsAtLv(b, dest));
+    if (dest <= st.lv) continue;
+
+    var gCop = copiesToReachLevel(dest) - copiesToReachLevel(st.lv);
+    var ownF = (st.spare * 100) + st.frags;
+    var netF = Math.max(0, gCop * 100 - ownF);
+
+    var kI = "I_" + b.rarity, kII = "II_" + b.rarity;
+    if (netF > 0 && REWARD_POOLS[kI].indexOf(b.id) !== -1 && remRw[kI] > 0) {
+      var uI = Math.min(remRw[kI], Math.ceil(netF / cfg.rw1));
+      remRw[kI] -= uI; rwUsed[kI] += uI; netF = Math.max(0, netF - uI * cfg.rw1);
+    }
+    if (netF > 0 && remRw[kII] > 0) {
+      var inI = REWARD_POOLS[kI].indexOf(b.id) !== -1, inII = REWARD_POOLS[kII].indexOf(b.id) !== -1;
+      var yII = inI ? Math.max(cfg.rw1, cfg.rw2) : (inII ? cfg.rw2 : 0);
+      if (yII > 0) {
+        var uII = Math.min(remRw[kII], Math.ceil(netF / yII));
+        remRw[kII] -= uII; rwUsed[kII] += uII; netF = Math.max(0, netF - uII * yII);
+      }
+    }
+
+    var ch = Math.ceil(netF / cfg.fragPerChest[b.rarity]);
+    perB[b.id] = { netF:netF, ch:ch };
+    pools[b.gen].chestsNeed += ch;
+    totCopies += gCop;
+    var dM = getStatDelta(b, st.lv, dest), sk;
+    for (sk in dM) if (dM.hasOwnProperty(sk)) totDelta[sk] = (totDelta[sk] || 0) + dM[sk];
+  }
+
+  var grandCost = 0, grandPacks = 0, grandBought = 0;
+  for (i = 0; i < ALL_POOLS.length; i++) {
+    var po = pools[ALL_POOLS[i]];
+    var inv = p.chests[po.pool] || 0;
+    po.invUsed = Math.min(inv, po.chestsNeed);
+    po.short = Math.max(0, po.chestsNeed - inv);
+    if (po.pool !== "Event") {
+      var tr = calcTieredPurchase(po.pool, po.short, cfg);
+      po.packs = tr.packs; po.bought = tr.chests; po.cost = tr.cost; po.brk = tr.brk;
+      po.left = (inv + po.bought) - po.chestsNeed;
+      grandCost += po.cost; grandPacks += po.packs; grandBought += po.bought;
+    }
+  }
+  return { pools:pools, perB:perB, remRw:remRw, rwUsed:rwUsed, totCopies:totCopies, grandCost:grandCost, grandPacks:grandPacks, grandBought:grandBought, totDelta:totDelta, curLeth:curLeth, destLeth:destLeth, maxSeasonLeth:maxSeasonLeth };
+}
+
+function applyPlannerToStatus() {
+  var cfg = getPricing(), plan = computePlan(cfg), p = getActiveProf(), cnt = 0, i;
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i], st = p.owned[b.id] || { lv:0, spare:0, frags:0 };
+    var dest = Math.max(st.lv, p.targets[b.id] || 0);
+    if (dest > st.lv && isBuildingActiveForCalc(b, cfg)) {
+      var gF = (copiesToReachLevel(dest) - copiesToReachLevel(st.lv)) * 100;
+      var remOwn = Math.max(0, (st.spare * 100 + st.frags) - gF);
+      p.owned[b.id] = { lv:dest, spare:Math.floor(remOwn / 100), frags:remOwn % 100 };
+      cnt++;
+    }
+  }
+  if (!cnt) { toast("No upgrades selected."); return; }
+  for (var pk in plan.pools) if (plan.pools.hasOwnProperty(pk)) p.chests[pk] = plan.pools[pk].left;
+  for (var rk in plan.remRw) if (plan.remRw.hasOwnProperty(rk)) p.rwChests[rk] = plan.remRw[rk];
+  loadActiveProfileToUI();
+  persistDiskNow();
+  renderAll();
+  toast("Applied " + cnt + " upgrade(s) & saved!");
+}
+
+function renderPlanner() {
+  var p = getActiveProf(), cfg = getPricing(), plan = computePlan(cfg);
+  var usdEst = plan.grandCost * cfg.usdPerUnit;
+  var curEff = plan.maxSeasonLeth > 0 ? (plan.curLeth / plan.maxSeasonLeth * 100) : 0;
+  var destEff = plan.maxSeasonLeth > 0 ? (plan.destLeth / plan.maxSeasonLeth * 100) : 0;
+
+  document.getElementById("pl-kpis").innerHTML =
+    '<div class="kpi-card"><div class="kpi-lbl">Copies Needed</div><div class="kpi-val">' + fmtNum(plan.totCopies) + '</div></div>' +
+    '<div class="kpi-card"><div class="kpi-lbl">Whole Bundles</div><div class="kpi-val">' + fmtNum(plan.grandPacks) + '</div></div>' +
+    '<div class="kpi-card"><div class="kpi-lbl">Bundle Cost</div><div class="kpi-val">' + fmtCost(plan.grandCost, cfg) + '</div><div style="font-size:0.6rem;color:#94a3b8;">~$' + usdEst.toFixed(2) + '</div></div>' +
+    '<div class="kpi-card"><div class="kpi-lbl">Season Efficiency</div><div class="kpi-val">' + curEff.toFixed(1) + '% &rarr; ' + destEff.toFixed(1) + '%</div></div>';
+
+  var lines = [], i;
+  for (i = 0; i < ALL_POOLS.length; i++) {
+    var po = plan.pools[ALL_POOLS[i]];
+    if (po.chestsNeed > 0 || po.packs > 0) {
+      lines.push("<strong>" + POOL_SHORT[po.pool] + ":</strong> " + fmtNum(po.chestsNeed) + " chests &rarr; " + po.packs + " pack(s) [" + po.brk.join("+") + "] = <strong>" + fmtCost(po.cost, cfg) + "</strong> (<span style='color:#34d399;'>" + fmtNum(po.left) + " left</span>)");
+    }
+  }
+  document.getElementById("pl-breakdown").innerHTML = lines.length ? lines.join("<br>") : "Select destination levels below to calculate whole-bundle splits.";
+  document.getElementById("pl-stat-sum").innerHTML = "<strong>Planned Stat Gain:</strong> " + statChipsHtml(plan.totDelta, false);
+
+  var q = document.getElementById("pl-search").value;
+  var abil = document.getElementById("pl-abil").value;
+  var sortBy = document.getElementById("pl-sort").value;
+  var hideUn = document.getElementById("pl-hide-unused").checked;
+  var hideMx = document.getElementById("pl-hide-maxed").checked;
+  var fs = filterState.pl;
+  var gOrd = {Standard:1,G1:2,G2:3,G3:4,G4:5,G5:6,G6:7,G7:8,Event:9};
+  var rOrd = {Gold:1,Purple:2,Blue:3};
+  var rows = [];
+
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i];
+    if (!fs.pools[b.gen] || !fs.rars[b.rarity]) continue;
+    var st = p.owned[b.id] || { lv:0, spare:0, frags:0 };
+    var dest = Math.max(st.lv, p.targets[b.id] || 0);
+    var upg = dest > st.lv;
+    if (hideUn && !upg && st.lv === 0) continue;
+    if (hideMx && st.lv >= b.maxLv) continue;
+    if (!matchesSearch(b, q)) continue;
+    if (abil !== "ALL") {
+      var mt = b.baseStat.toLowerCase(), mi;
+      for (mi = 0; mi < b.milestones.length; mi++) mt += " " + b.milestones[mi].stat.toLowerCase();
+      if (abil === "Troop Damage" && mt.indexOf("troop damage") === -1) continue;
+      if (abil === "Troop Damage Received" && mt.indexOf("damage received") === -1) continue;
+      if (abil === "Crit" && mt.indexOf("critical") === -1) continue;
+      if (abil === "March Capacity" && mt.indexOf("march capacity") === -1) continue;
+      if (abil === "Element" && mt.indexOf("element") === -1) continue;
+      if (abil === "Base" && b.baseStat.indexOf("Attack") === -1 && b.baseStat.indexOf("Defense") === -1 && b.baseStat.indexOf("Health") === -1) continue;
+    }
+
+    var activeCalc = isBuildingActiveForCalc(b, cfg);
+    var pe = plan.perB[b.id] || { netF:0, ch:0 };
+    var poR = plan.pools[b.gen];
+    var rate = (poR && poR.bought > 0) ? (poR.cost / poR.bought) : (cfg.tiers[0].cost / (isHighGen(b.gen) ? cfg.tiers[0].g57 : cfg.tiers[0].std));
+    var sCost = pe.ch * rate;
+    var refDest = upg ? dest : Math.min(b.maxLv, Math.max(st.lv + 1, 15));
+    var dSt = upg ? getStatDelta(b, st.lv, dest) : getStatDelta(b, st.lv, refDest);
+    var leth = scoreLethality(dSt);
+    var benchF = upg ? Math.max(1, pe.netF) : Math.max(1, (copiesToReachLevel(refDest) - copiesToReachLevel(st.lv)) * 100);
+    var cpl = leth > 0 ? ((Math.ceil(benchF / cfg.fragPerChest[b.rarity]) * rate) / leth) : 999999;
+
+    rows.push({ b:b, st:st, dest:dest, upg:upg, activeCalc:activeCalc, netF:pe.netF, ch:pe.ch, sCost:sCost, leth:leth, cpl:cpl, dSt:dSt });
+  }
+
+  rows.sort(function (a, z) {
+    if (sortBy === "gen") return (gOrd[a.b.gen] - gOrd[z.b.gen]) || (rOrd[a.b.rarity] - rOrd[z.b.rarity]);
+    if (sortBy === "rarity") return (rOrd[a.b.rarity] - rOrd[z.b.rarity]) || (gOrd[a.b.gen] - gOrd[z.b.gen]);
+    if (sortBy === "leth") return z.leth - a.leth;
+    if (sortBy === "roi") return a.cpl - z.cpl;
+    if (sortBy === "cost") return z.sCost - a.sCost;
+    return a.b.name.localeCompare(z.b.name);
+  });
+
+  var html = "", lastG = "";
+  for (i = 0; i < rows.length; i++) {
+    var r = rows[i], b3 = r.b;
+    if (sortBy === "gen" && b3.gen !== lastG) {
+      lastG = b3.gen;
+      var gk = "pl_" + lastG, col = !!collapsedGroups[gk];
+      html += '<tr class="grp-row" onclick="toggleGrp(\'' + gk + '\')"><td colspan="10">' + (col ? '&#9654; ' : '&#9660; ') + (lastG === "Event" ? "Events" : "Pool " + lastG) + '</td></tr>';
+    }
+    if (sortBy === "gen" && collapsedGroups["pl_" + b3.gen]) continue;
+
+    var off = !r.activeCalc;
+    var destCtrl = off ? '<span style="color:#64748b;font-size:0.64rem;">' + (b3.gen === "Event" ? "Hold E" : "Season") + '</span>' :
+      '<select class="mini-sel" onchange="setTargetLv(\'' + b3.id + '\',this.value)">' + lvOpts(b3.maxLv, r.dest, r.st.lv) + '</select>';
+
+    html += '<tr class="' + (off ? 'row-evt-off' : (r.upg ? 'row-active' : '')) + '">' +
+      '<td class="bldg-cell"><div class="bldg-name-line">' + holdNameHtml(b3) + msBtnHtml(b3, "pl") + '</div>' +
+      '<div class="bldg-sub-line">' + esc(b3.baseStat) + '</div></td>' +
+      '<td>' + poolBadgeHtml(b3) + '</td>' +
+      '<td>' + rarBadgeHtml(b3.rarity) + '</td>' +
+      '<td><span class="cur-hold-pill" onmousedown="startCurHold(\'' + b3.id + '\')" onmouseup="cancelCurHold()" onmouseleave="cancelCurHold()" ontouchstart="startCurHold(\'' + b3.id + '\')" ontouchend="cancelCurHold()">Lv.' + r.st.lv + '</span></td>' +
+      '<td>' + destCtrl + '</td>' +
+      '<td class="num">' + (r.upg ? fmtNum(r.netF) : '0') + '</td>' +
+      '<td class="num">' + (r.upg ? fmtNum(r.ch) : '0') + '</td>' +
+      '<td class="num" style="color:#f0b429;font-weight:700;">' + (r.upg ? fmtCost(r.sCost, cfg) : '&mdash;') + '</td>' +
+      '<td class="num">' + r.leth.toFixed(1) + '</td>' +
+      '<td>' + statChipsHtml(r.dSt, !r.upg) + '</td>' +
+    '</tr>' + msRowHtml(b3, r.st.lv, "pl", 10);
+  }
+  document.getElementById("pl-tbody").innerHTML = html || '<tr><td colspan="10" style="text-align:center;padding:12px;color:#94a3b8;">No monuments match your filter chips.</td></tr>';
+}
+
+// 11. BUDGET MAXIMIZER & $0 / $5 / $10 / $25 / $50 SPEEDOMETER ENGINE
+function scoreObj(dMap, obj) {
+  if (obj === "pvp_lethality") return scoreLethality(dMap);
+  var s = 0, k, v;
+  for (k in dMap) {
+    if (!dMap.hasOwnProperty(k)) continue;
+    v = Math.abs(dMap[k]);
+    if (obj === "pvp_survival") {
+      if (k === "Troop Damage Received") s += v * 12;
+      else if (k.indexOf("Damage Received") !== -1) s += v * 5;
+      else if (k.indexOf("Reduction") !== -1 || k.indexOf("Resistance") !== -1) s += v * 3.5;
+    } else if (obj === "pvp_balanced") {
+      s += scoreLethality(dMap); break;
+    } else if (obj === "Crit" && k.indexOf("Critical") !== -1) {
+      s += v;
+    } else if (k === obj) {
+      s += v;
+    }
+  }
+  return s;
+}
+
+function simulateOptimalBudget(budgetUnits, objective, allowedPoolsMap, useInv, cfg) {
+  var p = getActiveProf();
+  var simLv = {}, simFr = {}, simCh = {}, simRw = useInv ? cloneObj(p.rwChests) : {I_Gold:0,I_Purple:0,I_Blue:0,II_Gold:0,II_Purple:0,II_Blue:0};
+  var tierUsed = {}, i;
+  for (i = 0; i < ALL_POOLS.length; i++) {
+    var pk = ALL_POOLS[i];
+    simCh[pk] = useInv ? (p.chests[pk] || 0) : 0;
+    tierUsed[pk] = [0,0,0,0,0,0];
+  }
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i], st = p.owned[b.id] || { lv:0, spare:0, frags:0 };
+    simLv[b.id] = st.lv;
+    simFr[b.id] = useInv ? (st.spare * 100 + st.frags) : 0;
+  }
+
+  var remB = budgetUnits, safe = 0;
+  while (safe < 450) {
+    safe++;
+    var best = null, bestRatio = -1;
+    for (i = 0; i < BUILDINGS.length; i++) {
+      var cand = BUILDINGS[i];
+      if (cand.gen === "Event" || !isPoolInSeason(cand.gen, cfg.season)) continue;
+      if (allowedPoolsMap && !allowedPoolsMap[cand.gen]) continue;
+      var cLv = simLv[cand.id];
+      if (cLv >= cand.maxLv) continue;
+      var nLv = cLv + 1;
+      var gain = scoreObj(getStatDelta(cand, cLv, nLv), objective);
+      if (gain <= 0) {
+        var lk = scoreObj(getStatDelta(cand, cLv, Math.min(cand.maxLv, cLv + 5)), objective);
+        if (lk > 0) gain = lk * 0.12; else continue;
+      }
+
+      var fReq = (copiesToReachLevel(nLv) - copiesToReachLevel(cLv)) * 100;
+      var sF = Math.max(0, fReq - simFr[cand.id]);
+      var kI = "I_" + cand.rarity, kII = "II_" + cand.rarity, uI = 0, uII = 0;
+      if (sF > 0 && REWARD_POOLS[kI].indexOf(cand.id) !== -1 && simRw[kI] > 0) {
+        uI = Math.min(simRw[kI], Math.ceil(sF / cfg.rw1)); sF = Math.max(0, sF - uI * cfg.rw1);
+      }
+      if (sF > 0 && simRw[kII] > 0) {
+        var inI = REWARD_POOLS[kI].indexOf(cand.id) !== -1, inII = REWARD_POOLS[kII].indexOf(cand.id) !== -1;
+        var yII = inI ? Math.max(cfg.rw1, cfg.rw2) : (inII ? cfg.rw2 : 0);
+        if (yII > 0) { uII = Math.min(simRw[kII], Math.ceil(sF / yII)); sF = Math.max(0, sF - uII * yII); }
+      }
+
+      var chReq = Math.ceil(sF / cfg.fragPerChest[cand.rarity]);
+      var shCh = Math.max(0, chReq - simCh[cand.gen]);
+      var cash = 0, chBuy = 0, tInc = [0,0,0,0,0,0];
+      if (shCh > 0) {
+        var rC = shCh, hi = isHighGen(cand.gen), ti;
+        for (ti = 0; ti < 6; ti++) {
+          if (rC <= 0) break;
+          var tr = cfg.tiers[ti], av = Math.max(0, tr.lim - tierUsed[cand.gen][ti]);
+          if (av <= 0) continue;
+          var sz = hi ? tr.g57 : tr.std, tk = Math.min(av, Math.ceil(rC / sz));
+          tInc[ti] = tk; chBuy += tk * sz; cash += tk * tr.cost; rC = Math.max(0, rC - tk * sz);
+        }
+        if (rC > 0) continue;
+      }
+      if (cash > remB + 0.001) continue;
+      var ratio = cash === 0 ? (gain * 100000) : (gain / cash);
+      if (ratio > bestRatio) {
+        bestRatio = ratio;
+        best = { b:cand, nLv:nLv, fReq:fReq, uI:uI, uII:uII, sF:sF, chReq:chReq, chBuy:chBuy, cash:cash, tInc:tInc };
+      }
+    }
+    if (!best) break;
+    var id = best.b.id, pl = best.b.gen, rr = best.b.rarity;
+    simFr[id] -= Math.min(simFr[id], best.fReq);
+    if (best.uI) simRw["I_" + rr] -= best.uI;
+    if (best.uII) simRw["II_" + rr] -= best.uII;
+    if (best.chBuy) {
+      simCh[pl] += best.chBuy; remB -= best.cash;
+      for (var t2 = 0; t2 < 6; t2++) tierUsed[pl][t2] += best.tInc[t2];
+    }
+    var usedCh = Math.min(simCh[pl], best.chReq);
+    simCh[pl] -= usedCh;
+    var lf = (usedCh * cfg.fragPerChest[rr]) - best.sF;
+    if (lf > 0) simFr[id] += lf;
+    simLv[id] = best.nLv;
+  }
+
+  var picks = [], totGain = {}, lethAdd = 0;
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b2 = BUILDINGS[i], sLv = (p.owned[b2.id] && p.owned[b2.id].lv) || 0, eLv = simLv[b2.id];
+    if (eLv > sLv) {
+      var dM = getStatDelta(b2, sLv, eLv);
+      lethAdd += scoreLethality(dM);
+      picks.push({ b:b2, startLv:sLv, destLv:eLv, dM:dM });
+      for (var sk in dM) if (dM.hasOwnProperty(sk)) totGain[sk] = (totGain[sk] || 0) + dM[sk];
+    }
+  }
+  return { spent: budgetUnits - remB, rem: remB, picks: picks, totGain: totGain, lethAdd: lethAdd };
+}
+
+function runBudgetMaximizer() {
+  var cfg = getPricing();
+  var amt = Math.max(0, parseFloat(document.getElementById("bgt-amt").value) || 0);
+  var obj = document.getElementById("bgt-obj").value;
+  var useInv = document.getElementById("bgt-use-inv").checked;
+  var res = simulateOptimalBudget(amt, obj, filterState.bgt.pools, useInv, cfg);
+  lastBudgetPlan = res.picks;
+
+  var rows = "", i;
+  for (i = 0; i < res.picks.length; i++) {
+    var pk = res.picks[i];
+    rows += '<tr><td>' + holdNameHtml(pk.b) + '</td><td>' + poolBadgeHtml(pk.b) + ' ' + rarBadgeHtml(pk.b.rarity) + '</td>' +
+      '<td>Lv.' + pk.startLv + ' &rarr; <strong style="color:#f0b429;">Lv.' + pk.destLv + '</strong></td>' +
+      '<td>' + statChipsHtml(pk.dM, false) + '</td></tr>';
+  }
+  document.getElementById("bgt-results").innerHTML =
+    '<div class="info-box" style="margin-bottom:8px;"><strong>Spent:</strong> ' + fmtCost(res.spent, cfg) + ' / ' + fmtCost(amt, cfg) +
+    ' &nbsp;|&nbsp; <strong>Lethality Gain:</strong> +' + res.lethAdd.toFixed(1) +
+    '<div style="margin-top:3px;"><strong>Total Gain:</strong> ' + statChipsHtml(res.totGain, false) + '</div></div>' +
+    '<div class="table-wrap"><table class="gtable"><thead><tr><th>Monument</th><th>Pool/Tier</th><th>Upgrade</th><th>Net Gain</th></tr></thead>' +
+    '<tbody>' + (rows || '<tr><td colspan="4" style="text-align:center;padding:12px;color:#94a3b8;">Budget too low for a bundle or no eligible upgrades.</td></tr>') + '</tbody></table></div>';
+}
+
+function loadBudgetToPlanner() {
+  if (!lastBudgetPlan.length) runBudgetMaximizer();
+  var p = getActiveProf(), i;
+  for (i = 0; i < lastBudgetPlan.length; i++) p.targets[lastBudgetPlan[i].b.id] = lastBudgetPlan[i].destLv;
+  queueSave();
+  renderAll();
+  switchTab("tab-planner");
+  toast("Loaded " + lastBudgetPlan.length + " upgrade(s) into Planner!");
+}
+
+function renderSpeedometer() {
+  var cfg = getPricing(), plan = computePlan(cfg);
+  var eff = plan.maxSeasonLeth > 0 ? Math.min(100, (plan.curLeth / plan.maxSeasonLeth) * 100) : 0;
+  var destEff = plan.maxSeasonLeth > 0 ? Math.min(100, (plan.destLeth / plan.maxSeasonLeth) * 100) : 0;
+  var dash = Math.round(273 - (eff / 100) * 273);
+  document.getElementById("gauge-arc").setAttribute("stroke-dashoffset", dash);
+  document.getElementById("gauge-pct-txt").textContent = eff.toFixed(1) + "%";
+  document.getElementById("gauge-details").innerHTML =
+    "Current: <strong>" + plan.curLeth.toFixed(1) + "</strong> &rarr; Planned: <strong style='color:#34d399;'>" + plan.destLeth.toFixed(1) + " (" + destEff.toFixed(1) + "%)</strong><br>" +
+    "Season Max (" + cfg.season + "): " + plan.maxSeasonLeth.toFixed(0);
+
+  var usdTiers = [customZeroUsd, 5, 10, 25, 50];
+  var html = "", i;
+  lastSpeedoPlans = [];
+  for (i = 0; i < usdTiers.length; i++) {
+    var usd = usdTiers[i];
+    var units = cfg.usdPerUnit > 0 ? (usd / cfg.usdPerUnit) : 0;
+    var sim = simulateOptimalBudget(units, "pvp_lethality", null, true, cfg);
+    lastSpeedoPlans.push({ usd:usd, picks:sim.picks });
+    var sumTxt = sim.picks.length ? sim.picks.slice(0, 3).map(function(x){ return x.b.name + " &rarr; Lv." + x.destLv; }).join(", ") + (sim.picks.length > 3 ? " +" + (sim.picks.length - 3) + " more" : "") : "No upgrades available for this budget";
+    var holdAttr = (i === 0) ? ' onmousedown="startZeroHold()" onmouseup="cancelZeroHold()" onmouseleave="cancelZeroHold()" ontouchstart="startZeroHold()" ontouchend="cancelZeroHold()"' : '';
+    var lbl = (i === 0 && customZeroUsd > 0) ? ("Custom $" + usd + " USD (Hold to edit)") : ("$" + usd + " USD" + (i === 0 ? " (Owned Only &bull; Hold for Custom)" : " Budget"));
+
+    html += '<div class="tier-card" onclick="applySpeedoTier(' + i + ')"' + holdAttr + '>' +
+      '<div class="clearfix"><strong>' + lbl + '</strong><span style="float:right;color:#34d399;font-weight:800;">+' + sim.lethAdd.toFixed(1) + ' Leth</span></div>' +
+      '<div style="color:#cbd5e1;margin-top:3px;">' + sumTxt + '</div></div>';
+  }
+  document.getElementById("speedo-tiers-list").innerHTML = html;
+}
+
+function startZeroHold() {
+  clearTimeout(holdUsdTimer);
+  holdUsdTimer = setTimeout(function () {
+    document.getElementById("custom-usd-input").value = customZeroUsd || 15;
+    document.getElementById("custom-usd-modal").style.display = "block";
+  }, 600);
+}
+function cancelZeroHold() { clearTimeout(holdUsdTimer); }
+function applyCustomUsdTier() {
+  customZeroUsd = Math.max(0, parseFloat(document.getElementById("custom-usd-input").value) || 0);
+  closeModal("custom-usd-modal");
+  renderSpeedometer();
+  toast("Updated custom budget tier to $" + customZeroUsd + " USD!");
+}
+function applySpeedoTier(idx) {
+  var sp = lastSpeedoPlans[idx];
+  if (!sp || !sp.picks.length) return;
+  var p = getActiveProf(), i;
+  for (i = 0; i < sp.picks.length; i++) p.targets[sp.picks[i].b.id] = sp.picks[i].destLv;
+  queueSave();
+  closeAllDrawers();
+  switchTab("tab-planner");
+  renderAll();
+  toast("Loaded $" + sp.usd + " action plan into Planner!");
+}
+
+// 12. TAB 4: 1:1 SQUARE CARD GALLERY (15% CENTERED ZOOM & SHOWCASE)
+function buildImgTag(b) {
+  var loc = (storeData.imgCfg.local || "skyloft_img/") + b.imgFile;
+  var r2 = storeData.imgCfg.r2 ? (storeData.imgCfg.r2.replace(/\/$/,"") + "/" + b.imgFile) : "";
+  var gh = storeData.imgCfg.gh ? (storeData.imgCfg.gh.replace(/\/$/,"") + "/" + b.imgFile) : "";
+  var svg = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><rect width="140" height="140" fill="#0a1526"/>' +
+    '<text x="70" y="62" fill="#f0b429" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">' + POOL_SHORT[b.gen] + ' ' + RAR_SHORT[b.rarity] + '</text>' +
+    '<text x="70" y="84" fill="#94a3b8" font-family="sans-serif" font-size="9" text-anchor="middle">' + b.imgFile + '</text></svg>'
+  );
+  return '<img src="' + esc(loc) + '" data-r2="' + esc(r2) + '" data-gh="' + esc(gh) + '" data-svg="' + svg + '" data-step="0" onerror="imgErr(this)" alt="' + esc(b.name) + '">';
+}
+function imgErr(el) {
+  var s = parseInt(el.getAttribute("data-step"), 10) || 0;
+  var r2 = el.getAttribute("data-r2"), gh = el.getAttribute("data-gh");
+  if (s === 0 && r2) { el.setAttribute("data-step","1"); el.src = r2; }
+  else if (s <= 1 && gh) { el.setAttribute("data-step","2"); el.src = gh; }
+  else { el.onerror = null; el.src = el.getAttribute("data-svg"); }
+}
+
+function selectGal(id) { selectedGalId = id; renderGallery(); }
+function openGalPopup(id) {
+  var b = findBldg(id); if (!b) return;
+  document.getElementById("gpm-title").textContent = b.name + " (" + POOL_SHORT[b.gen] + " / " + RAR_SHORT[b.rarity] + ")";
+  document.getElementById("gpm-body").innerHTML =
+    '<div style="width:220px;margin:0 auto 8px auto;"><div class="gal-sq">' + buildImgTag(b) + '</div></div>' +
+    '<div style="font-size:0.75rem;text-align:center;"><strong>Max Lv.' + b.maxLv + ':</strong> ' + statChipsHtml(getStatsAtLv(b, b.maxLv), false) + '</div>';
+  document.getElementById("gal-popup-modal").style.display = "block";
+}
+
+function renderGallery() {
+  var p = getActiveProf(), cfg = getPricing();
+  var q = document.getElementById("gal-search").value, fs = filterState.gal;
+  var maxL = 1, maxR = 0.01, i;
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var bi = BUILDINGS[i], lM = scoreLethality(getStatsAtLv(bi, bi.maxLv));
+    if (lM > maxL) maxL = lM;
+    var cM = Math.ceil((copiesToReachLevel(bi.maxLv) * 100) / cfg.fragPerChest[bi.rarity]);
+    var rate = cfg.tiers[0].cost / (isHighGen(bi.gen) ? cfg.tiers[0].g57 : cfg.tiers[0].std);
+    var rM = lM / Math.max(1, cM * rate);
+    if (rM > maxR) maxR = rM;
+  }
+
+  var feat = findBldg(selectedGalId) || BUILDINGS[0];
+  if (feat) {
+    var fst = p.owned[feat.id] || { lv:0, spare:0, frags:0 };
+    document.getElementById("gal-showcase").innerHTML =
+      '<div class="row" style="margin-bottom:0;">' +
+        '<div style="float:left;width:110px;margin-right:10px;" class="hold-target" onclick="openGalPopup(\'' + feat.id + '\')" onmousedown="startNameHold(\'' + feat.id + '\')" onmouseup="cancelNameHold()" ontouchstart="startNameHold(\'' + feat.id + '\')" ontouchend="cancelNameHold()">' +
+          '<div class="gal-sq">' + buildImgTag(feat) + '</div>' +
+          '<div style="font-size:0.6rem;color:#38bdf8;text-align:center;">Tap: Zoom &bull; Hold: Edit</div>' +
+        '</div>' +
+        '<div style="overflow:hidden;">' +
+          '<div style="font-size:0.95rem;color:#f0b429;margin-bottom:3px;">' + holdNameHtml(feat) + ' ' + poolBadgeHtml(feat) + ' ' + rarBadgeHtml(feat.rarity) + '</div>' +
+          '<div style="font-size:0.72rem;color:#cbd5e1;margin-bottom:3px;">Owned: <strong>Lv.' + fst.lv + ' / ' + feat.maxLv + '</strong> (Spare: ' + fst.spare + ', Frags: ' + fst.frags + ')</div>' +
+          '<div style="font-size:0.72rem;margin-bottom:3px;"><strong>Lv.1:</strong> ' + statChipsHtml(getStatsAtLv(feat, 1), false) + '</div>' +
+          '<div style="font-size:0.72rem;"><strong>Max Lv.' + feat.maxLv + ':</strong> ' + statChipsHtml(getStatsAtLv(feat, feat.maxLv), false) + '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  var html = "";
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i];
+    if (!fs.pools[b.gen] || !fs.rars[b.rarity]) continue;
+    if (!matchesSearch(b, q)) continue;
+    var st = p.owned[b.id] || { lv:0, spare:0, frags:0 };
+    var lMax = scoreLethality(getStatsAtLv(b, b.maxLv));
+    var cMax = Math.ceil((copiesToReachLevel(b.maxLv) * 100) / cfg.fragPerChest[b.rarity]);
+    var rate2 = cfg.tiers[0].cost / (isHighGen(b.gen) ? cfg.tiers[0].g57 : cfg.tiers[0].std);
+    var rMax = lMax / Math.max(1, cMax * rate2);
+    var lPct = Math.min(100, Math.round((lMax / maxL) * 100));
+    var rPct = Math.min(100, Math.round((rMax / maxR) * 100));
+
+    html += '<div class="gal-card' + (feat && feat.id === b.id ? ' selected' : '') + '" onclick="selectGal(\'' + b.id + '\')" ' +
+      'onmousedown="startNameHold(\'' + b.id + '\')" onmouseup="cancelNameHold()" onmouseleave="cancelNameHold()" ' +
+      'ontouchstart="startNameHold(\'' + b.id + '\')" ontouchend="cancelNameHold()">' +
+      '<div class="gal-sq">' + buildImgTag(b) +
+        '<div class="gal-tl">' + poolBadgeHtml(b) + '</div>' +
+        '<div class="gal-tr">' + rarBadgeHtml(b.rarity) + '</div>' +
+        '<div class="gal-bars">' +
+          '<div class="gbar-row"><span>Leth</span><span style="float:right;color:#f0b429;">' + lMax.toFixed(0) + '</span><div class="gbar-track"><div class="gbar-leth" style="width:' + lPct + '%"></div></div></div>' +
+          '<div class="gbar-row" style="margin-bottom:0;"><span>ROI</span><span style="float:right;color:#38bdf8;">' + rMax.toFixed(1) + '</span><div class="gbar-track"><div class="gbar-roi" style="width:' + rPct + '%"></div></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="font-size:0.71rem;font-weight:700;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(b.name) + '</div>' +
+      '<div style="font-size:0.62rem;color:#94a3b8;">Lv.' + st.lv + ' / ' + b.maxLv + '</div>' +
+    '</div>';
+  }
+  document.getElementById("gal-grid").innerHTML = html || '<div class="summary-card" style="text-align:center;">No cards match selected chips.</div>';
+}
+
+// 13. PROFILES, PASSWORD DELETE PROTECTION, ADMIN MODE, NOTES & R2
+function loadActiveProfileToUI() {
+  rebuildBuildings();
+  var p = getActiveProf(), i;
+  var pools = ["Standard","G1","G2","G3","G4","G5","G6","G7"];
+  for (i = 0; i < pools.length; i++) document.getElementById("inv-" + pools[i]).value = (p.chests && p.chests[pools[i]]) || 0;
+  var rws = ["I_Gold","I_Purple","I_Blue","II_Gold","II_Purple","II_Blue"];
+  for (i = 0; i < rws.length; i++) document.getElementById("inv-rw-" + rws[i]).value = (p.rwChests && p.rwChests[rws[i]]) || 0;
+
+  var activePricing = (p.overrides && p.overrides.pricing) ? p.overrides.pricing : storeData.globalOverrides.pricing;
+  applyPricingToUI(activePricing || defaultPricing());
+
+  document.getElementById("gen-notes-ta").value = p.generalNotes || "";
+  document.getElementById("prof-name-in").value = p.name || "Default Lord";
+  document.getElementById("prof-lock-chk").checked = !!p.passHash;
+  document.getElementById("prof-pass-in").style.display = p.passHash ? "block" : "none";
+  document.getElementById("prof-pass-in").value = "";
+  document.getElementById("hdr-lord").textContent = "Lord: " + (p.name || "Default Lord");
+
+  var sel = document.getElementById("prof-sel"), keys = Object.keys(storeData.profiles), html = "";
+  for (i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    html += '<option value="' + k + '"' + (k === storeData.activeProf ? ' selected' : '') + '>' + esc(storeData.profiles[k].name) + (storeData.profiles[k].passHash ? ' [Locked]' : '') + '</option>';
+  }
+  sel.innerHTML = html;
+  loadTabBldgNote();
+}
+
+function saveAllToProfile() {
+  collapseHeader();
+  var p = getActiveProf();
+  var nm = document.getElementById("prof-name-in").value.replace(/^\s+|\s+$/g, "") || p.name || "Default Lord";
+  p.name = nm;
+  p.generalNotes = document.getElementById("gen-notes-ta").value;
+  var wantLock = document.getElementById("prof-lock-chk").checked;
+  var np = document.getElementById("prof-pass-in").value;
+  if (wantLock) {
+    if (np) { p.passHash = sha256Es5(np); unlockedProfs[storeData.activeProf] = true; }
+  } else {
+    p.passHash = "";
+  }
+  persistDiskNow();
+  loadActiveProfileToUI();
+  toast("Saved Profile, Status, Plan & Notes!");
+}
+
+function onProfileSelectChange(pid) {
+  var pr = storeData.profiles[pid]; if (!pr) return;
+  if (pr.passHash && !adminActive && !unlockedProfs[pid]) {
+    document.getElementById("prof-unlock-box").style.display = "block";
+    document.getElementById("prof-unlock-in").value = "";
+    return;
+  }
+  document.getElementById("prof-unlock-box").style.display = "none";
+  storeData.activeProf = pid;
+  persistDiskNow();
+  loadActiveProfileToUI();
+  renderAll();
+  toast("Switched to " + pr.name);
+}
+
+function unlockProfileSubmit() {
+  var pid = document.getElementById("prof-sel").value, pr = storeData.profiles[pid];
+  var inp = document.getElementById("prof-unlock-in").value;
+  if (isMasterKey(inp) || sha256Es5(inp) === pr.passHash) {
+    if (isMasterKey(inp)) { adminActive = true; storeData.cloudCfg.adminPersisted = true; updateAdminUI(); }
+    unlockedProfs[pid] = true;
+    storeData.activeProf = pid;
+    document.getElementById("prof-unlock-box").style.display = "none";
+    persistDiskNow();
+    loadActiveProfileToUI();
+    renderAll();
+    toast("Unlocked " + pr.name);
+  } else {
+    toast("Incorrect password.");
+  }
+}
+
+function createBlankProfile() {
+  var id = "p_" + (new Date().getTime());
+  storeData.profiles[id] = createBlankProfileObj("Lord #" + (Object.keys(storeData.profiles).length + 1));
+  storeData.activeProf = id;
+  unlockedProfs[id] = true;
+  persistDiskNow();
+  loadActiveProfileToUI();
+  renderAll();
+  toast("Created new blank profile.");
+}
+
+function openDeleteProfileModal() {
+  if (Object.keys(storeData.profiles).length <= 1) { toast("Cannot delete the only profile."); return; }
+  var p = getActiveProf();
+  document.getElementById("dpm-msg").textContent = "Permanently delete profile '" + p.name + "'?";
+  var needPass = !!(p.passHash && !adminActive);
+  document.getElementById("dpm-pass-wrap").style.display = needPass ? "block" : "none";
+  document.getElementById("dpm-pass-in").value = "";
+  document.getElementById("del-prof-modal").style.display = "block";
+}
+
+function confirmDeleteProfileFinal() {
+  var p = getActiveProf();
+  if (p.passHash && !adminActive) {
+    var pw = document.getElementById("dpm-pass-in").value;
+    if (!isMasterKey(pw) && sha256Es5(pw) !== p.passHash) {
+      toast("Wrong password — profile protected!");
+      return;
+    }
+  }
+  delete storeData.profiles[storeData.activeProf];
+  storeData.activeProf = Object.keys(storeData.profiles)[0];
+  closeModal("del-prof-modal");
+  persistDiskNow();
+  loadActiveProfileToUI();
+  renderAll();
+  toast("Profile deleted.");
+}
+
+function unlockAdminKey() {
+  var val = document.getElementById("master-key-in").value;
+  if (!isMasterKey(val)) { toast("Invalid Master Key."); return; }
+  adminActive = true;
+  storeData.cloudCfg.adminPersisted = true;
+  document.getElementById("master-key-in").value = "";
+  document.getElementById("r2-secret").value = val;
+  persistDiskNow();
+  updateAdminUI();
+  toast("Admin & R2 Tabs Unlocked!");
+}
+
+function exitAdminMode() {
+  adminActive = false;
+  storeData.cloudCfg.adminPersisted = false;
+  persistDiskNow();
+  updateAdminUI();
+  switchDSub("prof");
+  toast("Exited Admin Mode.");
+}
+
+function updateAdminUI() {
+  var b = document.body;
+  var hasCompact = b.className.indexOf("compact-top") !== -1;
+  var th = storeData.theme && storeData.theme !== "default" ? ("theme-" + storeData.theme) : "";
+  b.className = (th + (hasCompact ? " compact-top" : "") + (adminActive ? " admin-mode-active" : "")).replace(/^\s+|\s+$/g, "");
+
+  document.getElementById("admin-banner").style.display = adminActive ? "block" : "none";
+  document.getElementById("dsb-admin").style.display = adminActive ? "inline-block" : "none";
+  document.getElementById("dsb-r2").style.display = adminActive ? "inline-block" : "none";
+  document.getElementById("btn-exit-admin").style.display = adminActive ? "block" : "none";
+  var mPill = document.getElementById("hdr-mode");
+  mPill.textContent = adminActive ? "Admin Mode" : "Lord Mode";
+  mPill.className = adminActive ? "pill pill-mode is-admin" : "pill pill-mode";
+}
+
+function applyTheme(t, silent) {
+  storeData.theme = t;
+  updateAdminUI();
+  if (!silent) { queueSave(); toast("Theme updated!"); }
+}
+
+// 14. MODALS, ADMIN STAT EDIT, NOTES, BACKUPS & R2 SYNC
+function startCurHold(id) { clearTimeout(holdCurTimer); holdCurTimer = setTimeout(function(){ openQuickEdit(id); }, 500); }
+function cancelCurHold() { clearTimeout(holdCurTimer); }
+function openQuickEdit(id) {
+  var b = findBldg(id), st = getActiveProf().owned[id] || { lv:0, spare:0, frags:0 };
+  if (!b) return;
+  document.getElementById("qem-id").value = id;
+  document.getElementById("qem-title").textContent = "Quick Edit: " + b.name;
+  document.getElementById("qem-lv").innerHTML = lvOpts(b.maxLv, st.lv, 0);
+  document.getElementById("qem-spare").value = st.spare;
+  document.getElementById("qem-frags").value = st.frags;
+  document.getElementById("quick-edit-modal").style.display = "block";
+}
+function saveQuickEdit() {
+  var id = document.getElementById("qem-id").value, p = getActiveProf(), b = findBldg(id);
+  if (!b) return;
+  var lv = Math.max(0, Math.min(b.maxLv, parseInt(document.getElementById("qem-lv").value, 10) || 0));
+  p.owned[id] = { lv:lv, spare:Math.max(0, parseInt(document.getElementById("qem-spare").value,10)||0), frags:Math.max(0, parseInt(document.getElementById("qem-frags").value,10)||0) };
+  if ((p.targets[id] || 0) < lv) p.targets[id] = lv;
+  closeModal("quick-edit-modal");
+  queueSave(); renderAll(); toast("Updated " + b.name);
+}
+
+function openNoteModal(id) {
+  var b = findBldg(id), p = getActiveProf(); if (!b) return;
+  document.getElementById("nm-id").value = id;
+  document.getElementById("nm-title").textContent = "Note: " + b.name;
+  document.getElementById("nm-text").value = (p.bldgNotes && p.bldgNotes[id]) || "";
+  document.getElementById("note-modal").style.display = "block";
+}
+function saveNoteModal() {
+  var id = document.getElementById("nm-id").value, p = getActiveProf(), txt = document.getElementById("nm-text").value;
+  if (!p.bldgNotes) p.bldgNotes = {};
+  if (txt.replace(/\s+/g,"").length) p.bldgNotes[id] = txt; else delete p.bldgNotes[id];
+  closeModal("note-modal"); queueSave(); populateEditorSelects(); renderAll(); toast("Saved note!");
+}
+function onGeneralNotesInput() { getActiveProf().generalNotes = document.getElementById("gen-notes-ta").value; queueSave(); }
+function loadTabBldgNote() {
+  var id = document.getElementById("notes-bldg-sel").value, p = getActiveProf();
+  document.getElementById("tab-bldg-note-ta").value = (p && p.bldgNotes && p.bldgNotes[id]) || "";
+}
+function saveTabBldgNote() {
+  var id = document.getElementById("notes-bldg-sel").value, p = getActiveProf(), txt = document.getElementById("tab-bldg-note-ta").value;
+  if (!p.bldgNotes) p.bldgNotes = {};
+  if (txt.replace(/\s+/g,"").length) p.bldgNotes[id] = txt; else delete p.bldgNotes[id];
+  queueSave(); populateEditorSelects(); renderAll(); toast("Saved building note!");
+}
+
+function openAdminStatModal(id) {
+  var b = findBldg(id); if (!b) return;
+  document.getElementById("asm-id").value = b.id;
+  document.getElementById("asm-title").innerHTML = "&#9889; Admin Edit: " + esc(b.name);
+  document.getElementById("asm-name").value = b.name;
+  document.getElementById("asm-gen").value = b.gen;
+  document.getElementById("asm-rar").value = b.rarity;
+  document.getElementById("asm-max").value = b.maxLv;
+  document.getElementById("asm-stat").value = b.baseStat;
+  document.getElementById("asm-lv1").value = b.baseLv1;
+  document.getElementById("asm-step").value = b.baseStep;
+  document.getElementById("admin-stat-modal").style.display = "block";
+}
+function openNoteFromAdminModal() {
+  var id = document.getElementById("asm-id").value;
+  closeModal("admin-stat-modal"); openNoteModal(id);
+}
+function saveAdminStatModal() {
+  var id = document.getElementById("asm-id").value, sc = document.getElementById("asm-scope").value;
+  var ov = {
+    name: document.getElementById("asm-name").value,
+    gen: document.getElementById("asm-gen").value,
+    rarity: document.getElementById("asm-rar").value,
+    maxLv: parseInt(document.getElementById("asm-max").value, 10) || 30,
+    baseStat: document.getElementById("asm-stat").value,
+    baseLv1: parseFloat(document.getElementById("asm-lv1").value) || 0,
+    baseStep: parseFloat(document.getElementById("asm-step").value) || 0
+  };
+  if (sc === "global") storeData.globalOverrides.edits[id] = ov;
+  else {
+    var p = getActiveProf();
+    if (!p.overrides) p.overrides = { pricing:null, edits:{}, custom:[] };
+    p.overrides.edits[id] = ov;
+  }
+  closeModal("admin-stat-modal");
+  persistDiskNow(); rebuildBuildings(); renderAll(); toast("Saved " + sc + " stats!");
+}
+
+function populateEditorSelects() {
+  var s1 = document.getElementById("ed-sel"), s2 = document.getElementById("notes-bldg-sel"), p = getActiveProf();
+  var h1 = "", h2 = "", i;
+  for (i = 0; i < BUILDINGS.length; i++) {
+    var b = BUILDINGS[i];
+    h1 += '<option value="' + b.id + '">' + esc(b.name) + ' (' + POOL_SHORT[b.gen] + ' ' + RAR_SHORT[b.rarity] + ')</option>';
+    h2 += '<option value="' + b.id + '">' + esc(b.name) + (p && p.bldgNotes && p.bldgNotes[b.id] ? ' [Note]' : '') + '</option>';
+  }
+  if (s1) { var c1 = s1.value; s1.innerHTML = h1; if (c1 && findBldg(c1)) s1.value = c1; loadBuildingIntoDrawerEditor(s1.value); }
+  if (s2) { var c2 = s2.value; s2.innerHTML = h2; if (c2 && findBldg(c2)) s2.value = c2; }
+}
+function loadBuildingIntoDrawerEditor(id) {
+  var b = findBldg(id); if (!b) return;
+  document.getElementById("ed-id").value = b.id;
+  document.getElementById("ed-name").value = b.name;
+  document.getElementById("ed-gen").value = b.gen;
+  document.getElementById("ed-rar").value = b.rarity;
+  document.getElementById("ed-max").value = b.maxLv;
+  document.getElementById("ed-stat").value = b.baseStat;
+  document.getElementById("ed-lv1").value = b.baseLv1;
+  document.getElementById("ed-step").value = b.baseStep;
+}
+function saveDrawerEditor(asNew) {
+  var sc = document.getElementById("ed-scope").value;
+  var id = asNew ? ("cust_" + (new Date().getTime())) : document.getElementById("ed-id").value;
+  var obj = {
+    id:id, name:document.getElementById("ed-name").value, gen:document.getElementById("ed-gen").value,
+    rarity:document.getElementById("ed-rar").value, maxLv:parseInt(document.getElementById("ed-max").value,10)||30,
+    baseStat:document.getElementById("ed-stat").value, baseLv1:parseFloat(document.getElementById("ed-lv1").value)||0,
+    baseStep:parseFloat(document.getElementById("ed-step").value)||0, milestones:[], imgFile:"custom.jpg"
+  };
+  if (asNew) {
+    if (sc === "global") storeData.globalOverrides.custom.push(obj);
+    else getActiveProf().overrides.custom.push(obj);
+  } else {
+    if (sc === "global") storeData.globalOverrides.edits[id] = obj;
+    else getActiveProf().overrides.edits[id] = obj;
+  }
+  persistDiskNow(); rebuildBuildings(); renderAll(); toast(asNew ? "Added custom monument!" : "Saved override!");
+}
+function revertSelectedOverride() {
+  var id = document.getElementById("ed-id").value;
+  delete storeData.globalOverrides.edits[id];
+  if (getActiveProf().overrides && getActiveProf().overrides.edits) delete getActiveProf().overrides.edits[id];
+  persistDiskNow(); rebuildBuildings(); renderAll(); toast("Reverted override.");
+}
+
+function savePricingScope() {
+  getActiveProf().overrides.pricing = getPricing();
+  persistDiskNow(); toast("Saved pricing template!");
+}
+function onSeasonChange() { onPricingChange(); }
+function onPricingChange() {
+  document.getElementById("bgt-curr").textContent = document.getElementById("cfg-curr").value || "Diamonds";
+  renderAll();
+}
+function onImgDirChange() {
+  storeData.imgCfg = { local:document.getElementById("img-local").value, r2:document.getElementById("img-r2").value, gh:document.getElementById("img-gh").value };
+  queueSave(); renderGallery();
+}
+
+function exportBackupFile(ext) {
+  var p = getActiveProf(), safe = (p.name || "Lord").replace(/[^a-zA-Z0-9_-]/g,"_");
+  var content = JSON.stringify(storeData, null, 2);
+  if (ext === "md") content = "# Skyloft Garden Backup: " + p.name + "\n\n" + content;
+  var blob = new Blob([content], { type:"text/plain;charset=utf-8" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Skyloft_" + safe + "." + ext;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast("Downloaded Skyloft_" + safe + "." + ext);
+}
+function importBackupFile(inp) {
+  if (!inp.files || !inp.files[0]) return;
+  var r = new FileReader();
+  r.onload = function (e) { restoreBackupString(e.target.result); };
+  r.readAsText(inp.files[0]);
+}
+function loadBackupFromText() { restoreBackupString(document.getElementById("backup-textarea").value); }
+function restoreBackupString(raw) {
+  var s = raw.indexOf("{"), e = raw.lastIndexOf("}");
+  if (s === -1 || e <= s) { toast("No valid backup data found."); return; }
+  try {
+    var parsed = JSON.parse(raw.substring(s, e + 1));
+    if (parsed && parsed.profiles) {
+      storeData = parsed; persistDiskNow(); loadActiveProfileToUI(); updateAdminUI(); renderAll();
+      toast("Backup restored!");
+    }
+  } catch (err) { toast("Invalid backup format."); }
+}
+function copyBackupText() {
+  var ta = document.getElementById("backup-textarea"); ta.select();
+  try { document.execCommand("copy"); toast("Copied backup text!"); } catch (e) {}
+}
+
+function r2Sync(action, scope) {
+  var url = document.getElementById("r2-url").value.replace(/\/$/,"");
+  var user = document.getElementById("r2-user").value.replace(/^\s+|\s+$/g,"");
+  var pass = document.getElementById("r2-pass").value;
+  var sec = document.getElementById("r2-secret").value;
+  var msg = document.getElementById("r2-msg");
+  if (!url || !user || !pass) { msg.textContent = "Enter Worker URL, Username & Password."; return; }
+  storeData.cloudCfg.url = url; storeData.cloudCfg.user = user;
+  msg.textContent = "Syncing with Cloudflare R2...";
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", url, true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4) {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          var res = JSON.parse(xhr.responseText);
+          if (action === "pull") {
+            if (res.globalOverrides) storeData.globalOverrides = res.globalOverrides;
+            if (res.profile) storeData.profiles[storeData.activeProf] = res.profile;
+            persistDiskNow(); loadActiveProfileToUI(); renderAll();
+            msg.textContent = "Loaded from R2!";
+          } else {
+            msg.textContent = "Saved " + scope + " to R2!";
+          }
+        } catch (e) { msg.textContent = "Invalid Worker response."; }
+      } else {
+        msg.textContent = "Sync error (HTTP " + xhr.status + ").";
+      }
+    }
+  };
+  xhr.send(JSON.stringify({ action:action, scope:scope||"profile", username:user, passHash:sha256Es5(pass), adminSecret:sec, profile:getActiveProf(), globalOverrides:scope==="global"?storeData.globalOverrides:null }));
+}
+
+// 15. UI NAVIGATION & BOOTSTRAP
+function collapseHeader() {
+  if (document.body.className.indexOf("compact-top") === -1) {
+    document.body.className = (document.body.className + " compact-top").replace(/^\s+|\s+$/g,"");
+  }
+}
+function toggleProfPassField() { document.getElementById("prof-pass-in").style.display = document.getElementById("prof-lock-chk").checked ? "block" : "none"; }
+function toggleClearConfirm(show) { document.getElementById("clear-confirm-box").style.display = show ? "block" : "none"; }
+function confirmClearAllStatus() {
+  toggleClearConfirm(false);
+  var p = getActiveProf();
+  p.owned = {}; p.targets = {};
+  p.chests = { Standard:0,G1:0,G2:0,G3:0,G4:0,G5:0,G6:0,G7:0 };
+  p.rwChests = { I_Gold:0,I_Purple:0,I_Blue:0,II_Gold:0,II_Purple:0,II_Blue:0 };
+  persistDiskNow(); loadActiveProfileToUI(); renderAll(); toast("Profile status cleared.");
+}
+function switchTab(id) {
+  collapseHeader();
+  var tabs = ["tab-status","tab-planner","tab-budget","tab-gallery","tab-notes","tab-primer"], i;
+  for (i = 0; i < tabs.length; i++) {
+    document.getElementById(tabs[i]).className = (tabs[i] === id) ? "tab-panel active" : "tab-panel";
+    document.getElementById("nav-" + tabs[i]).className = (tabs[i] === id) ? "tab-btn active" : "tab-btn";
+  }
+}
+function switchDSub(name) {
+  if ((name === "admin" || name === "r2") && !adminActive) name = "prof";
+  var subs = ["prof","price","io","admin","r2"], i;
+  for (i = 0; i < subs.length; i++) {
+    document.getElementById("dsb-" + subs[i]).className = (subs[i] === name) ? "d-subbtn active" : "d-subbtn";
+    document.getElementById("dsp-" + subs[i]).className = (subs[i] === name) ? "d-subpanel active" : "d-subpanel";
+  }
+}
+function switchPrimerSub(k) {
+  var ks = ["overview","tree","curves","authors"], i;
+  for (i = 0; i < ks.length; i++) {
+    document.getElementById("sub-btn-" + ks[i]).className = (ks[i] === k) ? "subtab-btn active" : "subtab-btn";
+    document.getElementById("sub-panel-" + ks[i]).className = (ks[i] === k) ? "subtab-panel active" : "subtab-panel";
+  }
+}
+function openLeftDrawer() { document.getElementById("backdrop").style.display = "block"; document.getElementById("drawer-left").style.display = "block"; }
+function openSpeedoDrawer() { renderSpeedometer(); document.getElementById("backdrop").style.display = "block"; document.getElementById("drawer-right").style.display = "block"; }
+function closeAllDrawers() { document.getElementById("backdrop").style.display = "none"; document.getElementById("drawer-left").style.display = "none"; document.getElementById("drawer-right").style.display = "none"; }
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
+function closeWelcomeModal() {
+  if (document.getElementById("welcome-dont-show").checked) { storeData.welcomeSeen = true; queueSave(); }
+  closeModal("first-time-modal");
+}
+function openPrimerFromWelcome() { closeWelcomeModal(); switchTab("tab-primer"); switchPrimerSub("overview"); }
+function lvOpts(max, sel, min) {
+  var h = "", i;
+  for (i = min || 0; i <= max; i++) h += '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>Lv.' + i + '</option>';
+  return h;
+}
+function renderAll() {
+  renderStatus();
+  renderPlanner();
+  renderGallery();
+  renderSpeedometer();
+  runBudgetMaximizer();
+}
+
+window.onload = function () {
+  var opts = "", i;
+  for (i = 0; i < ABILITY_OPTIONS.length; i++) opts += '<option value="' + esc(ABILITY_OPTIONS[i]) + '">' + esc(ABILITY_OPTIONS[i]) + '</option>';
+  document.getElementById("ed-stat").innerHTML = opts;
+  document.getElementById("asm-stat").innerHTML = opts;
+
+  buildTierInputsHtml();
+  loadPersistence();
+  renderFilterChips("st");
+  renderFilterChips("pl");
+  renderFilterChips("gal");
+  renderFilterChips("bgt");
+  renderAll();
+  if (!storeData.welcomeSeen) document.getElementById("first-time-modal").style.display = "block";
+};
+</script>
+</body>
+</html>
