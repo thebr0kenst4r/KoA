@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Skyloft Garden &amp; PvP Guide</title>
+<!-- Design, Coding, Research & Editing: The Broken Star (K16103.The Winged Cradler.AMod) | Discord: the_broken_star -->
+<!-- Foreword / About Skyloft Garden: K5216.The Realm Moulder.Amod -->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #020912; color: #e2e8f0; line-height: 1.4;
+  padding: 0 8px 60px 28px; -webkit-text-size-adjust: 100%;
+}
+
+/* 10 Switchable Visual Themes */
+body.theme-cyber { background: #05060f; color: #e0f2fe; }
+body.theme-cyber .panel, body.theme-cyber .sticky-shell, body.theme-cyber .drawer-left, body.theme-cyber .drawer-right { background: #0b0f24; border-color: #06b6d4; }
+body.theme-cyber h1, body.theme-cyber .sec-title { color: #22d3ee; }
+body.theme-cyber .tab-btn.active, body.theme-cyber .btn-gold { background: #06b6d4; border-color: #22d3ee; color: #041019; }
+
+body.theme-rose { background: #14070e; color: #fce7f3; }
+body.theme-rose .panel, body.theme-rose .sticky-shell, body.theme-rose .drawer-left, body.theme-rose .drawer-right { background: #230d19; border-color: #be185d; }
+body.theme-rose h1, body.theme-rose .sec-title { color: #f472b6; }
+body.theme-rose .tab-btn.active, body.theme-rose .btn-gold { background: #ec4899; border-color: #f472b6; color: #190510; }
+
+body.theme-medieval { background: #17120c; color: #fef3c7; }
+body.theme-medieval .panel, body.theme-medieval .sticky-shell, body.theme-medieval .drawer-left, body.theme-medieval .drawer-right { background: #261d13; border-color: #92400e; }
+body.theme-medieval h1, body.theme-medieval .sec-title { color: #fbbf24; }
+body.theme-medieval .tab-btn.active, body.theme-medieval .btn-gold { background: #d97706; border-color: #fbbf24; color: #17120c; }
+
+body.theme-emerald { background: #04140e; color: #d1fae5; }
+body.theme-emerald .panel, body.theme-emerald .sticky-shell, body.theme-emerald .drawer-left, body.theme-emerald .drawer-right { background: #082419; border-color: #059669; }
+body.theme-emerald h1, body.theme-emerald .sec-title { color: #34d399; }
+body.theme-emerald .tab-btn.active, body.theme-emerald .btn-gold { background: #10b981; border-color: #34d399; color: #03140c; }
+
+body.theme-void { background: #090512; color: #ede9fe; }
+body.theme-void .panel, body.theme-void .sticky-shell, body.theme-void .drawer-left, body.theme-void .drawer-right { background: #150c26; border-color: #7c3aed; }
+body.theme-void h1, body.theme-void .sec-title { color: #c4b5fd; }
+body.theme-void .tab-btn.active, body.theme-void .btn-gold { background: #8b5cf6; border-color: #c4b5fd; color: #0a0414; }
+
+body.theme-crimson { background: #160507; color: #fee2e2; }
+body.theme-crimson .panel, body.theme-crimson .sticky-shell, body.theme-crimson .drawer-left, body.theme-crimson .drawer-right { background: #280a0e; border-color: #dc2626; }
+body.theme-crimson h1, body.theme-crimson .sec-title { color: #fca5a5; }
+body.theme-crimson .tab-btn.active, body.theme-crimson .btn-gold { background: #ef4444; border-color: #fca5a5; color: #1a0406; }
+
+body.theme-frost { background: #04111c; color: #e0f2fe; }
+body.theme-frost .panel, body.theme-frost .sticky-shell, body.theme-frost .drawer-left, body.theme-frost .drawer-right { background: #0b2236; border-color: #38bdf8; }
+body.theme-frost h1, body.theme-frost .sec-title { color: #7dd3fc; }
+body.theme-frost .tab-btn.active, body.theme-frost .btn-gold { background: #38bdf8; border-color: #7dd3fc; color: #03101a; }
+
+body.theme-solar { background: #141004; color: #fef9c3; }
+body.theme-solar .panel, body.theme-solar .sticky-shell, body.theme-solar .drawer-left, body.theme-solar .drawer-right { background: #261e08; border-color: #ca8a04; }
+body.theme-solar h1, body.theme-solar .sec-title { color: #fde047; }
+body.theme-solar .tab-btn.active, body.theme-solar .btn-gold { background: #eab308; border-color: #fde047; color: #141004; }
+
+body.theme-slate { background: #0f172a; color: #f1f5f9; }
+body.theme-slate .panel, body.theme-slate .sticky-shell, body.theme-slate .drawer-left, body.theme-slate .drawer-right { background: #1e293b; border-color: #64748b; }
+body.theme-slate h1, body.theme-slate .sec-title { color: #e2e8f0; }
+body.theme-slate .tab-btn.active, body.theme-slate .btn-gold { background: #94a3b8; border-color: #cbd5e1; color: #0f172a; }
+
+body.admin-mode .sticky-shell { border-bottom-color: #f0b429 !important; }
+
+.container { width: 100%; max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+.clearfix:after { content: ""; display: table; clear: both; }
+
+/* Fixed Left-Edge Smart Bar */
+.edge-nav {
+  position: fixed; left: 0; top: 14%; z-index: 8200;
+  background: #0a1526; border: 1px solid #153258; border-left: none;
+  border-radius: 0 8px 8px 0; padding: 3px 2px; width: 24px;
+}
+.edge-btn {
+  display: block; width: 100%; background: transparent; border: none;
+  color: #38bdf8; font-size: 8px; font-weight: 800; padding: 5px 0;
+  cursor: pointer; text-align: center; border-bottom: 1px solid #153258;
+  touch-action: manipulation;
+}
+.edge-btn:last-child { border-bottom: none; }
+.edge-btn.roi-hot { color: #f0b429; background: #1b1708; border-radius: 0 0 6px 0; }
+
+/* Sticky Compact Header */
+.sticky-shell {
+  position: sticky; top: 0; z-index: 8000;
+  background: #071120; border: 1px solid #153258; border-top: none;
+  border-bottom: 2px solid #38bdf8; border-radius: 0 0 10px 10px;
+  padding: 6px 8px 5px 8px; margin-bottom: 8px;
+}
+.top-row { margin-bottom: 4px; }
+.top-left { float: left; }
+.top-right { float: right; }
+.pill {
+  display: inline-block; background: #10203a; border: 1px solid #38bdf8;
+  color: #38bdf8; padding: 2px 6px; border-radius: 5px; font-size: 0.68rem; font-weight: 700;
+  vertical-align: middle; margin-left: 3px;
+}
+.pill-mode { border-color: #10b981; color: #6ee7b7; background: #0b2920; }
+.pill-mode.is-admin { border-color: #f0b429; color: #ffd700; background: #362506; }
+.pill-mode.is-guest { border-color: #ef4444; color: #fca5a5; background: #381216; }
+.hdr-title {
+  text-align: center; font-size: 1.02rem; color: #f0b429; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.5px; margin: 2px 0 5px 0;
+}
+
+/* 6 Main Tabs */
+.tab-bar { font-size: 0; }
+.tab-btn {
+  display: inline-block; width: 15.8%; margin-right: 1%;
+  background: #0d1b30; border: 1px solid #153258; border-radius: 6px;
+  padding: 6px 2px; color: #cbd5e1; font-size: 0.64rem; font-weight: 800;
+  text-transform: uppercase; cursor: pointer; text-align: center; touch-action: manipulation;
+}
+.tab-btn:last-child { margin-right: 0; }
+.tab-btn.active { background: #38bdf8; border-color: #38bdf8; color: #020912; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Panels & Boxes */
+.panel {
+  background: #0a1526; border: 1px solid #153258; border-radius: 9px;
+  padding: 10px; margin-bottom: 8px;
+}
+.sec-title {
+  font-size: 0.82rem; color: #f0b429; text-transform: uppercase; font-weight: 800;
+  border-bottom: 1px solid #153258; padding-bottom: 4px; margin-bottom: 7px;
+}
+.info-box {
+  background: #0e1e36; border: 1px solid #1d4ed8; border-left: 3px solid #38bdf8;
+  border-radius: 6px; padding: 7px 9px; font-size: 0.74rem; margin-bottom: 7px;
+}
+.warn-box {
+  background: #2f1216; border: 1px solid #ef4444; border-left: 4px solid #ef4444;
+  border-radius: 6px; padding: 7px 9px; font-size: 0.73rem; color: #fecaca; margin-bottom: 7px;
+}
+
+/* Compact Collapsible Bag Chest Strip (Std-G7 + Choice I / II / III) */
+.chest-strip { font-size: 0; margin-bottom: 5px; }
+.chest-strip:last-child { margin-bottom: 0; }
+.chest-pill {
+  display: inline-block; width: 12%; margin: 0 0.55% 4px 0;
+  background: #040c18; border: 1px solid #1e3a5f; border-radius: 5px;
+  padding: 4px 3px; cursor: pointer; text-align: center; vertical-align: top;
+  touch-action: manipulation;
+}
+.chest-pill:nth-child(8n) { margin-right: 0; }
+.chest-pill.rw-pill { width: 32.3%; margin-right: 1.5%; }
+.chest-pill.rw-pill:nth-child(8n) { margin-right: 1.5%; }
+.chest-pill.rw-pill:nth-child(3n) { margin-right: 0; }
+.cp-lbl { display: block; font-size: 0.6rem; color: #cbd5e1; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-val { display: block; font-size: 0.76rem; color: #f8fafc; font-weight: 800; font-family: monospace; line-height: 1.25; }
+
+.chest-pill.rw-gold { background: #2c1f03; border-color: #eab308; }
+.chest-pill.rw-gold .cp-lbl, .chest-pill.rw-gold .cp-val { color: #ffd700; }
+.chest-pill.rw-purple { background: #220c38; border-color: #a855f7; }
+.chest-pill.rw-purple .cp-lbl, .chest-pill.rw-purple .cp-val { color: #e9d5ff; }
+.chest-pill.rw-blue { background: #072036; border-color: #38bdf8; }
+.chest-pill.rw-blue .cp-lbl, .chest-pill.rw-blue .cp-val { color: #7dd3fc; }
+
+/* Forms & Grid */
+.row { margin-bottom: 6px; }
+.row:after { content: ""; display: table; clear: both; }
+.col-2 { float: left; width: 49%; margin-right: 2%; }
+.col-2:last-child { margin-right: 0; }
+.col-3 { float: left; width: 32%; margin-right: 2%; }
+.col-3:last-child { margin-right: 0; }
+.col-4 { float: left; width: 23.5%; margin-right: 2%; }
+.col-4:last-child { margin-right: 0; }
+
+label { display: block; font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
+input[type="text"], input[type="password"], input[type="number"], input[type="file"], select, textarea {
+  width: 100%; background: #040c18; border: 1px solid #1e3a5f; border-radius: 6px;
+  padding: 6px 7px; color: #f8fafc; font-size: 0.78rem; min-height: 33px; touch-action: manipulation;
+}
+textarea { min-height: 76px; font-family: monospace; font-size: 0.72rem; }
+.notes-ta { min-height: 130px; font-family: inherit; font-size: 0.8rem; line-height: 1.45; }
+.chk-lbl { display: inline-block; font-size: 0.72rem; color: #cbd5e1; cursor: pointer; }
+.chk-lbl input { width: auto; min-height: auto; margin-right: 4px; vertical-align: middle; }
+
+/* Buttons */
+.btn {
+  display: inline-block; background: #1d4ed8; border: 1px solid #38bdf8; color: #fff;
+  border-radius: 6px; padding: 6px 9px; font-size: 0.69rem; font-weight: 700;
+  text-transform: uppercase; cursor: pointer; text-align: center;
+  margin-right: 4px; margin-bottom: 4px; touch-action: manipulation;
+}
+.btn-gold { background: #f0b429; border-color: #f0b429; color: #020912; }
+.btn-danger { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+.btn-ghost { background: #10203a; border-color: #1e3a5f; color: #cbd5e1; }
+.btn-sm { padding: 4px 7px; font-size: 0.65rem; }
+.btn-block { display: block; width: 100%; margin-right: 0; margin-bottom: 5px; }
+.num-btn {
+  display: inline-block; min-width: 44px; background: #040c18; border: 1px solid #38bdf8;
+  color: #f8fafc; border-radius: 5px; padding: 4px 6px; font-size: 0.74rem;
+  font-weight: 700; font-family: monospace; cursor: pointer; text-align: center; touch-action: manipulation;
+}
+.cur-hold-pill {
+  display: inline-block; background: #10203a; border: 1px dashed #38bdf8; color: #e2e8f0;
+  border-radius: 5px; padding: 4px 6px; font-size: 0.72rem; font-weight: 700; font-family: monospace;
+  cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+
+/* Compact Boxed Badges */
+.bx {
+  display: inline-block; min-width: 20px; padding: 1px 4px; border-radius: 4px;
+  font-size: 0.61rem; font-weight: 800; text-align: center; vertical-align: middle;
+  border: 1px solid transparent; line-height: 1.2;
+}
+.bx-G { background: #4a3504; color: #ffd700; border-color: #eab308; }
+.bx-P { background: #31124d; color: #e9d5ff; border-color: #a855f7; }
+.bx-B { background: #092c47; color: #7dd3fc; border-color: #38bdf8; }
+.bx-S { background: #0b3320; color: #6ee7b7; border-color: #10b981; }
+.bx-E { background: #f8fafc; color: #0f172a; border-color: #94a3b8; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.bx-E.evt-on { background: #fde047; color: #0f172a; border-color: #ca8a04; }
+.bx-G1 { background: #102238; color: #93c5fd; border-color: #3b82f6; }
+.bx-G2 { background: #112a46; color: #7dd3fc; border-color: #0ea5e9; }
+.bx-G3 { background: #0e334a; color: #67e8f9; border-color: #06b6d4; }
+.bx-G4 { background: #113b3d; color: #5eead4; border-color: #14b8a6; }
+.bx-G5 { background: #263612; color: #bef264; border-color: #84cc16; }
+.bx-G6 { background: #3f2808; color: #fdba74; border-color: #f97316; }
+.bx-G7 { background: #4c1118; color: #fda4af; border-color: #f43f5e; }
+.bx-U7 { background: #3b102c; color: #f9a8d4; border-color: #ec4899; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.bx-U7.evt-on { background: #f472b6; color: #0f172a; border-color: #fbcfe8; }
+
+/* Multi-Select Toggle Chips */
+.chip-row { margin-bottom: 5px; font-size: 0; line-height: 1.3; overflow: hidden; }
+.chip-lbl { display: inline-block; font-size: 0.62rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-right: 5px; vertical-align: middle; }
+.tgl-chip {
+  display: inline-block; padding: 3px 6px; margin: 0 3px 4px 0; border-radius: 5px;
+  font-size: 0.63rem; font-weight: 800; cursor: pointer; opacity: 0.35;
+  border: 1px solid #334155; touch-action: manipulation; vertical-align: middle;
+}
+.tgl-chip.on { opacity: 1; box-shadow: 0 0 0 1px rgba(255,255,255,0.28) inset; }
+.chip-all { background: #10203a; color: #38bdf8; border-color: #38bdf8; opacity: 1; }
+
+/* KPI & Tables */
+.kpi-row { margin-bottom: 6px; overflow: hidden; }
+.kpi-card {
+  float: left; width: 23.5%; margin-right: 2%; background: #060f1d;
+  border: 1px solid #153258; border-radius: 6px; padding: 6px 4px; text-align: center;
+}
+.kpi-card:last-child { margin-right: 0; }
+.kpi-lbl { font-size: 0.58rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
+.kpi-val { font-size: 0.85rem; font-weight: 800; color: #f0b429; font-family: monospace; margin-top: 1px; }
+
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid #153258; border-radius: 8px; margin-bottom: 8px; }
+table.gtable { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+table.gtable th, table.gtable td { border-bottom: 1px solid #12243e; padding: 5px; text-align: left; vertical-align: middle; }
+table.gtable th { background: #0e1d34; color: #f0b429; font-size: 0.62rem; text-transform: uppercase; font-weight: 800; white-space: nowrap; }
+table.gtable td.num, table.gtable th.num { text-align: right; font-family: monospace; white-space: nowrap; }
+tr.row-active { background: #102138; }
+tr.row-off { opacity: 0.52; }
+.grp-row { background: #0d1b30 !important; cursor: pointer; }
+.grp-row td { color: #38bdf8 !important; font-weight: 800; padding: 6px 8px !important; }
+.stat-chip {
+  display: inline-block; background: #071324; border: 1px solid #153258; border-radius: 4px;
+  padding: 1px 4px; margin: 1px 2px 1px 0; font-size: 0.63rem; color: #34d399; font-family: monospace;
+}
+.ms-btn {
+  display: inline-block; background: #10203a; border: 1px solid #1e3a5f; color: #38bdf8;
+  border-radius: 4px; padding: 1px 5px; font-size: 0.6rem; font-weight: 700; cursor: pointer; margin-left: 3px;
+}
+.hold-name { cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.note-dot { background: #38bdf8; color: #020912; border-radius: 3px; padding: 0 3px; font-size: 0.55rem; font-weight: 800; margin-left: 3px; }
+
+/* Thumbnails & Portrait Card Layout */
+.thumb-sm {
+  width: 34px; height: 34px; border-radius: 5px; overflow: hidden;
+  border: 1px solid #1e3a5f; background: #040c18; position: relative; text-align: center; line-height: 32px;
+}
+.thumb-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-fb { font-size: 0.68rem; font-weight: 800; color: #38bdf8; display: inline-block; }
+
+.p-grp-hdr {
+  background: #0d1b30; border: 1px solid #153258; border-radius: 6px;
+  color: #38bdf8; font-size: 0.72rem; font-weight: 800; padding: 6px 8px;
+  margin-bottom: 5px; cursor: pointer;
+}
+.p-card {
+  background: #0a1526; border: 1px solid #153258; border-radius: 8px;
+  padding: 6px; margin-bottom: 6px; overflow: hidden;
+}
+.p-card.row-active { border-color: #38bdf8; background: #102138; }
+.p-card.row-off { opacity: 0.52; }
+.p-thumb {
+  float: left; width: 52px; height: 52px; border-radius: 6px; overflow: hidden;
+  border: 1px solid #1e3a5f; background: #040c18; margin-right: 8px; text-align: center; line-height: 50px;
+}
+.p-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-body { overflow: hidden; }
+.p-line { font-size: 0.72rem; margin-bottom: 3px; }
+.p-line:last-child { margin-bottom: 0; }
+
+/* Grading & Interactive Stat Bars */
+.gauge-box { text-align: center; padding: 8px; background: #060f1d; border: 1px solid #153258; border-radius: 8px; margin-bottom: 8px; }
+.stat-bar-row { margin-bottom: 8px; }
+.stat-bar-hdr { font-size: 0.7rem; margin-bottom: 2px; overflow: hidden; }
+.stat-bar-track { width: 100%; height: 10px; background: #10203a; border-radius: 5px; overflow: hidden; position: relative; }
+.stat-bar-fill { height: 100%; background: #38bdf8; border-radius: 5px; position: relative; z-index: 2; }
+.stat-bar-target { position: absolute; top: 0; left: 0; height: 100%; background: #f0b429; opacity: 0.65; border-radius: 5px; z-index: 1; }
+.stat-slider { width: 100%; margin-top: 4px; cursor: pointer; }
+
+/* Tab 4: 1:1 Gallery */
+.gal-showcase {
+  background: #060f1d; border: 1px solid #153258; border-left: 3px solid #f0b429;
+  border-radius: 8px; padding: 8px; margin-bottom: 8px; overflow: hidden;
+}
+.gal-grid { font-size: 0; }
+.gal-card {
+  display: inline-block; width: 23.5%; margin-right: 2%; margin-bottom: 8px;
+  background: #0a1526; border: 1px solid #153258; border-radius: 8px;
+  padding: 6px; vertical-align: top; cursor: pointer;
+}
+.gal-card:nth-child(4n) { margin-right: 0; }
+.gal-card.selected { border: 2px solid #f0b429; background: #14223a; }
+.gal-sq {
+  position: relative; width: 100%; padding-top: 100%; background: #020912;
+  border-radius: 6px; overflow: hidden; border: 1px solid #1e3a5f; margin-bottom: 5px;
+}
+.gal-sq img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scale(1.42); transform-origin: 50% 42%; z-index: 1;
+}
+.gal-sq .thumb-fb {
+  position: absolute; top: 38%; left: 0; right: 0; text-align: center;
+  font-size: 1.15rem; font-weight: 800; color: #38bdf8; opacity: 0.45; z-index: 1;
+}
+.gal-tl { position: absolute; top: 4px; left: 4px; z-index: 3; }
+.gal-tr { position: absolute; top: 4px; right: 4px; z-index: 3; }
+.gal-bars {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+  background: linear-gradient(to top, rgba(2, 9, 18, 0.88) 0%, rgba(2, 9, 18, 0.52) 62%, rgba(2, 9, 18, 0) 100%);
+  padding: 14px 6px 5px 6px;
+}
+.gbar-row { font-size: 8px; color: #f8fafc; margin-bottom: 3px; overflow: hidden; text-shadow: 0 1px 3px rgba(0,0,0,0.95); font-weight: 700; }
+.gbar-track { height: 4px; background: rgba(15, 23, 42, 0.68); border-radius: 2px; overflow: hidden; margin-top: 1px; }
+.gbar-leth { height: 100%; background: #f0b429; }
+.gbar-roi { height: 100%; background: #38bdf8; }
+
+/* Sub-tabs (Tab 6 Primer) */
+.subtab-bar { margin-bottom: 8px; font-size: 0; }
+.subtab-btn {
+  display: inline-block; width: 24.2%; margin-right: 1%;
+  background: #060f1d; border: 1px solid #1e3a5f; border-radius: 6px;
+  padding: 6px 2px; color: #94a3b8; font-size: 0.65rem; font-weight: 800;
+  text-transform: uppercase; cursor: pointer; text-align: center;
+}
+.subtab-btn:last-child { margin-right: 0; }
+.subtab-btn.active { background: #f0b429; border-color: #f0b429; color: #020912; }
+.subtab-panel { display: none; }
+.subtab-panel.active { display: block; }
+
+/* Slide-Out Drawers */
+.backdrop { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.78); z-index: 9000; }
+.drawer-left {
+  display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 350px; max-width: 92%;
+  background: #07101e; border-right: 2px solid #f0b429; z-index: 9001; overflow-y: auto; padding: 10px;
+}
+.drawer-right {
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 350px; max-width: 92%;
+  background: #07101e; border-left: 2px solid #38bdf8; z-index: 9002; overflow-y: auto; padding: 10px;
+}
+.drawer-music {
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 330px; max-width: 92%;
+  background: #05060c; border-left: 2px solid #ff2a85; z-index: 9003; overflow-y: auto; padding: 10px;
+}
+.bs-music-handle {
+  display: none; position: fixed; right: 0; top: 44%; z-index: 8250;
+  background: #140818; border: 1px solid #ff2a85; border-right: none;
+  border-radius: 8px 0 0 8px; padding: 8px 5px; color: #00f0ff;
+  font-size: 13px; font-weight: 800; cursor: pointer; touch-action: manipulation;
+  box-shadow: -2px 0 10px rgba(255, 42, 133, 0.35);
+}
+.bs-track-row {
+  background: #0b1020; border: 1px solid #1e293b; border-radius: 6px;
+  padding: 6px 8px; margin-bottom: 5px; cursor: pointer; font-size: 0.7rem;
+}
+.bs-track-row.active { border-color: #00f0ff; background: #0e1c33; }
+.bs-secret-trigger {
+  color: #38bdf8; border-bottom: 1px dashed #38bdf8; cursor: pointer;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+
+/* Lightweight GPU-Composited Starlight FX (Android 5.1 Safe) */
+#starlight-bg {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+body.fx-off #starlight-bg { display: none; }
+.star-mote {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: #38bdf8; opacity: 0.25;
+  -webkit-animation: starDrift 18s linear infinite;
+  animation: starDrift 18s linear infinite;
+}
+.star-mote.gold { background: #f0b429; width: 2px; height: 2px; }
+.star-mote.pink { background: #ff2a85; width: 2px; height: 2px; }
+@-webkit-keyframes starDrift {
+  0% { -webkit-transform: translate3d(0, 100vh, 0); opacity: 0; }
+  15% { opacity: 0.45; }
+  85% { opacity: 0.35; }
+  100% { -webkit-transform: translate3d(18px, -10vh, 0); opacity: 0; }
+}
+@keyframes starDrift {
+  0% { transform: translate3d(0, 100vh, 0); opacity: 0; }
+  15% { opacity: 0.45; }
+  85% { opacity: 0.35; }
+  100% { transform: translate3d(18px, -10vh, 0); opacity: 0; }
+}
+
+.d-subbtn {
+  display: inline-block; width: 32.3%; margin-right: 1.5%; margin-bottom: 4px;
+  background: #10203a; border: 1px solid #1e3a5f; border-radius: 5px; padding: 6px 2px;
+  color: #94a3b8; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; text-align: center; cursor: pointer;
+}
+.d-subbtn:nth-child(3n) { margin-right: 0; }
+.d-subbtn.active { background: #26200d; border-color: #f0b429; color: #f0b429; }
+.d-subpanel { display: none; }
+.d-subpanel.active { display: block; }
+.d-card { background: #0d1a2e; border: 1px solid #153258; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+.tier-card {
+  background: #0d1a2e; border: 1px solid #1e3a5f; border-left: 3px solid #f0b429;
+  border-radius: 7px; padding: 8px; margin-bottom: 6px; font-size: 0.72rem; cursor: pointer;
+  user-select: none; -webkit-user-select: none;
+}
+
+/* Modals & Touch Numpad */
+.modal-bg {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(2, 9, 18, 0.88); z-index: 9400; padding: 12px; overflow-y: auto;
+}
+.modal-bg.stacked { z-index: 9600; }
+.modal-box {
+  background: #0a1526; border: 2px solid #38bdf8; border-radius: 10px;
+  max-width: 460px; margin: 16px auto; padding: 12px;
+}
+.modal-box.gold { border-color: #f0b429; }
+.numpad-display {
+  background: #020912; border: 1px solid #38bdf8; border-radius: 6px;
+  padding: 8px 10px; font-size: 1.35rem; font-weight: 800; font-family: monospace;
+  color: #f0b429; text-align: right; margin-bottom: 8px;
+}
+.np-step-row { font-size: 0; margin-bottom: 7px; }
+.np-step {
+  display: inline-block; width: 23.5%; margin-right: 2%;
+  border-radius: 16px; padding: 7px 0; font-size: 0.78rem; font-weight: 800;
+  cursor: pointer; text-align: center; touch-action: manipulation;
+}
+.np-step:last-child { margin-right: 0; }
+.np-step.minus { background: #3b1219; border: 1px solid #ef4444; color: #fca5a5; }
+.np-step.plus { background: #0f2942; border: 1px solid #38bdf8; color: #7dd3fc; }
+.numpad-grid { font-size: 0; }
+.np-key {
+  display: inline-block; width: 23.5%; margin-right: 2%; margin-bottom: 6px;
+  background: #10203a; border: 1px solid #1e3a5f; border-radius: 7px;
+  padding: 11px 0; color: #f8fafc; font-size: 0.92rem; font-weight: 800;
+  cursor: pointer; text-align: center; touch-action: manipulation;
+}
+.np-key.np-wide { width: 49%; }
+.np-key.np-last { margin-right: 0; }
+.np-key.accent { background: #1e3a5f; color: #f0b429; border-color: #38bdf8; }
+.np-key.minus { background: #2c1218; color: #fca5a5; border-color: #b91c1c; }
+.np-key.danger { background: #5c1419; color: #fecaca; border-color: #ef4444; }
+.np-actions {
+  margin-top: 8px; padding-top: 8px; border-top: 1px solid #153258;
+  font-size: 0; overflow: hidden;
+}
+.np-act-cancel {
+  display: inline-block; width: 36%; margin-right: 6%;
+  background: #1c1018; border: 1.5px solid #ef4444; color: #fca5a5;
+  border-radius: 22px; padding: 12px 6px; font-size: 0.78rem; font-weight: 800;
+  text-transform: uppercase; cursor: pointer; text-align: center; touch-action: manipulation;
+}
+.np-act-done {
+  display: inline-block; width: 58%; margin-right: 0;
+  background: #f0b429; border: 1.5px solid #fde047; color: #020912;
+  border-radius: 22px; padding: 12px 6px; font-size: 0.84rem; font-weight: 900;
+  text-transform: uppercase; cursor: pointer; text-align: center; touch-action: manipulation;
+}
+
+.toast {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  background: #10203a; border: 1px solid #f0b429; color: #f0b429;
+  padding: 7px 14px; border-radius: 6px; font-size: 0.74rem; font-weight: 700;
+  z-index: 9999; display: none;
+}
+footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px solid #153258; font-size: 0.68rem; color: #94a3b8; }
+
+@media (max-width: 759px) {
+  .tab-btn { width: 32.3%; margin-right: 1.5%; margin-bottom: 4px; }
+  .tab-btn:nth-child(3n) { margin-right: 0; }
+  .col-2, .col-3, .col-4 { float: none; width: 100%; margin-right: 0; margin-bottom: 5px; }
+  .chest-pill { width: 23.8%; margin-right: 1.6%; }
+  .chest-pill:nth-child(8n) { margin-right: 1.6%; }
+  .chest-pill:nth-child(4n) { margin-right: 0; }
+  .chest-pill.rw-pill { width: 32.3%; margin-right: 1.5%; }
+  .chest-pill.rw-pill:nth-child(4n) { margin-right: 1.5%; }
+  .chest-pill.rw-pill:nth-child(3n) { margin-right: 0; }
+  .kpi-card { width: 49%; margin-right: 2%; margin-bottom: 5px; }
+  .kpi-card:nth-child(2n) { margin-right: 0; }
+  .gal-card { width: 48.5%; margin-right: 3%; }
+  .gal-card:nth-child(4n) { margin-right: 3%; }
+  .gal-card:nth-child(2n) { margin-right: 0; }
+  .subtab-btn { width: 49%; margin-right: 2%; margin-bottom: 4px; }
+  .subtab-btn:nth-child(2n) { margin-right: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- PURE-CSS ANDROID 5.1 SAFE AMBIENT STARLIGHT LAYER -->
+<div id="starlight-bg" aria-hidden="true">
+  <span class="star-mote" style="left:8%; -webkit-animation-duration:19s; animation-duration:19s; -webkit-animation-delay:-2s; animation-delay:-2s;"></span>
+  <span class="star-mote gold" style="left:21%; -webkit-animation-duration:24s; animation-duration:24s; -webkit-animation-delay:-8s; animation-delay:-8s;"></span>
+  <span class="star-mote pink" style="left:36%; -webkit-animation-duration:21s; animation-duration:21s; -webkit-animation-delay:-14s; animation-delay:-14s;"></span>
+  <span class="star-mote" style="left:52%; -webkit-animation-duration:17s; animation-duration:17s; -webkit-animation-delay:-5s; animation-delay:-5s;"></span>
+  <span class="star-mote gold" style="left:67%; -webkit-animation-duration:23s; animation-duration:23s; -webkit-animation-delay:-11s; animation-delay:-11s;"></span>
+  <span class="star-mote pink" style="left:80%; -webkit-animation-duration:20s; animation-duration:20s; -webkit-animation-delay:-4s; animation-delay:-4s;"></span>
+  <span class="star-mote" style="left:92%; -webkit-animation-duration:25s; animation-duration:25s; -webkit-animation-delay:-16s; animation-delay:-16s;"></span>
+</div>
+
+<!-- SECRET BROKEN STAR MUSIC DRAWER HANDLE -->
+<button type="button" id="bs-music-handle" class="bs-music-handle" title="The Broken Star Sonic Lab" onclick="openMusicDrawer()">&#10022;</button>
+
+<!-- FIXED LEFT-EDGE SMART BAR -->
+<div class="edge-nav">
+  <button type="button" class="edge-btn" onclick="window.scrollTo(0,0)">TOP</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('Standard')">S</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G1')">G1</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G2')">G2</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G3')">G3</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G4')">G4</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G5')">G5</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G6')">G6</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G7')">G7</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('Event')">E</button>
+  <button type="button" class="edge-btn roi-hot" onclick="openRoiDrawer()">ROI</button>
+</div>
+
+<!-- MODULE BOOT STATUS BANNER (ONLY SHOWN IF MODULES MISSING) -->
+<div id="mod-boot-banner" class="warn-box" style="display:none; position:fixed; top:8px; left:32px; right:12px; z-index:9998;"></div>
+
+<!-- NON-DISMISSIBLE STARTUP / WELCOME MODAL -->
+<div id="startup-modal" class="modal-bg" style="display:block;">
+  <div class="modal-box gold">
+    <div class="sec-title clearfix">
+      <span>Welcome to Skyloft Garden &amp; PvP Guide</span>
+      <button type="button" class="btn btn-sm" style="float:right;margin:0;" onclick="openModal('tips-math-modal')">Tips &amp; Math</button>
+    </div>
+    <div class="row">
+      <div class="col-2">
+        <label>Session Mode</label>
+        <select id="su-mode" onchange="onStartupModeChange()">
+          <option value="local">Local Storage (Offline Save)</option>
+          <option value="cloud">Cloud Sync (Cloudflare R2)</option>
+          <option value="guest">Guest Mode (No Save)</option>
+        </select>
+      </div>
+      <div class="col-2">
+        <label>Visual Theme (10 Styles)</label>
+        <select id="su-theme" onchange="applyTheme(this.value)">
+          <option value="default">1. Command Hub Navy</option>
+          <option value="cyber">2. Cyber-Frontier</option>
+          <option value="rose">3. Romance Serenade</option>
+          <option value="medieval">4. High Medieval</option>
+          <option value="emerald">5. Emerald Forest</option>
+          <option value="void">6. Void Obsidian</option>
+          <option value="crimson">7. Royal Crimson</option>
+          <option value="frost">8. Frost Citadel</option>
+          <option value="solar">9. Solar Gold</option>
+          <option value="slate">10. Slate Tactical</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="su-guest-warn" class="warn-box" style="display:none;">
+      <strong>Guest Mode Warning:</strong> Progress, plans, and notes will <strong>not</strong> be saved when you close this page.
+    </div>
+
+    <div id="su-acct-box">
+      <div class="row">
+        <div class="col-2">
+          <label>Saved / Remembered Accounts</label>
+          <select id="su-saved-sel" onchange="onSavedAcctSelect(this.value)"></select>
+        </div>
+        <div class="col-2">
+          <label>New or Selected Username</label>
+          <input type="text" id="su-user" placeholder="Lord Name" oninput="checkStartupUsername()">
+          <div id="su-user-hint" style="font-size:0.65rem; color:#f0b429; margin-top:2px;"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-2">
+          <label>Account Password (Optional)</label>
+          <input type="password" id="su-pass" placeholder="Password">
+        </div>
+        <div class="col-2" style="padding-top:14px;">
+          <label class="chk-lbl" style="margin-right:8px;"><input type="checkbox" id="su-rem-me" checked> Remember Me</label>
+          <label class="chk-lbl"><input type="checkbox" id="su-rem-pass"> Remember Pass</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-3">
+        <label>Season / Gen Stage</label>
+        <select id="su-season">
+          <option value="EARLY">Early (S, G1–G2)</option>
+          <option value="MID">Mid (S, G1–G4)</option>
+          <option value="LATE">Late (S, G1–G6)</option>
+          <option value="ENDGAME" selected>Endgame (S, G1–G7)</option>
+        </select>
+      </div>
+      <div class="col-3">
+        <label>Castle Lv (Auto-Suggest)</label>
+        <input type="number" id="su-castle" min="1" max="60" placeholder="e.g., 42" oninput="onCastleLevelChange()">
+      </div>
+      <div class="col-3" style="padding-top:16px;">
+        <label class="chk-lbl"><input type="checkbox" id="su-flex"> Flex Mode (Auto)</label>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-ghost btn-sm btn-block" onclick="toggleStartupAdv()">&#9660; Advanced Options (Pricing, Admin Key, Delete Account)</button>
+    <div id="su-adv-box" class="d-card" style="display:none;">
+      <div class="row">
+        <div class="col-3">
+          <label>Pricing Scheme</label>
+          <select id="su-scheme">
+            <option value="bundle">Tiered Bundles (5/tier)</option>
+            <option value="keys">Supply Keys (5/chest)</option>
+            <option value="direct">Direct Lv.1 Cost</option>
+          </select>
+        </div>
+        <div class="col-3">
+          <label>Currency</label>
+          <select id="su-curr">
+            <option value="Diamonds">Diamonds</option>
+            <option value="USD">Dollars ($)</option>
+            <option value="Keys">Keys</option>
+          </select>
+        </div>
+        <div class="col-3">
+          <label>Known Spent ($)</label>
+          <input type="number" id="su-budget" min="0" value="0">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-2">
+          <label>Admin / Master Key Login</label>
+          <input type="password" id="su-admin-key" placeholder="Master Key (Optional)">
+        </div>
+        <div class="col-2" style="padding-top:15px;">
+          <button type="button" class="btn btn-gold btn-sm btn-block" onclick="unlockAdminFromStartup()">Verify Admin Key</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <div class="col-2">
+          <label>Delete Selected Account (Password)</label>
+          <input type="password" id="su-del-pass" placeholder="Account Password">
+        </div>
+        <div class="col-2" style="padding-top:15px;">
+          <button type="button" class="btn btn-danger btn-sm btn-block" onclick="deleteAccountFromStartup()">Delete Account</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-gold btn-block" onclick="completeStartup()">Enter Skyloft Garden</button>
+  </div>
+</div>
+
+<!-- STACKED TIPS, COMMANDS & MATH OVERLAY -->
+<div id="tips-math-modal" class="modal-bg stacked" onclick="closeModal('tips-math-modal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span>Tips, Commands &amp; Lethality / ROI Math</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('tips-math-modal')">Close &#10005;</button>
+    </div>
+    <div style="font-size:0.74rem; color:#cbd5e1; line-height:1.5;">
+      <p style="margin-bottom:5px;"><strong>Touch &amp; Hold Commands:</strong></p>
+      <ul style="margin-left:16px; margin-bottom:8px;">
+        <li><strong>Hold Monument Name (1.5s):</strong> Open Building Note (or Admin Stat Editor in Admin Mode).</li>
+        <li><strong>Hold <code>E</code> or <code>U7</code> Badge (0.6s):</strong> Toggle an Event or Unreleased G7 monument ON/OFF in formulas.</li>
+        <li><strong>Hold <code>Cur Lv</code> in Planner (0.5s):</strong> Quick-edit owned level, spare copies &amp; fragments.</li>
+        <li><strong>Hold Tier 1 (<code>$0</code>) in ROI Drawer (0.6s):</strong> Enter a custom USD budget.</li>
+      </ul>
+      <p style="margin-bottom:4px;"><strong>Stage-Aware Lethality Weights:</strong></p>
+      <ul style="margin-left:16px; margin-bottom:8px;">
+        <li><strong>Damage Dealt (+1%):</strong> Troop <code>10.0</code> = Bowmen <code>3.8</code> + Cavalry <code>3.3</code> + Infantry <code>2.9</code>.</li>
+        <li><strong>Damage Reduction (-1%):</strong> Troop <code>9.0</code> = Infantry <code>3.6</code> + Cavalry <code>3.0</code> + Bowmen <code>2.4</code>.</li>
+        <li><strong>Stage Dilution:</strong> March Capacity &amp; Base Atk/Def/HP% scale down from Early to Endgame while Crit &amp; Elemental scale up.</li>
+      </ul>
+      <p style="margin-bottom:0;"><strong>Whole-Bundle &amp; Choice Chest I/II/III ROI:</strong> Consumes spare copies, fragments, Choice Chests I (20 frags), II (5 frags / 1:1 Choice I), III (5 frags / 1:1 Choice II or I), and bag pool chests before pricing whole bundles across your 6 editable tiers.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOUCH-FRIENDLY NUMPAD MODAL -->
+<div id="numpad-modal" class="modal-bg stacked" onclick="closeNumpad(false)">
+  <div class="modal-box" style="max-width:320px;" onclick="event.stopPropagation()">
+    <div class="sec-title" id="np-title">Enter Value</div>
+    <div class="numpad-display" id="np-display">0</div>
+    <div class="np-step-row">
+      <button type="button" class="np-step minus" onclick="npAdd(-5)">&minus;5</button>
+      <button type="button" class="np-step minus" onclick="npAdd(-1)">&minus;1</button>
+      <button type="button" class="np-step plus" onclick="npAdd(1)">+1</button>
+      <button type="button" class="np-step plus" onclick="npAdd(5)">+5</button>
+    </div>
+    <div class="numpad-grid">
+      <button type="button" class="np-key" onclick="npDigit('7')">7</button>
+      <button type="button" class="np-key" onclick="npDigit('8')">8</button>
+      <button type="button" class="np-key" onclick="npDigit('9')">9</button>
+      <button type="button" class="np-key accent np-last" onclick="npAdd(10)">+10</button>
+      <button type="button" class="np-key" onclick="npDigit('4')">4</button>
+      <button type="button" class="np-key" onclick="npDigit('5')">5</button>
+      <button type="button" class="np-key" onclick="npDigit('6')">6</button>
+      <button type="button" class="np-key minus np-last" onclick="npAdd(-10)">&minus;10</button>
+      <button type="button" class="np-key" onclick="npDigit('1')">1</button>
+      <button type="button" class="np-key" onclick="npDigit('2')">2</button>
+      <button type="button" class="np-key" onclick="npDigit('3')">3</button>
+      <button type="button" class="np-key accent np-last" onclick="npMax()">MAX</button>
+      <button type="button" class="np-key danger" onclick="npClear()">CLR</button>
+      <button type="button" class="np-key np-wide" onclick="npDigit('0')">0</button>
+      <button type="button" class="np-key np-last" onclick="npBack()">&#9003;</button>
+    </div>
+    <div class="np-actions">
+      <button type="button" class="np-act-cancel" onclick="closeNumpad(false)">&#10005; Cancel</button>
+      <button type="button" class="np-act-done" onclick="closeNumpad(true)">&#10004; Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING MILESTONE & SCALING OVERLAY MODAL -->
+<div id="ms-overlay-modal" class="modal-bg stacked" onclick="closeModal('ms-overlay-modal')">
+  <div class="modal-box" style="max-width:390px;" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span id="mso-title">Milestones</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('ms-overlay-modal')">Close &#10005;</button>
+    </div>
+    <div id="mso-list" style="font-size:0.74rem;"></div>
+  </div>
+</div>
+
+<!-- QUICK EDIT OWNED STATUS MODAL -->
+<div id="quick-edit-modal" class="modal-bg stacked" onclick="closeModal('quick-edit-modal')">
+  <div class="modal-box" style="max-width:350px;" onclick="event.stopPropagation()">
+    <div class="sec-title" id="qem-title">Quick Edit Owned</div>
+    <input type="hidden" id="qem-id">
+    <div class="row">
+      <div class="col-3"><label>Level</label><input type="number" id="qem-lv" min="0" value="0"></div>
+      <div class="col-3"><label>Spare</label><input type="number" id="qem-spare" min="0" value="0"></div>
+      <div class="col-3"><label>Frags</label><input type="number" id="qem-frags" min="0" value="0"></div>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" onclick="saveQuickEdit()">Save</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('quick-edit-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- BUILDING NOTE MODAL -->
+<div id="note-modal" class="modal-bg stacked" onclick="closeModal('note-modal')">
+  <div class="modal-box gold" style="max-width:390px;" onclick="event.stopPropagation()">
+    <div class="sec-title" id="nm-title">Building Note</div>
+    <input type="hidden" id="nm-id">
+    <textarea id="nm-text" class="notes-ta" style="min-height:100px;margin-bottom:8px;" placeholder="Notes for this monument..."></textarea>
+    <button type="button" class="btn btn-gold btn-sm" onclick="saveNoteModal()">Save Note</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('note-modal')">Close</button>
+  </div>
+</div>
+
+<!-- ADMIN QUICK STAT EDIT MODAL -->
+<div id="admin-stat-modal" class="modal-bg stacked" onclick="closeModal('admin-stat-modal')">
+  <div class="modal-box gold" style="max-width:410px;" onclick="event.stopPropagation()">
+    <div class="sec-title">&#9889; Admin: Quick Edit Monument Stats</div>
+    <input type="hidden" id="asm-id">
+    <div class="row">
+      <div class="col-2"><label>Scope</label><select id="asm-scope"><option value="global">Global</option><option value="profile">Profile Only</option></select></div>
+      <div class="col-2"><label>Name</label><input type="text" id="asm-name"></div>
+    </div>
+    <div class="row">
+      <div class="col-3"><label>Pool</label>
+        <select id="asm-gen"><option value="Standard">S</option><option value="G1">G1</option><option value="G2">G2</option><option value="G3">G3</option><option value="G4">G4</option><option value="G5">G5</option><option value="G6">G6</option><option value="G7">G7</option><option value="Event">E</option></select>
+      </div>
+      <div class="col-3"><label>Tier</label>
+        <select id="asm-rar"><option value="Gold">G</option><option value="Purple">P</option><option value="Blue">B</option></select>
+      </div>
+      <div class="col-3"><label>Max Lv</label><input type="number" id="asm-max" min="1" max="150" value="30"></div>
+    </div>
+    <div class="row">
+      <div class="col-3"><label>Base Stat</label><input type="text" id="asm-stat"></div>
+      <div class="col-3"><label>Lv.1</label><input type="number" id="asm-lv1" step="0.01"></div>
+      <div class="col-3"><label>Step/Lv</label><input type="number" id="asm-step" step="0.001"></div>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" onclick="saveAdminStatModal()">Save Stats</button>
+    <button type="button" class="btn btn-sm" onclick="openNoteFromAdminModal()">Note Instead</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('admin-stat-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- GALLERY IMAGE POPUP MODAL -->
+<div id="gal-popup-modal" class="modal-bg stacked" onclick="closeModal('gal-popup-modal')">
+  <div class="modal-box gold" style="max-width:340px; text-align:center;" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span id="gpop-title">Monument</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('gal-popup-modal')">&#10005;</button>
+    </div>
+    <div id="gpop-img-wrap" class="gal-sq" style="margin-bottom:8px;"></div>
+    <div id="gpop-info" style="font-size:0.74rem; text-align:left;"></div>
+  </div>
+</div>
+
+<!-- PROTECTED PROFILE DELETE MODAL -->
+<div id="del-prof-modal" class="modal-bg stacked" onclick="closeModal('del-prof-modal')">
+  <div class="modal-box" style="max-width:350px;" onclick="event.stopPropagation()">
+    <div class="sec-title">Delete Profile</div>
+    <div id="dpm-msg" style="font-size:0.74rem; margin-bottom:8px;"></div>
+    <div id="dpm-pass-wrap" style="display:none; margin-bottom:8px;">
+      <label>Enter Profile Password (or Master Key)</label>
+      <input type="password" id="dpm-pass-in" placeholder="Password">
+    </div>
+    <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteProfileFinal()">Confirm Delete</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('del-prof-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- CUSTOM USD BUDGET MODAL -->
+<div id="custom-usd-modal" class="modal-bg stacked" onclick="closeModal('custom-usd-modal')">
+  <div class="modal-box gold" style="max-width:330px;" onclick="event.stopPropagation()">
+    <div class="sec-title">Custom USD Budget (Tier 1)</div>
+    <label>Enter Custom Spend Amount ($ USD)</label>
+    <input type="number" id="custom-usd-in" min="0" step="1" value="100" style="margin-bottom:8px;">
+    <button type="button" class="btn btn-gold btn-sm" onclick="applyCustomUsdModal()">Apply</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="resetCustomUsdTier()">Reset $0</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('custom-usd-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- DRAWER BACKDROP & LEFT COMMAND DRAWER -->
+<div id="backdrop" class="backdrop" onclick="closeAllDrawers()"></div>
+<div id="drawer-left" class="drawer-left" onclick="event.stopPropagation()">
+  <div class="clearfix" style="border-bottom:1px solid #153258; padding-bottom:6px; margin-bottom:7px;">
+    <strong style="color:#f0b429; font-size:0.84rem; text-transform:uppercase;">&#9881; Profiles &amp; Settings</strong>
+    <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeAllDrawers()">Close &#10005;</button>
+  </div>
+  <div class="d-subnav">
+    <button type="button" class="d-subbtn active" id="dsb-prof" onclick="switchDSub('prof')">Profiles</button>
+    <button type="button" class="d-subbtn" id="dsb-season" onclick="switchDSub('season')">Season/Cost</button>
+    <button type="button" class="d-subbtn" id="dsb-io" onclick="switchDSub('io')">Files/Img</button>
+    <button type="button" class="d-subbtn" id="dsb-admin" style="display:none;" onclick="switchDSub('admin')">Admin/Edit</button>
+    <button type="button" class="d-subbtn" id="dsb-r2" style="display:none;" onclick="switchDSub('r2')">Cloud/R2</button>
+  </div>
+
+  <!-- Sub 1: Profiles, Themes & Master Key -->
+  <div id="dsp-prof" class="d-subpanel active">
+    <div class="d-card">
+      <div class="sec-title">Local Lord Profiles</div>
+      <label>Switch Saved Profile</label>
+      <select id="prof-sel" onchange="switchProfile(this.value)" style="margin-bottom:5px;"></select>
+      <label>Lord / Profile Name</label>
+      <input type="text" id="prof-name-in" placeholder="Default Lord" style="margin-bottom:5px;">
+      <label class="chk-lbl" style="display:block; margin-bottom:4px;"><input type="checkbox" id="prof-lock-chk" onchange="toggleProfPassIn()"> Password-Protect Profile</label>
+      <input type="password" id="prof-pass-in" placeholder="Set / Update Password" style="display:none; margin-bottom:5px;">
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="saveAllNow()">Save Profile</button>
+      <div class="row" style="margin-bottom:0;">
+        <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" onclick="createNewProfile()">+ New Profile</button></div>
+        <div class="col-2"><button type="button" class="btn btn-danger btn-sm btn-block" onclick="openDeleteProfileModal()">Delete</button></div>
+      </div>
+    </div>
+    <div class="d-card">
+      <div class="sec-title">Visual Theme &amp; Ambient FX</div>
+      <select id="theme-sel" onchange="applyTheme(this.value)" style="margin-bottom:6px;">
+        <option value="default">1. Command Hub Navy</option><option value="cyber">2. Cyber-Frontier</option>
+        <option value="rose">3. Romance Serenade</option><option value="medieval">4. High Medieval</option>
+        <option value="emerald">5. Emerald Forest</option><option value="void">6. Void Obsidian</option>
+        <option value="crimson">7. Royal Crimson</option><option value="frost">8. Frost Citadel</option>
+        <option value="solar">9. Solar Gold</option><option value="slate">10. Slate Tactical</option>
+      </select>
+      <label class="chk-lbl"><input type="checkbox" id="cfg-ambient-fx" checked onchange="toggleAmbientFx(this.checked)"> Ambient Starlight FX (Low-CPU CSS)</label>
+    </div>
+    <div class="d-card">
+      <div class="sec-title">Admin Session Unlock</div>
+      <input type="password" id="master-key-in" placeholder="Enter Master Key..." style="margin-bottom:5px;">
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="unlockAdminKey()">Unlock Admin &amp; R2 Tabs</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-block" id="btn-exit-admin" style="display:none;" onclick="exitAdminMode()">Exit Admin Mode</button>
+    </div>
+  </div>
+
+  <!-- Sub 2: Season, Editable 6-Tier Bundles & Choice Chest I/II/III -->
+  <div id="dsp-season" class="d-subpanel">
+    <div class="d-card">
+      <div class="sec-title">Season &amp; Pricing Templates</div>
+      <div class="row">
+        <div class="col-2">
+          <label>Save Pricing To</label>
+          <select id="cfg-price-scope" onchange="onPricingChange()">
+            <option value="profile">This Profile</option>
+            <option value="global">Global (Admin)</option>
+          </select>
+        </div>
+        <div class="col-2">
+          <label>Game Season</label>
+          <select id="season-sel" onchange="onPricingChange()">
+            <option value="EARLY">Early (S, G1–G2)</option>
+            <option value="MID">Mid (S, G1–G4)</option>
+            <option value="LATE">Late (S, G1–G6)</option>
+            <option value="ENDGAME">Endgame (S, G1–G7)</option>
+          </select>
+        </div>
+      </div>
+      <label>Pricing Mode</label>
+      <select id="cfg-scheme" onchange="onPricingChange()" style="margin-bottom:5px;">
+        <option value="bundle">Tiered Whole Bundles (6 Editable Tiers)</option>
+        <option value="keys">Supply Shop Keys (5 Keys / Chest)</option>
+        <option value="direct">Direct Lv.1 Building Cost</option>
+      </select>
+      <label class="chk-lbl" style="display:block; margin-bottom:4px;"><input type="checkbox" id="cfg-flex-mode" onchange="onPricingChange()"> Flex Mode (Auto-detect from owned)</label>
+      <label class="chk-lbl" style="display:block; margin-bottom:6px;"><input type="checkbox" id="cfg-all-events" onchange="onPricingChange()"> Override: Enable All Events &amp; Unreleased G7</label>
+      <div class="row">
+        <div class="col-2"><label>Currency</label><input type="text" id="cfg-curr" value="Diamonds" oninput="onPricingChange()"></div>
+        <div class="col-2"><label>USD / Unit</label><input type="number" id="cfg-usd" value="0.01" step="0.001" oninput="onPricingChange()"></div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>G Frags</label><input type="number" id="cfg-fg" value="1" step="0.1" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>P Frags</label><input type="number" id="cfg-fp" value="2" step="0.1" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>B Frags</label><input type="number" id="cfg-fb" value="10" step="0.1" oninput="onPricingChange()"></div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>Choice I</label><input type="number" id="cfg-rw1" value="20" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>Choice II</label><input type="number" id="cfg-rw2" value="5" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>Choice III</label><input type="number" id="cfg-rw3" value="5" oninput="onPricingChange()"></div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>Direct G</label><input type="number" id="cfg-dir-g" value="2.475" step="0.01" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>Direct P</label><input type="number" id="cfg-dir-p" value="1.2375" step="0.01" oninput="onPricingChange()"></div>
+        <div class="col-3"><label>Direct B</label><input type="number" id="cfg-dir-b" value="0.2475" step="0.01" oninput="onPricingChange()"></div>
+      </div>
+      <div style="font-size:0.64rem; color:#f0b429; font-weight:800; margin:4px 0;">6-TIER BUNDLE LIMITS ($0.99–$99.99):</div>
+      <div id="cfg-tier-editor"></div>
+      <button type="button" class="btn btn-ghost btn-sm btn-block" onclick="resetPricingDefault()">Reset Pricing to Defaults</button>
+    </div>
+  </div>
+
+  <!-- Sub 3: Files, Image Folders & History Manager -->
+  <div id="dsp-io" class="d-subpanel">
+    <div class="d-card">
+      <div class="sec-title">Easy Backup &amp; Restore</div>
+      <p style="font-size:0.69rem; color:#94a3b8; margin-bottom:6px;">
+        <strong>1. Save a Copy:</strong> Tap below to download your profile, plan, and history log.<br>
+        <strong>2. Move Devices:</strong> Tap <em>Choose File</em> to load a saved backup.
+      </p>
+      <div class="row">
+        <div class="col-2"><button type="button" class="btn btn-gold btn-sm btn-block" onclick="exportBackup('md')">Save .MD</button></div>
+        <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" onclick="exportBackup('txt')">Save .TXT</button></div>
+      </div>
+      <label>Restore From Saved File (.MD / .TXT / .JSON)</label>
+      <input type="file" accept=".md,.txt,.json" onchange="importBackupFile(this)">
+    </div>
+    <div class="d-card">
+      <div class="sec-title">Module &amp; Picture Folders</div>
+      <p style="font-size:0.68rem; color:#94a3b8; margin-bottom:5px;">
+        Checks <strong>Local</strong> first with zero lag, then <strong>GitHub</strong>, then <strong>Cloudflare R2</strong>.
+      </p>
+      <label class="chk-lbl" style="display:block; margin-bottom:5px;"><input type="checkbox" id="cfg-offline-img" onchange="onImgDirChange()"> Offline Tablet Mode (Skip online fallbacks)</label>
+      <label>1. Local Subdirectory</label><input type="text" id="img-dir-loc" value="skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:4px;">
+      <label>2. GitHub Fallback</label><input type="text" id="img-dir-gh" value="https://thebr0kenst4r.github.io/KoA/guides/skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:4px;">
+      <label>3. Cloudflare R2 Fallback</label><input type="text" id="img-dir-r2" value="https://pub-7a666dbca43a4a6dbeb9088fe60c3977.r2.dev/skyloft_img/" oninput="onImgDirChange()">
+    </div>
+    <div class="d-card">
+      <div class="sec-title">Saved Progress History Log</div>
+      <div id="history-log-list" style="max-height:150px; overflow-y:auto; font-size:0.68rem;"></div>
+    </div>
+  </div>
+
+  <!-- Sub 4: Full Admin Monument & Milestone Editor -->
+  <div id="dsp-admin" class="d-subpanel">
+    <div class="d-card">
+      <div class="sec-title">&#9889; Full Admin Monument Editor</div>
+      <input type="hidden" id="adm-id">
+      <div class="row">
+        <div class="col-2"><label>Override Scope</label>
+          <select id="adm-scope"><option value="global">Global (All Users)</option><option value="profile">This Profile Only</option></select>
+        </div>
+        <div class="col-2"><label>Select Monument</label>
+          <select id="admin-bldg-sel" onchange="loadBldgIntoAdminEditor(this.value)"></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-2"><label>Name</label><input type="text" id="adm-name"></div>
+        <div class="col-2"><label>Availability Flag</label>
+          <select id="adm-flag"><option value="0">0 = Standard Pool</option><option value="2">2 = Unreleased G7 (U7)</option><option value="1">1 = Event (E)</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-3"><label>Pool</label>
+          <select id="adm-gen"><option value="Standard">S</option><option value="G1">G1</option><option value="G2">G2</option><option value="G3">G3</option><option value="G4">G4</option><option value="G5">G5</option><option value="G6">G6</option><option value="G7">G7</option><option value="Event">E</option></select>
+        </div>
+        <div class="col-3"><label>Tier</label>
+          <select id="adm-rar"><option value="Gold">Gold</option><option value="Purple">Purple</option><option value="Blue">Blue</option></select>
+        </div>
+        <div class="col-3"><label>Max Lv</label><input type="number" id="adm-max" min="1" max="150" value="30"></div>
+      </div>
+      <label>Primary Base Stat</label>
+      <select id="adm-stat" style="margin-bottom:5px;"></select>
+      <div class="row">
+        <div class="col-2"><label>Lv.1 Value</label><input type="number" id="adm-lv1" step="0.01"></div>
+        <div class="col-2"><label>Step / Lv</label><input type="number" id="adm-step" step="0.001"></div>
+      </div>
+      <div style="font-size:0.64rem; color:#f0b429; font-weight:800; margin:4px 0;">MILESTONE UNLOCKS (LV. 5–30):</div>
+      <div id="adm-ms-box"></div>
+      <button type="button" class="btn btn-gold btn-sm btn-block" onclick="saveAdminEditorBldg(false)">Save Changes to Selected</button>
+      <button type="button" class="btn btn-sm btn-block" onclick="saveAdminEditorBldg(true)">+ Add as New Custom Monument</button>
+      <div class="row" style="margin-bottom:0;">
+        <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" onclick="revertAdminBldgOverride()">Revert Std</button></div>
+        <div class="col-2"><button type="button" class="btn btn-danger btn-sm btn-block" onclick="deleteAdminCustomBldg()">Delete Custom</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub 5: Cloud/R2 Sync (Profile & Global Admin Push) -->
+  <div id="dsp-r2" class="d-subpanel">
+    <div class="d-card">
+      <div class="sec-title">Cloudflare R2 Sync</div>
+      <label>Worker URL</label><input type="text" id="r2-url" value="https://skyloft-garden-sync.aerith.workers.dev" style="margin-bottom:4px;">
+      <label>Username</label><input type="text" id="r2-user" placeholder="Lord Username" style="margin-bottom:4px;">
+      <label>Password</label><input type="password" id="r2-pass" placeholder="Password" style="margin-bottom:4px;">
+      <label>Admin Secret (For Global Push)</label><input type="password" id="r2-admin-sec" placeholder="Optional" style="margin-bottom:6px;">
+      <div class="row">
+        <div class="col-2"><button type="button" class="btn btn-gold btn-sm btn-block" onclick="r2Sync('pull','profile')">Load R2</button></div>
+        <div class="col-2"><button type="button" class="btn btn-sm btn-block" onclick="r2Sync('push','profile')">Save Profile</button></div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm btn-block" onclick="r2Sync('push','global')">&#128274; Push Global Data (Admin)</button>
+      <div id="r2-msg" style="font-size:0.68rem; color:#38bdf8;">Ready</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT SLIDE-OUT SPEEDOMETER ROI DRAWER -->
+<div id="drawer-right" class="drawer-right" onclick="event.stopPropagation()">
+  <div class="clearfix" style="border-bottom:1px solid #153258; padding-bottom:6px; margin-bottom:7px;">
+    <strong style="color:#38bdf8; font-size:0.84rem; text-transform:uppercase;">&#9889; ROI Speedometer</strong>
+    <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeAllDrawers()">Close &#10005;</button>
+  </div>
+  <div class="gauge-box">
+    <svg width="210" height="106" viewBox="0 0 210 106">
+      <path d="M 18 96 A 87 87 0 0 1 192 96" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+      <path id="roi-arc" d="M 18 96 A 87 87 0 0 1 192 96" fill="none" stroke="#f0b429" stroke-width="13" stroke-linecap="round" stroke-dasharray="274" stroke-dashoffset="274"/>
+      <text id="roi-pct-txt" x="105" y="76" text-anchor="middle" fill="#f0b429" font-size="22" font-weight="bold" font-family="monospace">0.0%</text>
+      <text x="105" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">STAGE EFFICIENCY</text>
+    </svg>
+    <div id="roi-sub-txt" style="font-size:0.7rem; color:#cbd5e1;"></div>
+  </div>
+  <div class="row">
+    <div class="col-2">
+      <label>Optimization Goal</label>
+      <select id="roi-goal-sel" onchange="renderRoiDrawer()">
+        <option value="pvp_lethality">PvP Lethality</option>
+        <option value="pvp_survival">PvP Survival</option>
+        <option value="pvp_balanced">Balanced PvP</option>
+        <option value="Troop Damage">Troop Damage</option>
+        <option value="Troop Damage Received">Damage Received</option>
+        <option value="March Capacity">March Capacity</option>
+        <option value="Crit">Critical Hit</option>
+      </select>
+    </div>
+    <div class="col-2">
+      <label>Pool Scope</label>
+      <select id="roi-scope-sel" onchange="renderRoiDrawer()">
+        <option value="ALL">All Allowed Pools</option>
+        <option value="STD_G4">Std &amp; G1–G4</option>
+        <option value="G5_G7">G5–G7 Only</option>
+      </select>
+    </div>
+  </div>
+  <div style="font-size:0.67rem; color:#94a3b8; margin-bottom:6px;">
+    Tap a tier to load into Planner. <strong>Hold Tier 1 ($0)</strong> for custom USD:
+  </div>
+  <div id="roi-tiers-box"></div>
+</div>
+
+<!-- RIGHT SLIDE-OUT SECRET "THE BROKEN STAR" SECURE MUSIC DRAWER -->
+<div id="drawer-music" class="drawer-music" onclick="event.stopPropagation()">
+  <div class="clearfix" style="border-bottom:1px solid #3b1332; padding-bottom:6px; margin-bottom:8px;">
+    <strong style="color:#00f0ff; font-size:0.82rem; text-transform:uppercase;">&#10022; The Broken Star // Sonic Lab</strong>
+    <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeAllDrawers()">Close &#10005;</button>
+  </div>
+  <div class="d-card" style="border-color:#ff2a85; background:#0b0d19;">
+    <div style="font-size:0.62rem; color:#ff2a85; font-weight:800; text-transform:uppercase;" id="bs-mode-badge">SECURE WORKER STREAM</div>
+    <div style="font-size:0.86rem; font-weight:800; color:#fff; margin:2px 0;" id="bs-now-title">01. Quasar Heart (Radio Mix)</div>
+    <div style="font-size:0.66rem; color:#94a3b8; margin-bottom:7px;" id="bs-now-album">Cosmic Anomalies // 138 BPM</div>
+    <div style="text-align:center; margin-bottom:7px;">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="bsPrev()">|&#9664;</button>
+      <button type="button" class="btn btn-gold btn-sm" id="bs-play-btn" style="min-width:68px;" onclick="bsTogglePlay()">&#9654; Play</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="bsNext()">&#9654;|</button>
+    </div>
+    <div class="row" style="margin-bottom:2px;">
+      <div class="col-2" style="width:24%; font-size:0.64rem; color:#00f0ff; padding-top:4px;" id="bs-time-lbl">0:00</div>
+      <div class="col-2" style="width:74%; margin-right:0;"><input type="range" id="bs-vol" min="0" max="1" step="0.05" value="0.7" oninput="bsSetVol(this.value)"></div>
+    </div>
+  </div>
+  <div style="font-size:0.64rem; color:#94a3b8; margin-bottom:5px;">One-time token stream via <code>mz-site-audio</code> (auto-falls back to offline synth):</div>
+  <div id="bs-track-list"></div>
+  <button type="button" class="btn btn-danger btn-sm btn-block" style="margin-top:6px;" onclick="hideMusicSecret()">Hide Music Handle</button>
+</div>
+<audio id="bs-audio" crossorigin="anonymous" preload="none"></audio>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+  <div class="sticky-shell">
+    <div class="top-row clearfix">
+      <div class="top-left">
+        <button type="button" class="btn btn-gold btn-sm" style="margin-bottom:0;" onclick="openLeftDrawer()">&#9776; Profiles</button>
+        <span class="pill" id="hdr-lord">Lord: Default</span>
+        <span class="pill pill-mode" id="hdr-mode">Lord</span>
+      </div>
+      <div class="top-right">
+        <button type="button" class="btn btn-gold btn-sm" style="margin-bottom:0;margin-right:0;" onclick="saveAllNow()">&#128190; Save</button>
+      </div>
+    </div>
+    <h1 class="hdr-title">Skyloft Garden &amp; PvP Guide</h1>
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" id="nav-status" onclick="switchTab('status')">1. Status</button>
+      <button type="button" class="tab-btn" id="nav-planner" onclick="switchTab('planner')">2. Planner</button>
+      <button type="button" class="tab-btn" id="nav-grading" onclick="switchTab('grading')">3. Grading</button>
+      <button type="button" class="tab-btn" id="nav-gallery" onclick="switchTab('gallery')">4. Gallery</button>
+      <button type="button" class="tab-btn" id="nav-notes" onclick="switchTab('notes')">5. Notes</button>
+      <button type="button" class="tab-btn" id="nav-primer" onclick="switchTab('primer')">6. Skyloft</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: STATUS -->
+  <div id="tab-status" class="tab-panel active">
+    <div class="panel">
+      <div class="sec-title clearfix">
+        <span>Owned Status &amp; Bag Chests</span>
+        <div style="float:right;">
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;" id="btn-toggle-chests" onclick="toggleChestTray()">Chests &#9650;</button>
+          <button type="button" class="btn btn-danger btn-sm" style="margin-bottom:0;margin-right:0;" onclick="promptClearStatus()">Reset</button>
+        </div>
+      </div>
+      <div id="clear-confirm-bar" class="warn-box" style="display:none;">
+        Reset all monument levels, copies, fragments, targets, and chests to 0?
+        <button type="button" class="btn btn-danger btn-sm" onclick="confirmClearStatus()">Yes, Reset</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('clear-confirm-bar').style.display='none'">Cancel</button>
+      </div>
+      <div class="info-box" id="status-dual-grade"></div>
+
+      <div id="bag-chests-tray">
+        <div class="chest-strip">
+          <button type="button" class="chest-pill bx-S" onclick="openNumpad('ch','Standard',999999)"><span class="cp-lbl">Std Chest</span><span class="cp-val" id="btn-ch-Standard">0</span></button>
+          <button type="button" class="chest-pill bx-G1" onclick="openNumpad('ch','G1',999999)"><span class="cp-lbl">G1 Chest</span><span class="cp-val" id="btn-ch-G1">0</span></button>
+          <button type="button" class="chest-pill bx-G2" onclick="openNumpad('ch','G2',999999)"><span class="cp-lbl">G2 Chest</span><span class="cp-val" id="btn-ch-G2">0</span></button>
+          <button type="button" class="chest-pill bx-G3" onclick="openNumpad('ch','G3',999999)"><span class="cp-lbl">G3 Chest</span><span class="cp-val" id="btn-ch-G3">0</span></button>
+          <button type="button" class="chest-pill bx-G4" onclick="openNumpad('ch','G4',999999)"><span class="cp-lbl">G4 Chest</span><span class="cp-val" id="btn-ch-G4">0</span></button>
+          <button type="button" class="chest-pill bx-G5" onclick="openNumpad('ch','G5',999999)"><span class="cp-lbl">G5 Chest</span><span class="cp-val" id="btn-ch-G5">0</span></button>
+          <button type="button" class="chest-pill bx-G6" onclick="openNumpad('ch','G6',999999)"><span class="cp-lbl">G6 Chest</span><span class="cp-val" id="btn-ch-G6">0</span></button>
+          <button type="button" class="chest-pill bx-G7" onclick="openNumpad('ch','G7',999999)"><span class="cp-lbl">G7 Chest</span><span class="cp-val" id="btn-ch-G7">0</span></button>
+        </div>
+        <div class="chest-strip">
+          <button type="button" class="chest-pill rw-pill rw-gold" onclick="openNumpad('rw','I_Gold',99999)"><span class="cp-lbl">Gold Choice I</span><span class="cp-val" id="btn-rw-I_Gold">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-purple" onclick="openNumpad('rw','I_Purple',99999)"><span class="cp-lbl">Purple Choice I</span><span class="cp-val" id="btn-rw-I_Purple">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-blue" onclick="openNumpad('rw','I_Blue',99999)"><span class="cp-lbl">Blue Choice I</span><span class="cp-val" id="btn-rw-I_Blue">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-gold" onclick="openNumpad('rw','II_Gold',99999)"><span class="cp-lbl">Gold Choice II</span><span class="cp-val" id="btn-rw-II_Gold">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-purple" onclick="openNumpad('rw','II_Purple',99999)"><span class="cp-lbl">Purple Choice II</span><span class="cp-val" id="btn-rw-II_Purple">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-blue" onclick="openNumpad('rw','II_Blue',99999)"><span class="cp-lbl">Blue Choice II</span><span class="cp-val" id="btn-rw-II_Blue">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-gold" onclick="openNumpad('rw','III_Gold',99999)"><span class="cp-lbl">Gold Choice III</span><span class="cp-val" id="btn-rw-III_Gold">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-purple" onclick="openNumpad('rw','III_Purple',99999)"><span class="cp-lbl">Purple Choice III</span><span class="cp-val" id="btn-rw-III_Purple">0</span></button>
+          <button type="button" class="chest-pill rw-pill rw-blue" onclick="openNumpad('rw','III_Blue',99999)"><span class="cp-lbl">Blue Choice III</span><span class="cp-val" id="btn-rw-III_Blue">0</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <div class="col-2"><label>Search Name or Ability</label><input type="text" id="st-search" placeholder="March, Crit, Damage..." oninput="renderStatus()"></div>
+        <div class="col-2"><label>Sort By</label>
+          <select id="st-sort" onchange="renderStatus()">
+            <option value="gen">Pool / Generation</option>
+            <option value="rarity">Tier (G &rarr; B)</option>
+            <option value="pct">% Complete</option>
+            <option value="leth">Lethality</option>
+            <option value="name">Name (A &rarr; Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="st-pool-chips" class="chip-row"></div>
+      <div id="st-rar-chips" class="chip-row"></div>
+      <div>
+        <label class="chk-lbl" style="margin-right:10px;"><input type="checkbox" id="st-only-owned" onchange="renderStatus()"> Owned Only</label>
+        <label class="chk-lbl"><input type="checkbox" id="st-hide-maxed" onchange="renderStatus()"> Hide Maxed</label>
+      </div>
+    </div>
+
+    <div id="st-landscape-wrap" class="table-wrap">
+      <table class="gtable">
+        <thead><tr><th>Art</th><th>Monument &amp; Per-Lv Scaling</th><th>Pool</th><th>Tier</th><th>Lv</th><th class="num">Spare</th><th class="num">Frags</th><th class="num">%</th><th>Active Bonus</th></tr></thead>
+        <tbody id="st-tbody"></tbody>
+      </table>
+    </div>
+    <div id="st-portrait-list"></div>
+  </div>
+
+  <!-- TAB 2: PLANNER -->
+  <div id="tab-planner" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title clearfix">
+        <span>Upgrade Planner (Saved with Profile)</span>
+        <div style="float:right;">
+          <button type="button" class="btn btn-gold btn-sm" style="margin-bottom:0;" onclick="applyPlannerToOwned()">Apply Upgrades</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;margin-right:0;" onclick="resetPlannerTargets()">Reset Targets</button>
+        </div>
+      </div>
+      <div class="kpi-row" id="pl-kpis"></div>
+      <div class="info-box" id="pl-breakdown" style="margin-bottom:6px;"></div>
+      <div class="row">
+        <div class="col-2"><label>Search Planner</label><input type="text" id="pl-search" placeholder="Monument or stat..." oninput="renderPlanner()"></div>
+        <div class="col-2"><label>Sort Planner</label>
+          <select id="pl-sort" onchange="renderPlanner()">
+            <option value="gen">Pool / Generation</option>
+            <option value="roi">Best ROI</option>
+            <option value="leth">Highest Lethality</option>
+            <option value="cost">Highest Cost</option>
+          </select>
+        </div>
+      </div>
+      <div id="pl-pool-chips" class="chip-row"></div>
+      <div id="pl-rar-chips" class="chip-row" style="margin-bottom:0;"></div>
+    </div>
+
+    <div id="pl-landscape-wrap" class="table-wrap">
+      <table class="gtable">
+        <thead><tr><th>Art</th><th>Monument</th><th>Pool</th><th>Tier</th><th>Cur (Hold)</th><th>Dest</th><th class="num">Net Frags</th><th class="num">Chests</th><th class="num">Cost</th><th class="num">Leth</th><th>Net Gain</th></tr></thead>
+        <tbody id="pl-tbody"></tbody>
+      </table>
+    </div>
+    <div id="pl-portrait-list"></div>
+  </div>
+
+  <!-- TAB 3: GRADING, INTERACTIVE SLIDERS & MULTI-METRIC PROGRESS GRAPH -->
+  <div id="tab-grading" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title clearfix">
+        <span>Stage Grading &amp; Interactive Stat-Bar Planner</span>
+        <button type="button" class="btn btn-sm" style="float:right;margin:0;" onclick="toggleInteractiveSliders()" id="btn-toggle-sliders">Enable Interactive Sliders</button>
+      </div>
+      <div class="row">
+        <div class="col-2">
+          <div class="gauge-box">
+            <svg width="220" height="122" viewBox="0 0 220 122">
+              <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+              <path id="grade-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+              <text id="grade-letter-txt" x="110" y="76" text-anchor="middle" fill="#f0b429" font-size="36" font-weight="bold" font-family="sans-serif">F</text>
+              <text id="grade-pct-txt" x="110" y="99" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold" font-family="monospace">0.0%</text>
+            </svg>
+            <div id="grade-eff-sub" style="font-size:0.72rem; color:#cbd5e1;"></div>
+          </div>
+        </div>
+        <div class="col-2">
+          <label>Evaluate Against Game Stage</label>
+          <select id="grade-stage-sel" onchange="onGradeStageSelect(this.value)" style="margin-bottom:6px;">
+            <option value="EARLY">Early (S, G1–G2)</option>
+            <option value="MID">Mid (S, G1–G4)</option>
+            <option value="LATE">Late (S, G1–G6)</option>
+            <option value="ENDGAME">Endgame (S, G1–G7)</option>
+          </select>
+          <div id="stage-mismatch-box" class="warn-box" style="display:none;"></div>
+          <div id="slider-plan-banner" class="info-box" style="display:none;"></div>
+        </div>
+      </div>
+      <div id="grading-stat-bars"></div>
+    </div>
+
+    <div class="panel">
+      <div class="sec-title clearfix">
+        <span>Historical Progress Graph</span>
+        <button type="button" class="btn btn-gold btn-sm" style="float:right;margin:0;" onclick="recordHistorySnapshot(true)">+ Log Snapshot</button>
+      </div>
+      <div style="margin-bottom:6px;">
+        <button type="button" class="btn btn-gold btn-sm" id="gm-btn-pct" onclick="setGraphMetric('pct')">Stage %</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="gm-btn-eff" onclick="setGraphMetric('eff')">Choice Eff %</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="gm-btn-leth" onclick="setGraphMetric('leth')">Lethality</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="gm-btn-spent" onclick="setGraphMetric('spent')">Spent ($)</button>
+      </div>
+      <div id="progress-graph-box" style="background:#060f1d; border:1px solid #153258; border-radius:7px; padding:8px; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: MONUMENT GALLERY -->
+  <div id="tab-gallery" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">Monument Gallery</div>
+      <div id="gal-showcase" class="gal-showcase"></div>
+      <div class="row">
+        <div class="col-2"><label>Search Gallery</label><input type="text" id="gal-search" placeholder="Name or stat..." oninput="renderGallery()"></div>
+        <div class="col-2"><label>Sort</label>
+          <select id="gal-sort" onchange="renderGallery()">
+            <option value="gen">Pool / Generation</option>
+            <option value="leth">Highest Lethality</option>
+            <option value="roi">Best ROI</option>
+            <option value="name">Name (A &rarr; Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="gal-pool-chips" class="chip-row"></div>
+      <div id="gal-rar-chips" class="chip-row" style="margin-bottom:0;"></div>
+    </div>
+    <div id="gal-grid" class="gal-grid"></div>
+  </div>
+
+  <!-- TAB 5: NOTES -->
+  <div id="tab-notes" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">General Tactical Notes</div>
+      <textarea id="gen-notes-ta" class="notes-ta" placeholder="Rally notes, chest rotation targets, priorities..." oninput="onGenNotesInput()"></textarea>
+    </div>
+    <div class="panel">
+      <div class="sec-title">Per-Building Notes (Or Hold Any Name 1.5s)</div>
+      <div class="row">
+        <div class="col-2"><label>Select Monument</label><select id="notes-bldg-sel" onchange="loadTabBldgNote()"></select></div>
+        <div class="col-2" style="padding-top:15px;"><button type="button" class="btn btn-gold btn-sm" onclick="saveTabBldgNote()">Save Building Note</button></div>
+      </div>
+      <textarea id="tab-bldg-note-ta" class="notes-ta" style="min-height:90px;" placeholder="Monument-specific note..."></textarea>
+    </div>
+  </div>
+
+  <!-- TAB 6: WHAT IS SKYLOFT? -->
+  <div id="tab-primer" class="tab-panel">
+    <div class="panel">
+      <div class="sec-title">What Is Skyloft Garden?</div>
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" id="sub-btn-overview" onclick="switchPrimerSub('overview')">Overview</button>
+        <button type="button" class="subtab-btn" id="sub-btn-tree" onclick="switchPrimerSub('tree')">Tree Function</button>
+        <button type="button" class="subtab-btn" id="sub-btn-curves" onclick="switchPrimerSub('curves')">Curves &amp; Sets</button>
+        <button type="button" class="subtab-btn" id="sub-btn-authors" onclick="switchPrimerSub('authors')">Authors</button>
+      </div>
+
+      <div id="sub-panel-overview" class="subtab-panel active" style="font-size:0.76rem; color:#cbd5e1; line-height:1.55;">
+        <div class="info-box"><strong>More Than Just a Pretty Garden</strong></div>
+        <p style="margin-bottom:6px;">Skyloft Garden is a permanent stat development system in King of Avalon that allows players to collect, build, and upgrade decorative structures to increase their combat statistics. Although it may appear to be an aesthetic feature, the Garden provides substantial opportunities to strengthen your troops.</p>
+        <p style="margin-bottom:6px;">Buildings and building fragments are obtained through various events, rewards, and other in-game opportunities. Every 100 matching fragments can be synthesized into one Level 1 building. Upgrading buildings increases their Aesthetic Value and associated combat statistics, while certain level milestones unlock additional advanced stats. Building upgrades can also generate Golden Essence, which is used to increase the blessing level of the Eternal Golden Tree.</p>
+        <p style="margin-bottom:8px;">Some buildings are part of combination sets. These sets provide additional combat bonuses and contain individual components that must be upgraded manually, as they are not included in the Garden's Auto Upgrade function.</p>
+        <div class="info-box"><strong>Why the Calculator Changes Everything</strong></div>
+        <p style="margin-bottom:6px;">With <strong>over 100 monuments</strong>, multiple generations of buildings, different rarities, fragments, choice chests, upgrade requirements, and combination set bonuses, determining the best path forward can quickly become overwhelming.</p>
+        <p style="margin-bottom:6px;">The <strong>Skyloft Garden Upgrade Calculator &amp; PvP Optimizer (Skyloft Garden &amp; PvP Guide)</strong> brings together your existing buildings, current levels, spare copies, fragments, unopened choice chests, available upgrade paths, and budget considerations so you can evaluate your Garden as an interconnected system.</p>
+        <p style="color:#f0b429; font-weight:700;">Build with purpose. Upgrade with intention. Make every fragment count.</p>
+      </div>
+
+      <div id="sub-panel-tree" class="subtab-panel" style="font-size:0.76rem; color:#cbd5e1; line-height:1.55;">
+        <div class="info-box"><strong>The Eternal Golden Tree &amp; Golden Essence</strong></div>
+        <p style="margin-bottom:6px;">The Eternal Golden Tree provides a second avenue for stat development. Players accumulate <strong>Golden Essence</strong> through building upgrades or by extracting unwanted buildings and fragments.</p>
+        <p style="margin-bottom:6px;">Golden Essence increases the Tree's blessing level, boosting multiple combat statistics simultaneously. Even surplus fragments from maxed buildings continue to hold value through extraction.</p>
+        <p style="margin-bottom:0;"><strong>Combination Set Reminder:</strong> Individual components of Combination Sets are skipped by the in-game Auto Upgrade function and must be upgraded manually.</p>
+      </div>
+
+      <div id="sub-panel-curves" class="subtab-panel">
+        <div style="font-size:0.72rem; color:#f0b429; font-weight:800; margin-bottom:4px;">1. Verified Level Bracket Schedule</div>
+        <div class="table-wrap">
+          <table class="gtable">
+            <thead><tr><th>Bracket</th><th class="num">Copies/Lv</th><th class="num">Cum. Copies</th><th class="num">Total Frags</th></tr></thead>
+            <tbody>
+              <tr><td>Lv. 1 &rarr; Lv. 3</td><td class="num">1</td><td class="num">3</td><td class="num">300</td></tr>
+              <tr><td>Lv. 3 &rarr; Lv. 6</td><td class="num">2</td><td class="num">9</td><td class="num">900</td></tr>
+              <tr><td>Lv. 6 &rarr; Lv. 8</td><td class="num">3</td><td class="num">15</td><td class="num">1,500</td></tr>
+              <tr><td>Lv. 8 &rarr; Lv. 10</td><td class="num">4</td><td class="num">23</td><td class="num">2,300</td></tr>
+              <tr><td>Lv. 10 &rarr; Lv. 13</td><td class="num">5</td><td class="num">38</td><td class="num">3,800</td></tr>
+              <tr><td>Lv. 13 &rarr; Lv. 20</td><td class="num">6</td><td class="num">80</td><td class="num">8,000</td></tr>
+              <tr><td>Lv. 20 &rarr; Lv. 30 (Std Max)</td><td class="num">8</td><td class="num">160</td><td class="num">16,000</td></tr>
+              <tr><td>Lv. 30 &rarr; Lv. 40</td><td class="num">10</td><td class="num">260</td><td class="num">26,000</td></tr>
+              <tr><td>Lv. 40 &rarr; Lv. 50 (G1 Max)</td><td class="num">12</td><td class="num">380</td><td class="num">38,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:0.72rem; color:#f0b429; font-weight:800; margin-bottom:4px;">2. Common Milestone-Jump Cumulative Costs</div>
+        <div class="table-wrap">
+          <table class="gtable">
+            <thead><tr><th>Jump</th><th class="num">Copies</th><th class="num">Fragments</th><th class="num">G Chests</th><th class="num">P Chests</th><th class="num">B Chests</th></tr></thead>
+            <tbody id="milestone-jump-tbody"></tbody>
+          </table>
+        </div>
+        <div style="font-size:0.72rem; color:#f0b429; font-weight:800; margin-bottom:4px;">3. Joined Combination Sets</div>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table class="gtable">
+            <thead><tr><th>Set Name</th><th>5 Components</th><th>Set Bonus</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Romance Serenade Box Set</strong></td><td>Romance Serenade Box, Sweet Dreamer, Melody of Love, Loveheart Kitty, Love Key</td><td><span class="stat-chip">Draconic Bond +2.3%</span></td></tr>
+              <tr><td><strong>Shipwreck Expedition</strong></td><td>Shipwreck Park, Pirate Octopus, Rubber Ducky Splash, Relaxed Capybara, Summer Beach Chair</td><td><span class="stat-chip">Troop Crit DMG +0.9%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sub-panel-authors" class="subtab-panel">
+        <div class="info-box" style="margin-bottom:0;">
+          <strong>Design, Coding, Research &amp; Editing:</strong>
+          <span class="bs-secret-trigger" title="Hold 1.2s for Sonic Lab"
+            onmousedown="startHold(toggleBrokenStarSecret,1200)" onmouseup="cancelHold()" onmouseleave="cancelHold()"
+            ontouchstart="startHold(toggleBrokenStarSecret,1200)" ontouchend="cancelHold()">The Broken Star</span>
+          (K16103.The Winged Cradler.AMod &bull; FFS R4 Master Tactician and Engineer &bull; Discord: <code>the_broken_star</code>)<br><br>
+          <strong>Foreword / About Skyloft Garden:</strong> K5216.The Realm Moulder.Amod
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Skyloft Garden &amp; PvP Guide &bull; K16103.The Winged Cradler.AMod &amp; K5216.The Realm Moulder.Amod</footer>
+</div>
+<div id="toast" class="toast"></div>
+
+<!-- ==========================================================================
+     MINIMAL INLINE FALLBACK DATA (AUTOMATICALLY SUPERSEDED BY skyloft_data.js)
+     To make a single standalone HTML file later, paste skyloft_data.js between
+     the START/END markers below (and optionally skyloft_engine.js & skyloft_ui.js).
+     ========================================================================== -->
+<script>
+/* === START_INLINE_DATA_FALLBACK === */
+window.__SKYLOFT_INLINE_DATA_FALLBACK = {
+  version: "inline-minimal-fallback",
+  source: "inline_html_fallback",
+  RAW_BUILDINGS: [
+    ["fortune_koi_paradise","Fortune Koi Paradise","Standard","Gold",30,"Troop Damage",2.0,0.655,[[5,"Cavalry Critical Hit Damage Reduction",1.4],[10,"Troop Critical Hit Damage Reduction",1.4],[15,"Infantry Critical Hit Damage Reduction",2.1],[20,"Bowmen Damage Received",-3.5],[25,"March Capacity",20000]],"std_g_fortune_koi_paradise.jpg",0],
+    ["crystal_citadel","Crystal Citadel","G1","Gold",50,"Troop Damage Received",-1.4,-0.45,[[15,"Bowmen Defense",400.0],[25,"Bowmen Damage",3.0],[35,"Additional Dark Element Attack",50],[40,"Troop Damage",10.0]],"g1_g_crystal_citadel.jpg",0],
+    ["cupids_sweet_covenant","Cupid's Sweet Covenant","G5","Purple",30,"Troop Damage",1.5,0.50,[[5,"Bowmen Damage Received",-0.6],[10,"Cavalry Damage Received",-0.6],[15,"Troop Damage Received",-0.6],[20,"Bowmen Critical Hit Damage",0.6],[25,"Bowmen Critical Hit Damage Reduction",0.4]],"g5_p_cupids_sweet_covenant.jpg",0],
+    ["dawnlight_altar","Dawnlight Altar","G7","Blue",30,"Troop Health",196.9,65.63,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4],[15,"Troop Damage",0.4],[20,"Troop Damage Received",-0.4],[25,"Infantry Damage",0.4]],"g7_b_dawnlight_altar.jpg",0],
+    ["everfrost_dragonrealm","Everfrost Dragonrealm","G7","Gold",30,"Troop Damage Received",-2.0,-0.65,[[5,"Infantry Damage Received",-2.8],[10,"Bowmen Damage Received",-1.4],[15,"Cavalry Damage Received",-1.4],[20,"Infantry Damage",2.8],[25,"Troop Critical Hit Damage Reduction",1.0]],"g7_g_everfrost_dragonrealm.jpg",2],
+    ["gemini_zodiac","Gemini","Event","Gold",30,"Troop Damage",2.0,0.65,[[5,"Cavalry Critical Hit Damage Reduction",1.4],[10,"Troop Critical Hit Damage Reduction",1.4],[15,"Infantry Critical Hit Damage Reduction",2.1],[20,"Bowmen Damage Received",-3.5],[25,"March Capacity",20000]],"evt_g_gemini.jpg",1]
+  ],
+  REWARD_POOLS: {
+    I_Gold: ["fortune_koi_paradise","crystal_citadel"], II_Gold: [], III_Gold: [],
+    I_Purple: [], II_Purple: ["cupids_sweet_covenant"], III_Purple: ["cupids_sweet_covenant"],
+    I_Blue: [], II_Blue: [], III_Blue: []
+  },
+  JOINED_SETS: [
+    { name: "Romance Serenade Box Set", ids: ["romance_serenade_box","sweet_dreamer","melody_of_love","loveheart_kitty","love_key"], bonusLeth: 12.0, label: "Draconic Bond +2.3%" },
+    { name: "Shipwreck Expedition", ids: ["shipwreck_park","pirate_octopus","rubber_ducky_splash","relaxed_capybara","summer_beach_chair"], bonusLeth: 8.5, label: "Troop Crit DMG +0.9%" }
+  ],
+  STAGE_W: {
+    EARLY:   { cc: 2.5, cr: 2.2, cd: 1.5, cdr: 1.4, march: 2.5, base: 0.15,  elem: 0.10 },
+    MID:     { cc: 3.8, cr: 3.4, cd: 2.5, cdr: 2.2, march: 1.4, base: 0.04,  elem: 0.20 },
+    LATE:    { cc: 4.5, cr: 4.0, cd: 3.2, cdr: 2.9, march: 0.8, base: 0.008, elem: 0.30 },
+    ENDGAME: { cc: 5.0, cr: 4.5, cd: 3.8, cdr: 3.4, march: 0.5, base: 0.002, elem: 0.35 }
+  },
+  ABILITY_OPTIONS: [
+    "Troop Damage", "Troop Damage Received", "Infantry Damage", "Cavalry Damage", "Bowmen Damage",
+    "Infantry Damage Received", "Cavalry Damage Received", "Bowmen Damage Received",
+    "Troop Attack", "Troop Defense", "Troop Health", "March Capacity", "Rally Capacity"
+  ]
+};
+/* === END_INLINE_DATA_FALLBACK === */
+
+/* === START_INLINE_ENGINE_SLOT === */
+// Optional: Paste skyloft_img/skyloft_engine.js here for single-file deployment
+/* === END_INLINE_ENGINE_SLOT === */
+
+/* === START_INLINE_UI_SLOT === */
+// Optional: Paste skyloft_img/skyloft_ui.js here for single-file deployment
+/* === END_INLINE_UI_SLOT === */
+
+// ============================================================================
+// LIGHTWEIGHT INLINE FALLBACK RUNTIME (ONLY ACTIVATES IF EXTERNAL MODULES
+// ARE NOT YET PRESENT IN skyloft_img/, GITHUB, OR CLOUDFLARE R2)
+// ============================================================================
+function __bootInlineFallbackRuntime(missingList, searchedDir) {
+  var data = window.SKYLOFT_DATA || window.__SKYLOFT_INLINE_DATA_FALLBACK;
+  var raw = (data && data.RAW_BUILDINGS) ? data.RAW_BUILDINGS : [];
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  window.toast = function (msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(window._fbToast);
+    window._fbToast = setTimeout(function () { t.style.display = "none"; }, 2600);
+  };
+  window.openModal = function (id) { var el = $(id); if (el) el.style.display = "block"; };
+  window.closeModal = function (id) { var el = $(id); if (el) el.style.display = "none"; };
+  window.openLeftDrawer = function () { if ($("backdrop")) $("backdrop").style.display = "block"; if ($("drawer-left")) $("drawer-left").style.display = "block"; };
+  window.openRoiDrawer = function () { if ($("backdrop")) $("backdrop").style.display = "block"; if ($("drawer-right")) $("drawer-right").style.display = "block"; };
+  window.closeAllDrawers = function () {
+    var ids = ["backdrop", "drawer-left", "drawer-right", "drawer-music"], i;
+    for (i = 0; i < ids.length; i++) if ($(ids[i])) $(ids[i]).style.display = "none";
+  };
+  window.applyTheme = function (t) {
+    t = t || "default";
+    var cls = document.body.className.replace(/\btheme-[a-z0-9_-]+\b/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    document.body.className = (t === "default") ? cls : (cls + " theme-" + t);
+    if ($("theme-sel")) $("theme-sel").value = t;
+    if ($("su-theme")) $("su-theme").value = t;
+  };
+  window.onStartupModeChange = function () {
+    var m = $("su-mode") ? $("su-mode").value : "local";
+    if ($("su-guest-warn")) $("su-guest-warn").style.display = (m === "guest") ? "block" : "none";
+    if ($("su-acct-box")) $("su-acct-box").style.display = (m === "guest") ? "none" : "block";
+  };
+  window.toggleStartupAdv = function () {
+    var b = $("su-adv-box");
+    if (b) b.style.display = (b.style.display === "none" || !b.style.display) ? "block" : "none";
+  };
+  window.onCastleLevelChange = function () {
+    var lv = parseInt($("su-castle").value, 10) || 0;
+    if (!lv || !$("su-season")) return;
+    $("su-season").value = lv >= 45 ? "ENDGAME" : (lv >= 35 ? "LATE" : (lv >= 25 ? "MID" : "EARLY"));
+  };
+  window.onSavedAcctSelect = function () {};
+  window.checkStartupUsername = function () {};
+  window.toggleAmbientFx = function (on) {
+    var cls = document.body.className.replace(/\bfx-off\b/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    document.body.className = on ? cls : (cls + " fx-off");
+  };
+  window.toggleChestTray = function () {
+    var tr = $("bag-chests-tray");
+    if (!tr) return;
+    var open = tr.style.display === "none";
+    tr.style.display = open ? "block" : "none";
+    if ($("btn-toggle-chests")) $("btn-toggle-chests").innerHTML = open ? "Chests &#9650;" : "Chests &#9660;";
+  };
+  window.switchTab = function (name) {
+    var tabs = ["status", "planner", "grading", "gallery", "notes", "primer"], i;
+    for (i = 0; i < tabs.length; i++) {
+      if ($("nav-" + tabs[i])) $("nav-" + tabs[i]).className = "tab-btn" + (tabs[i] === name ? " active" : "");
+      if ($("tab-" + tabs[i])) $("tab-" + tabs[i]).className = "tab-panel" + (tabs[i] === name ? " active" : "");
+    }
+  };
+  window.switchDSub = function (name) {
+    var subs = ["prof", "season", "io", "admin", "r2"], i;
+    for (i = 0; i < subs.length; i++) {
+      if ($("dsb-" + subs[i])) $("dsb-" + subs[i]).className = "d-subbtn" + (subs[i] === name ? " active" : "");
+      if ($("dsp-" + subs[i])) $("dsp-" + subs[i]).className = "d-subpanel" + (subs[i] === name ? " active" : "");
+    }
+  };
+  window.switchPrimerSub = function (k) {
+    var ks = ["overview", "tree", "curves", "authors"], i;
+    for (i = 0; i < ks.length; i++) {
+      if ($("sub-btn-" + ks[i])) $("sub-btn-" + ks[i]).className = "subtab-btn" + (ks[i] === k ? " active" : "");
+      if ($("sub-panel-" + ks[i])) $("sub-panel-" + ks[i]).className = "subtab-panel" + (ks[i] === k ? " active" : "");
+    }
+  };
+  window.saveAllNow = function () { window.toast("Fallback Preview Mode: upload skyloft_engine.js & skyloft_ui.js to enable full saving."); };
+  window.completeStartup = function () {
+    var nm = ($("su-mode") && $("su-mode").value === "guest") ? "Guest Lord" : (($("su-user") && $("su-user").value) || "Default Lord");
+    if ($("hdr-lord")) $("hdr-lord").textContent = "Lord: " + nm;
+    window.closeModal("startup-modal");
+    window.toast("Entered Fallback Preview (" + raw.length + " monuments loaded).");
+  };
+
+  // Populate minimal Status & Gallery preview rows from available data
+  var stHtml = "", galHtml = "", i;
+  for (i = 0; i < raw.length; i++) {
+    var r = raw[i];
+    var maxVal = (r[6] + (r[4] - 1) * r[7]).toFixed(1);
+    stHtml += '<tr><td><div class="thumb-sm"><span class="thumb-fb">' + esc(r[2].charAt(0)) + '</span></div></td>' +
+      '<td><strong>' + esc(r[1]) + '</strong><div style="font-size:0.61rem;color:#94a3b8;">' + esc(r[5]) + ' ' + r[6] + ' (' + r[7] + '/Lv, ' + maxVal + ' @Lv.' + r[4] + ')</div></td>' +
+      '<td><span class="bx bx-S">' + esc(r[2]) + '</span></td><td><span class="bx bx-' + r[3].charAt(0) + '">' + r[3].charAt(0) + '</span></td>' +
+      '<td>Lv.0</td><td class="num">0</td><td class="num">0</td><td class="num">0%</td><td><span style="color:#64748b;">Fallback</span></td></tr>';
+    galHtml += '<div class="gal-card"><div class="gal-sq"><span class="thumb-fb">' + esc(r[2]) + '</span></div>' +
+      '<div style="font-size:0.7rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(r[1]) + '</div></div>';
+  }
+  if ($("st-tbody")) $("st-tbody").innerHTML = stHtml;
+  if ($("gal-grid")) $("gal-grid").innerHTML = galHtml;
+  if ($("status-dual-grade")) {
+    $("status-dual-grade").innerHTML = "<strong>Fallback Preview Mode:</strong> External modules not loaded (" + esc(missingList.join(", ")) +
+      "). Place them in <code>" + esc(searchedDir) + "</code> (or upload to GitHub/R2) for full calculator &amp; all 113 monuments.";
+  }
+
+  var ban = $("mod-boot-banner");
+  if (ban) {
+    ban.style.display = "block";
+    ban.innerHTML = '<div class="clearfix"><span><strong>Fallback Mode Active:</strong> Could not load <code>' + esc(missingList.join(", ")) +
+      '</code> from <code>' + esc(searchedDir) + '</code>, GitHub, or R2. Welcome screen &amp; preview remain usable.</span>' +
+      '<button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0 0 0 8px;" onclick="document.getElementById(\'mod-boot-banner\').style.display=\'none\'">Dismiss</button></div>';
+  }
+}
+
+// ============================================================================
+// MODULAR SCRIPT LOADER (Local skyloft_img/ -> GitHub -> Cloudflare R2 -> Fallback)
+// Pure ES5 — Zero-lag Offline Tablet Mode support for Android 5.1
+// ============================================================================
+(function () {
+  var localDir = "skyloft_img/";
+  var ghDir = "https://thebr0kenst4r.github.io/KoA/guides/skyloft_img/";
+  var r2Dir = "https://pub-7a666dbca43a4a6dbeb9088fe60c3977.r2.dev/skyloft_img/";
+  var offlineOnly = false;
+
+  try {
+    var saved = localStorage.getItem("koa_skyloft_modular_v2") || localStorage.getItem("koa_skyloft_modular_v1");
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed && parsed.imgCfg) {
+        if (parsed.imgCfg.local) localDir = parsed.imgCfg.local;
+        if (parsed.imgCfg.gh) ghDir = parsed.imgCfg.gh;
+        if (parsed.imgCfg.r2) r2Dir = parsed.imgCfg.r2;
+        offlineOnly = !!parsed.imgCfg.offlineOnly;
+      }
+    }
+  } catch (e) {}
+
+  function slash(u) {
+    u = String(u || "").replace(/^\s+|\s+$/g, "");
+    return u ? (u.charAt(u.length - 1) === "/" ? u : u + "/") : "";
+  }
+
+  function loadScriptWithFallback(filename, checkFn, done) {
+    if (checkFn()) { done(true); return; }
+    var urls = [slash(localDir) + filename];
+    if ((navigator.onLine !== false) && !offlineOnly) {
+      if (ghDir) urls.push(slash(ghDir) + filename);
+      if (r2Dir) urls.push(slash(r2Dir) + filename);
+    }
+    var idx = 0;
+    function tryNext() {
+      if (checkFn()) { done(true); return; }
+      if (idx >= urls.length) { done(false); return; }
+      var settled = false;
+      var sc = document.createElement("script");
+      sc.type = "text/javascript";
+      sc.src = urls[idx++];
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
+        tryNext();
+      }, 4500);
+      sc.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (checkFn()) done(true);
+        else tryNext();
+      };
+      sc.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
+        tryNext();
+      };
+      document.body.appendChild(sc);
+    }
+    tryNext();
+  }
+
+  function bootApp() {
+    var missing = [];
+    // 1. Load Data (external skyloft_data.js supersedes minimal inline fallback)
+    loadScriptWithFallback("skyloft_data.js", function () { return !!window.SKYLOFT_DATA; }, function (dataOk) {
+      if (!dataOk || !window.SKYLOFT_DATA) {
+        missing.push("skyloft_data.js");
+        window.SKYLOFT_DATA = window.__SKYLOFT_INLINE_DATA_FALLBACK;
+      }
+      // 2. Load Engine
+      loadScriptWithFallback("skyloft_engine.js", function () { return !!window.SKYLOFT_ENGINE; }, function (engOk) {
+        if (!engOk) missing.push("skyloft_engine.js");
+        // 3. Load UI Controller
+        loadScriptWithFallback("skyloft_ui.js", function () { return !!window.SKYLOFT_UI; }, function (uiOk) {
+          if (!uiOk) missing.push("skyloft_ui.js");
+          if (engOk && uiOk && window.SKYLOFT_UI && window.SKYLOFT_UI.init) {
+            window.SKYLOFT_UI.init();
+          } else {
+            __bootInlineFallbackRuntime(missing, slash(localDir));
+          }
+        });
+      });
+    });
+  }
+
+  if (window.addEventListener) window.addEventListener("load", bootApp, false);
+  else window.onload = bootApp;
+})();
+</script>
+</body>
+</html>
