@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Skyloft Garden &amp; PvP Guide</title>
-<!-- Design, Coding, Research & Editing: The Broken Star (K16103.The Winged Cradler.AMod) | Discord: the_broken_star -->
+<!-- Design, Coding, Research & Editing: The Broken Star - The Winged Cradler.Amod | Discord: the_broken_star -->
 <!-- Foreword / About Skyloft Garden: K5216.The Realm Moulder.Amod -->
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,6 +61,15 @@ body.theme-slate h1, body.theme-slate .sec-title { color: #e2e8f0; }
 body.theme-slate .tab-btn.active, body.theme-slate .btn-gold { background: #94a3b8; border-color: #cbd5e1; color: #0f172a; }
 
 body.admin-mode .sticky-shell { border-bottom-color: #f0b429 !important; }
+
+/* Android 5.1 Lite Mode (Zero shadows, zero animations, flat paint) */
+body.lite-mode *, body.lite-mode *:before, body.lite-mode *:after {
+  box-shadow: none !important; text-shadow: none !important;
+  -webkit-transition: none !important; transition: none !important;
+  -webkit-animation: none !important; animation: none !important;
+}
+body.lite-mode #starlight-bg { display: none !important; }
+body.lite-mode .gal-bars { background: rgba(2, 9, 18, 0.84) !important; }
 
 .container { width: 100%; max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
 .clearfix:after { content: ""; display: table; clear: both; }
@@ -174,7 +183,7 @@ input[type="text"], input[type="password"], input[type="number"], input[type="fi
 }
 textarea { min-height: 76px; font-family: monospace; font-size: 0.72rem; }
 .notes-ta { min-height: 130px; font-family: inherit; font-size: 0.8rem; line-height: 1.45; }
-.chk-lbl { display: inline-block; font-size: 0.72rem; color: #cbd5e1; cursor: pointer; }
+.chk-lbl { display: inline-block; font-size: 0.71rem; color: #cbd5e1; cursor: pointer; margin-right: 10px; margin-bottom: 3px; }
 .chk-lbl input { width: auto; min-height: auto; margin-right: 4px; vertical-align: middle; }
 
 /* Buttons */
@@ -185,6 +194,7 @@ textarea { min-height: 76px; font-family: monospace; font-size: 0.72rem; }
   margin-right: 4px; margin-bottom: 4px; touch-action: manipulation;
 }
 .btn-gold { background: #f0b429; border-color: #f0b429; color: #020912; }
+.btn-roi { background: #1e293b; border-color: #f0b429; color: #fde047; }
 .btn-danger { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
 .btn-ghost { background: #10203a; border-color: #1e3a5f; color: #cbd5e1; }
 .btn-sm { padding: 4px 7px; font-size: 0.65rem; }
@@ -200,18 +210,99 @@ textarea { min-height: 76px; font-family: monospace; font-size: 0.72rem; }
   cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
 }
 
-/* Compact Boxed Badges */
+/* V4 Planner Inline - / + Steppers & Source Tags */
+.dest-stepper { display: inline-block; white-space: nowrap; vertical-align: middle; }
+.step-pm {
+  display: inline-block; width: 24px; height: 26px; line-height: 22px;
+  border-radius: 5px; font-size: 0.84rem; font-weight: 900;
+  cursor: pointer; text-align: center; vertical-align: middle;
+  touch-action: manipulation;
+}
+.step-pm.minus { background: #3b1219; border: 1px solid #ef4444; color: #fca5a5; margin-right: 3px; }
+.step-pm.plus { background: #0b3320; border: 1px solid #10b981; color: #6ee7b7; margin-left: 3px; }
+.src-tag-line {
+  font-size: 0.61rem; color: #7dd3fc; font-family: monospace; font-weight: 700;
+  margin-top: 2px; background: #051120; border-left: 2px solid #f0b429; padding: 1px 5px;
+  border-radius: 0 3px 3px 0;
+}
+
+/* V4 Joined Sets Section Above G7 & Merge Glow */
+@-webkit-keyframes setGlowPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(240, 180, 41, 0.45), inset 0 0 6px rgba(240, 180, 41, 0.25); }
+  50% { box-shadow: 0 0 14px rgba(240, 180, 41, 0.92), inset 0 0 10px rgba(240, 180, 41, 0.45); }
+}
+@keyframes setGlowPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(240, 180, 41, 0.45), inset 0 0 6px rgba(240, 180, 41, 0.25); }
+  50% { box-shadow: 0 0 14px rgba(240, 180, 41, 0.92), inset 0 0 10px rgba(240, 180, 41, 0.45); }
+}
+.set-merge-glow {
+  border: 1.5px solid #f0b429 !important;
+  outline: 1px solid #fde047;
+  -webkit-animation: setGlowPulse 2.2s ease-in-out infinite;
+  animation: setGlowPulse 2.2s ease-in-out infinite;
+}
+tr.set-merge-glow td { background: rgba(66, 44, 6, 0.42) !important; }
+.merge-glow-btn {
+  display: inline-block; background: #3b2804; border: 1px solid #f0b429; color: #fde047;
+  border-radius: 10px; padding: 1px 6px; font-size: 0.6rem; font-weight: 900;
+  cursor: pointer; margin-left: 4px; vertical-align: middle; touch-action: manipulation;
+}
+.sets-table-wrap {
+  background: #0d1529; border: 1.5px solid #f0b429; border-radius: 9px;
+  padding: 7px; margin-bottom: 9px;
+}
+.sets-table-hdr {
+  font-size: 0.74rem; color: #fde047; font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.4px; margin-bottom: 6px; padding-bottom: 3px;
+  border-bottom: 1px solid rgba(240, 180, 41, 0.35);
+}
+.set-card {
+  background: #071020; border: 1px solid #334e73; border-left: 3px solid #f0b429;
+  border-radius: 7px; margin-bottom: 6px; overflow: hidden;
+}
+.set-card:last-child { margin-bottom: 0; }
+.set-card-hdr {
+  background: #101f38; padding: 6px 8px; cursor: pointer;
+  border-bottom: 1px solid #1a355b;
+}
+.set-card-summary { padding: 6px 8px; background: #081326; border-bottom: 1px solid #152b4a; }
+.set-piece-list { padding: 5px 7px; }
+.set-piece-row {
+  padding: 5px 0; border-bottom: 1px solid #12243e;
+}
+.set-piece-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.set-merge-row {
+  display: block; background: #060f1d; border: 1px solid #1e3a5f; border-radius: 6px;
+  padding: 6px 8px; margin-bottom: 5px; font-size: 0.72rem; color: #e2e8f0;
+}
+
+/* V4 Adopt Plan Actionable Checklist */
+.adopt-grp-hdr {
+  background: #10203a; border-left: 3px solid #38bdf8; border-radius: 4px;
+  padding: 4px 7px; font-size: 0.72rem; font-weight: 800; color: #38bdf8;
+  margin: 6px 0 3px 0; overflow: hidden;
+}
+.adopt-grp-item {
+  font-size: 0.7rem; padding: 3px 6px; border-bottom: 1px solid #12243e;
+  color: #e2e8f0;
+}
+.adopt-cnt {
+  display: inline-block; min-width: 42px; font-family: monospace; font-weight: 900;
+  color: #f0b429; text-align: right; margin-right: 6px;
+}
+
+/* Compact Boxed Badges & Per-Generation Toggles */
 .bx {
   display: inline-block; min-width: 20px; padding: 1px 4px; border-radius: 4px;
   font-size: 0.61rem; font-weight: 800; text-align: center; vertical-align: middle;
-  border: 1px solid transparent; line-height: 1.2;
+  border: 1px solid transparent; line-height: 1.2; cursor: pointer;
 }
+.bx-dim { opacity: 0.38; border-style: dashed !important; }
 .bx-G { background: #4a3504; color: #ffd700; border-color: #eab308; }
 .bx-P { background: #31124d; color: #e9d5ff; border-color: #a855f7; }
 .bx-B { background: #092c47; color: #7dd3fc; border-color: #38bdf8; }
 .bx-S { background: #0b3320; color: #6ee7b7; border-color: #10b981; }
-.bx-E { background: #f8fafc; color: #0f172a; border-color: #94a3b8; cursor: pointer; user-select: none; -webkit-user-select: none; }
-.bx-E.evt-on { background: #fde047; color: #0f172a; border-color: #ca8a04; }
+.bx-E { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
 .bx-G1 { background: #102238; color: #93c5fd; border-color: #3b82f6; }
 .bx-G2 { background: #112a46; color: #7dd3fc; border-color: #0ea5e9; }
 .bx-G3 { background: #0e334a; color: #67e8f9; border-color: #06b6d4; }
@@ -219,8 +310,15 @@ textarea { min-height: 76px; font-family: monospace; font-size: 0.72rem; }
 .bx-G5 { background: #263612; color: #bef264; border-color: #84cc16; }
 .bx-G6 { background: #3f2808; color: #fdba74; border-color: #f97316; }
 .bx-G7 { background: #4c1118; color: #fda4af; border-color: #f43f5e; }
-.bx-U7 { background: #3b102c; color: #f9a8d4; border-color: #ec4899; cursor: pointer; user-select: none; -webkit-user-select: none; }
-.bx-U7.evt-on { background: #f472b6; color: #0f172a; border-color: #fbcfe8; }
+
+.gen-tgl-grid { font-size: 0; margin-bottom: 6px; }
+.gen-tgl-btn {
+  display: inline-block; width: 32%; margin: 0 2% 4px 0; padding: 5px 2px;
+  border-radius: 5px; font-size: 0.64rem; font-weight: 800; cursor: pointer;
+  opacity: 0.35; border: 1px solid #334155; text-align: center; touch-action: manipulation;
+}
+.gen-tgl-btn:nth-child(3n) { margin-right: 0; }
+.gen-tgl-btn.on { opacity: 1; }
 
 /* Multi-Select Toggle Chips */
 .chip-row { margin-bottom: 5px; font-size: 0; line-height: 1.3; overflow: hidden; }
@@ -291,16 +389,24 @@ tr.row-off { opacity: 0.52; }
 .p-line { font-size: 0.72rem; margin-bottom: 3px; }
 .p-line:last-child { margin-bottom: 0; }
 
-/* Grading & Interactive Stat Bars */
+/* Grading, Linked Multi-Bar Sliders, Free Soft Stop & Budget Hard Cap */
 .gauge-box { text-align: center; padding: 8px; background: #060f1d; border: 1px solid #153258; border-radius: 8px; margin-bottom: 8px; }
-.stat-bar-row { margin-bottom: 8px; }
+.stat-bar-row { margin-bottom: 9px; }
 .stat-bar-hdr { font-size: 0.7rem; margin-bottom: 2px; overflow: hidden; }
-.stat-bar-track { width: 100%; height: 10px; background: #10203a; border-radius: 5px; overflow: hidden; position: relative; }
+.stat-bar-track { width: 100%; height: 11px; background: #10203a; border-radius: 5px; overflow: hidden; position: relative; }
 .stat-bar-fill { height: 100%; background: #38bdf8; border-radius: 5px; position: relative; z-index: 2; }
-.stat-bar-target { position: absolute; top: 0; left: 0; height: 100%; background: #f0b429; opacity: 0.65; border-radius: 5px; z-index: 1; }
+.stat-bar-target { position: absolute; top: 0; left: 0; height: 100%; background: #f0b429; opacity: 0.72; border-radius: 5px; z-index: 1; }
+.stat-soft-mark {
+  position: absolute; top: 0; bottom: 0; width: 3px; background: #34d399;
+  z-index: 4; margin-left: -1px;
+}
+.stat-cap-mark {
+  position: absolute; top: 0; bottom: 0; width: 3px; background: #f0b429;
+  z-index: 5; margin-left: -1px;
+}
 .stat-slider { width: 100%; margin-top: 4px; cursor: pointer; }
 
-/* Tab 4: 1:1 Gallery */
+/* Tab 4: 1:1 Gallery & Inline Card Level Controls */
 .gal-showcase {
   background: #060f1d; border: 1px solid #153258; border-left: 3px solid #f0b429;
   border-radius: 8px; padding: 8px; margin-bottom: 8px; overflow: hidden;
@@ -336,6 +442,12 @@ tr.row-off { opacity: 0.52; }
 .gbar-track { height: 4px; background: rgba(15, 23, 42, 0.68); border-radius: 2px; overflow: hidden; margin-top: 1px; }
 .gbar-leth { height: 100%; background: #f0b429; }
 .gbar-roi { height: 100%; background: #38bdf8; }
+.gal-mini-btn {
+  display: inline-block; background: #040c18; border: 1px solid #38bdf8; color: #e2e8f0;
+  border-radius: 4px; padding: 2px 5px; font-size: 0.6rem; font-weight: 800;
+  font-family: monospace; cursor: pointer; margin-right: 3px; touch-action: manipulation;
+}
+.gal-mini-btn.gold { border-color: #f0b429; color: #f0b429; }
 
 /* Sub-tabs (Tab 6 Primer) */
 .subtab-bar { margin-bottom: 8px; font-size: 0; }
@@ -357,11 +469,11 @@ tr.row-off { opacity: 0.52; }
   background: #07101e; border-right: 2px solid #f0b429; z-index: 9001; overflow-y: auto; padding: 10px;
 }
 .drawer-right {
-  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 350px; max-width: 92%;
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 370px; max-width: 94%;
   background: #07101e; border-left: 2px solid #38bdf8; z-index: 9002; overflow-y: auto; padding: 10px;
 }
 .drawer-music {
-  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 330px; max-width: 92%;
+  display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 340px; max-width: 94%;
   background: #05060c; border-left: 2px solid #ff2a85; z-index: 9003; overflow-y: auto; padding: 10px;
 }
 .bs-music-handle {
@@ -420,11 +532,11 @@ body.fx-off #starlight-bg { display: none; }
 .d-card { background: #0d1a2e; border: 1px solid #153258; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
 .tier-card {
   background: #0d1a2e; border: 1px solid #1e3a5f; border-left: 3px solid #f0b429;
-  border-radius: 7px; padding: 8px; margin-bottom: 6px; font-size: 0.72rem; cursor: pointer;
+  border-radius: 7px; padding: 7px 8px; margin-bottom: 6px; font-size: 0.72rem; cursor: pointer;
   user-select: none; -webkit-user-select: none;
 }
 
-/* Modals & Touch Numpad */
+/* Modals, Situational Touch Numpad & V4 Milestone Buttons */
 .modal-bg {
   display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(2, 9, 18, 0.88); z-index: 9400; padding: 12px; overflow-y: auto;
@@ -432,14 +544,43 @@ body.fx-off #starlight-bg { display: none; }
 .modal-bg.stacked { z-index: 9600; }
 .modal-box {
   background: #0a1526; border: 2px solid #38bdf8; border-radius: 10px;
-  max-width: 460px; margin: 16px auto; padding: 12px;
+  max-width: 460px; margin: 14px auto; padding: 12px;
 }
 .modal-box.gold { border-color: #f0b429; }
 .numpad-display {
   background: #020912; border: 1px solid #38bdf8; border-radius: 6px;
   padding: 8px 10px; font-size: 1.35rem; font-weight: 800; font-family: monospace;
-  color: #f0b429; text-align: right; margin-bottom: 8px;
+  color: #f0b429; text-align: right; margin-bottom: 6px;
 }
+.np-quick-row { font-size: 0; margin-bottom: 7px; }
+.np-quick-btn {
+  display: inline-block; width: 23.5%; margin-right: 2%; margin-bottom: 3px;
+  background: #17253d; border: 1px solid #f0b429; color: #fde047;
+  border-radius: 12px; padding: 5px 2px; font-size: 0.62rem; font-weight: 800;
+  cursor: pointer; text-align: center; touch-action: manipulation;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.np-quick-btn:nth-child(4n) { margin-right: 0; }
+
+/* V4 Planner Milestone Quick-Buttons (2-up with inline bonus text) */
+.np-ms-btn {
+  display: inline-block; width: 49%; margin-right: 2%; margin-bottom: 4px;
+  border-radius: 7px; padding: 5px 5px; text-align: left; vertical-align: top;
+  cursor: pointer; touch-action: manipulation;
+}
+.np-ms-btn:nth-child(2n) { margin-right: 0; }
+.np-ms-lv { display: block; font-size: 0.65rem; font-weight: 900; line-height: 1.15; }
+.np-ms-bon {
+  display: block; font-size: 0.56rem; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+}
+.np-ms-ok { background: #0b2c1e; border: 1px solid #10b981; color: #6ee7b7; }
+.np-ms-ok .np-ms-bon { color: #d1fae5; }
+.np-ms-passed { background: #0f172a; border: 1px solid #334155; color: #64748b; opacity: 0.52; cursor: default; }
+.np-ms-locked { background: #1e2433; border: 1px dashed #94a3b8; color: #cbd5e1; opacity: 0.78; }
+.np-ms-locked .np-ms-lv { color: #fca5a5; }
+.np-ms-locked .np-ms-bon { color: #94a3b8; }
+
 .np-step-row { font-size: 0; margin-bottom: 7px; }
 .np-step {
   display: inline-block; width: 23.5%; margin-right: 2%;
@@ -525,19 +666,19 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
 <!-- FIXED LEFT-EDGE SMART BAR -->
 <div class="edge-nav">
   <button type="button" class="edge-btn" onclick="window.scrollTo(0,0)">TOP</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('Standard')">S</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('G1')">G1</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('G2')">G2</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('G3')">G3</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('G4')">G4</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('G5')">G5</button>
-  <button type="button" class="edge-btn" onclick="jumpPool('G6')">G6</button>
   <button type="button" class="edge-btn" onclick="jumpPool('G7')">G7</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G6')">G6</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G5')">G5</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G4')">G4</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G3')">G3</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G2')">G2</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('G1')">G1</button>
+  <button type="button" class="edge-btn" onclick="jumpPool('Standard')">S</button>
   <button type="button" class="edge-btn" onclick="jumpPool('Event')">E</button>
   <button type="button" class="edge-btn roi-hot" onclick="openRoiDrawer()">ROI</button>
 </div>
 
-<!-- MODULE BOOT STATUS BANNER (ONLY SHOWN IF MODULES MISSING) -->
+<!-- MODULE BOOT STATUS BANNER (ONLY SHOWN IF EXTERNAL data/ MODULES MISSING) -->
 <div id="mod-boot-banner" class="warn-box" style="display:none; position:fixed; top:8px; left:32px; right:12px; z-index:9998;"></div>
 
 <!-- NON-DISMISSIBLE STARTUP / WELCOME MODAL -->
@@ -603,7 +744,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
 
     <div class="row">
       <div class="col-3">
-        <label>Season / Gen Stage</label>
+        <label>Season / Gen Preset</label>
         <select id="su-season">
           <option value="EARLY">Early (S, G1–G2)</option>
           <option value="MID">Mid (S, G1–G4)</option>
@@ -676,29 +817,28 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('tips-math-modal')">Close &#10005;</button>
     </div>
     <div style="font-size:0.74rem; color:#cbd5e1; line-height:1.5;">
-      <p style="margin-bottom:5px;"><strong>Touch &amp; Hold Commands:</strong></p>
+      <p style="margin-bottom:5px;"><strong>Planner, Sets &amp; Touch Controls:</strong></p>
       <ul style="margin-left:16px; margin-bottom:8px;">
-        <li><strong>Hold Monument Name (1.5s):</strong> Open Building Note (or Admin Stat Editor in Admin Mode).</li>
-        <li><strong>Hold <code>E</code> or <code>U7</code> Badge (0.6s):</strong> Toggle an Event or Unreleased G7 monument ON/OFF in formulas.</li>
-        <li><strong>Hold <code>Cur Lv</code> in Planner (0.5s):</strong> Quick-edit owned level, spare copies &amp; fragments.</li>
-        <li><strong>Hold Tier 1 (<code>$0</code>) in ROI Drawer (0.6s):</strong> Enter a custom USD budget.</li>
+        <li><strong>Planner <code>&minus;</code> / <code>+</code> &amp; Milestone Numpad:</strong> <code>+</code> stays active while upgrades fit inside your stock, remnant chests, and active budget. Tapping <code>Lv</code> opens milestone bonus buttons—tapping a locked higher milestone offers exact pack costs to raise your budget or max that building.</li>
+        <li><strong>Adopt Plan Checklist:</strong> Clicking <strong>Adopt Plan</strong> shows exact store bundles and every chest to open grouped by chest type (<code>G7</code> &rarr; <code>S</code> &amp; Choice <code>III</code>–<code>I</code>) before committing to Status.</li>
+        <li><strong>Joined Sets Merging:</strong> When you own a Set's <strong>Base Piece</strong> plus at least one Sub Piece, both glow gold. Tap <strong>&#10022; Merge</strong> to combine them into the dedicated <strong>Sets</strong> table above <code>G7</code> with Sum Benefits, Set Level (<code>min</code> of all 5 pieces), and per-level Set Bonus included in ROI.</li>
+        <li><strong>Tap <code>Cur Lv</code> in Planner (or Hold Any Name 1.2s):</strong> Open Hybrid Control Modal (Cur/Dest Numpad, Enable/Disable, Discreet Cost &amp; Note).</li>
       </ul>
-      <p style="margin-bottom:4px;"><strong>Stage-Aware Lethality Weights:</strong></p>
-      <ul style="margin-left:16px; margin-bottom:8px;">
-        <li><strong>Damage Dealt (+1%):</strong> Troop <code>10.0</code> = Bowmen <code>3.8</code> + Cavalry <code>3.3</code> + Infantry <code>2.9</code>.</li>
-        <li><strong>Damage Reduction (-1%):</strong> Troop <code>9.0</code> = Infantry <code>3.6</code> + Cavalry <code>3.0</code> + Bowmen <code>2.4</code>.</li>
-        <li><strong>Stage Dilution:</strong> March Capacity &amp; Base Atk/Def/HP% scale down from Early to Endgame while Crit &amp; Elemental scale up.</li>
+      <p style="margin-bottom:4px;"><strong>Budget-Capped Linked Grading Sliders:</strong></p>
+      <ul style="margin-left:16px; margin-bottom:0;">
+        <li><strong>Green Mark = Free Soft Stop</strong> (bag stock only). <strong>Gold Mark = Budget Hard Cap</strong> (stock + active budget). Dragging past the cap opens the decision popup with exact <strong>Buy Next Pack</strong> and <strong>Maximize Category</strong> buttons.</li>
       </ul>
-      <p style="margin-bottom:0;"><strong>Whole-Bundle &amp; Choice Chest I/II/III ROI:</strong> Consumes spare copies, fragments, Choice Chests I (20 frags), II (5 frags / 1:1 Choice I), III (5 frags / 1:1 Choice II or I), and bag pool chests before pricing whole bundles across your 6 editable tiers.</p>
     </div>
   </div>
 </div>
 
-<!-- TOUCH-FRIENDLY NUMPAD MODAL -->
+<!-- SITUATIONAL TOUCH NUMPAD MODAL (WITH V4 PLANNER MILESTONE BONUS BUTTONS) -->
 <div id="numpad-modal" class="modal-bg stacked" onclick="closeNumpad(false)">
-  <div class="modal-box" style="max-width:320px;" onclick="event.stopPropagation()">
-    <div class="sec-title" id="np-title">Enter Value</div>
+  <div class="modal-box" style="max-width:340px;" onclick="event.stopPropagation()">
+    <div class="sec-title" id="np-title" style="margin-bottom:3px;">Enter Value</div>
+    <div id="np-hint" style="font-size:0.64rem; color:#94a3b8; margin-bottom:5px;"></div>
     <div class="numpad-display" id="np-display">0</div>
+    <div id="np-quick-row" class="np-quick-row"></div>
     <div class="np-step-row">
       <button type="button" class="np-step minus" onclick="npAdd(-5)">&minus;5</button>
       <button type="button" class="np-step minus" onclick="npAdd(-1)">&minus;1</button>
@@ -729,6 +869,97 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   </div>
 </div>
 
+<!-- V4 BUDGET LIMIT DECISION MODAL (FOR SLIDERS & PLANNER MILESTONES) -->
+<div id="budget-limit-modal" class="modal-bg stacked" onclick="closeModal('budget-limit-modal')">
+  <div class="modal-box gold" style="max-width:410px;" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span id="blm-title">Budget Limit Reached</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('budget-limit-modal')">&#10005;</button>
+    </div>
+    <div id="blm-msg" class="info-box" style="margin-bottom:8px;"></div>
+    <button type="button" id="blm-btn-opt1" class="btn btn-gold btn-block" style="padding:8px;text-transform:none;" onclick="blmApplyOption(1)"></button>
+    <button type="button" id="blm-btn-opt2" class="btn btn-block" style="padding:8px;text-transform:none;" onclick="blmApplyOption(2)"></button>
+    <div class="d-card" style="margin-top:6px;margin-bottom:6px;">
+      <label>Or Enter Custom Active Budget ($ USD)</label>
+      <div class="row" style="margin-bottom:0;">
+        <div class="col-2" style="width:62%;"><input type="number" id="blm-custom-usd" min="0" step="0.01" value="0"></div>
+        <div class="col-2" style="width:36%;margin-right:0;"><button type="button" class="btn btn-gold btn-sm btn-block" style="min-height:33px;margin:0;" onclick="blmApplyCustomBudget()">Set Budget</button></div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-bottom:0;" onclick="closeModal('budget-limit-modal')">Leave Budget As Is</button>
+  </div>
+</div>
+
+<!-- V4 JOINED SET MERGE MODAL -->
+<div id="set-merge-modal" class="modal-bg stacked" onclick="closeModal('set-merge-modal')">
+  <div class="modal-box gold" style="max-width:400px;" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span id="smm-title">Merge Joined Set</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('set-merge-modal')">&#10005;</button>
+    </div>
+    <input type="hidden" id="smm-set-id">
+    <div id="smm-body" style="margin-bottom:8px;"></div>
+    <button type="button" id="smm-confirm-btn" class="btn btn-gold btn-block" onclick="confirmSetMerge()">&#10022; Merge Selected Pieces Into Set</button>
+    <button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-bottom:0;" onclick="closeModal('set-merge-modal')">Cancel</button>
+  </div>
+</div>
+
+<!-- V4 ADOPT PLAN ACTIONABLE CHECKLIST MODAL -->
+<div id="adopt-plan-modal" class="modal-bg" onclick="closeModal('adopt-plan-modal')">
+  <div class="modal-box gold" style="max-width:470px;" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span>&#10004; Adopt Plan &bull; Chest Opening Checklist</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('adopt-plan-modal')">&#10005;</button>
+    </div>
+    <div id="adopt-plan-body" style="max-height:62vh; overflow-y:auto; margin-bottom:8px;"></div>
+    <button type="button" class="btn btn-gold btn-block" onclick="confirmAdoptPlanApply()">&#10004; Confirm &amp; Apply Upgrades to Status</button>
+    <div class="row" style="margin-bottom:0;">
+      <div class="col-2"><button type="button" class="btn btn-sm btn-block" style="margin-bottom:0;" onclick="copyAdoptChecklist()">&#128203; Copy Checklist</button></div>
+      <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" style="margin-bottom:0;" onclick="closeModal('adopt-plan-modal')">Keep Planning</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- HYBRID MONUMENT EDIT MODAL (NUMPAD + ENABLE/DISABLE + MERGE + DISCREET COST + NOTES) -->
+<div id="hybrid-edit-modal" class="modal-bg" onclick="closeModal('hybrid-edit-modal')">
+  <div class="modal-box gold" style="max-width:420px;" onclick="event.stopPropagation()">
+    <div class="sec-title clearfix">
+      <span id="hyb-title">Monument Controls</span>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('hybrid-edit-modal')">Close &#10005;</button>
+    </div>
+    <input type="hidden" id="hyb-id">
+    <div id="hyb-scale" style="font-size:0.7rem; color:#f0b429; font-weight:700; margin-bottom:7px;"></div>
+    <div class="row">
+      <div class="col-4">
+        <label>Current Lv</label>
+        <button type="button" class="num-btn btn-block" id="hyb-btn-lv" onclick="hybEditField('own','lv')">Lv.0</button>
+      </div>
+      <div class="col-4">
+        <label>Spare Lv.1</label>
+        <button type="button" class="num-btn btn-block" id="hyb-btn-spare" onclick="hybEditField('own','spare')">0</button>
+      </div>
+      <div class="col-4">
+        <label>Fragments</label>
+        <button type="button" class="num-btn btn-block" id="hyb-btn-frags" onclick="hybEditField('own','frags')">0</button>
+      </div>
+      <div class="col-4">
+        <label>Target Lv</label>
+        <button type="button" class="num-btn btn-block" style="border-color:#f0b429;color:#f0b429;" id="hyb-btn-dest" onclick="hybEditField('dest','')">Lv.0</button>
+      </div>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm btn-block" id="hyb-merge-btn" style="display:none;" onclick="hybOpenMerge()">&#10022; Merge Into Set</button>
+    <button type="button" class="btn btn-gold btn-sm btn-block" id="hyb-toggle-en" onclick="hybToggleEnabled()">Enabled</button>
+    <div id="hyb-cost-box" class="info-box" style="font-size:0.7rem; margin-bottom:7px;"></div>
+    <label>Building Note</label>
+    <textarea id="hyb-note-ta" class="notes-ta" style="min-height:74px; margin-bottom:7px;" placeholder="Notes for this monument..."></textarea>
+    <div class="clearfix">
+      <button type="button" class="btn btn-gold btn-sm" onclick="hybSaveNote()">Save Note</button>
+      <button type="button" class="btn btn-sm" id="hyb-admin-btn" style="display:none;" onclick="hybOpenAdmin()">&#9889; Admin Stats</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('hybrid-edit-modal')">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- FLOATING MILESTONE & SCALING OVERLAY MODAL -->
 <div id="ms-overlay-modal" class="modal-bg stacked" onclick="closeModal('ms-overlay-modal')">
   <div class="modal-box" style="max-width:390px;" onclick="event.stopPropagation()">
@@ -737,32 +968,6 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('ms-overlay-modal')">Close &#10005;</button>
     </div>
     <div id="mso-list" style="font-size:0.74rem;"></div>
-  </div>
-</div>
-
-<!-- QUICK EDIT OWNED STATUS MODAL -->
-<div id="quick-edit-modal" class="modal-bg stacked" onclick="closeModal('quick-edit-modal')">
-  <div class="modal-box" style="max-width:350px;" onclick="event.stopPropagation()">
-    <div class="sec-title" id="qem-title">Quick Edit Owned</div>
-    <input type="hidden" id="qem-id">
-    <div class="row">
-      <div class="col-3"><label>Level</label><input type="number" id="qem-lv" min="0" value="0"></div>
-      <div class="col-3"><label>Spare</label><input type="number" id="qem-spare" min="0" value="0"></div>
-      <div class="col-3"><label>Frags</label><input type="number" id="qem-frags" min="0" value="0"></div>
-    </div>
-    <button type="button" class="btn btn-gold btn-sm" onclick="saveQuickEdit()">Save</button>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('quick-edit-modal')">Cancel</button>
-  </div>
-</div>
-
-<!-- BUILDING NOTE MODAL -->
-<div id="note-modal" class="modal-bg stacked" onclick="closeModal('note-modal')">
-  <div class="modal-box gold" style="max-width:390px;" onclick="event.stopPropagation()">
-    <div class="sec-title" id="nm-title">Building Note</div>
-    <input type="hidden" id="nm-id">
-    <textarea id="nm-text" class="notes-ta" style="min-height:100px;margin-bottom:8px;" placeholder="Notes for this monument..."></textarea>
-    <button type="button" class="btn btn-gold btn-sm" onclick="saveNoteModal()">Save Note</button>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('note-modal')">Close</button>
   </div>
 </div>
 
@@ -790,14 +995,13 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       <div class="col-3"><label>Step/Lv</label><input type="number" id="asm-step" step="0.001"></div>
     </div>
     <button type="button" class="btn btn-gold btn-sm" onclick="saveAdminStatModal()">Save Stats</button>
-    <button type="button" class="btn btn-sm" onclick="openNoteFromAdminModal()">Note Instead</button>
     <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('admin-stat-modal')">Cancel</button>
   </div>
 </div>
 
-<!-- GALLERY IMAGE POPUP MODAL -->
-<div id="gal-popup-modal" class="modal-bg stacked" onclick="closeModal('gal-popup-modal')">
-  <div class="modal-box gold" style="max-width:340px; text-align:center;" onclick="event.stopPropagation()">
+<!-- GALLERY IMAGE POPUP MODAL (WITH INLINE CUR/DEST & DISCREET COST) -->
+<div id="gal-popup-modal" class="modal-bg" onclick="closeModal('gal-popup-modal')">
+  <div class="modal-box gold" style="max-width:360px; text-align:center;" onclick="event.stopPropagation()">
     <div class="sec-title clearfix">
       <span id="gpop-title">Monument</span>
       <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeModal('gal-popup-modal')">&#10005;</button>
@@ -821,18 +1025,6 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   </div>
 </div>
 
-<!-- CUSTOM USD BUDGET MODAL -->
-<div id="custom-usd-modal" class="modal-bg stacked" onclick="closeModal('custom-usd-modal')">
-  <div class="modal-box gold" style="max-width:330px;" onclick="event.stopPropagation()">
-    <div class="sec-title">Custom USD Budget (Tier 1)</div>
-    <label>Enter Custom Spend Amount ($ USD)</label>
-    <input type="number" id="custom-usd-in" min="0" step="1" value="100" style="margin-bottom:8px;">
-    <button type="button" class="btn btn-gold btn-sm" onclick="applyCustomUsdModal()">Apply</button>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="resetCustomUsdTier()">Reset $0</button>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('custom-usd-modal')">Cancel</button>
-  </div>
-</div>
-
 <!-- DRAWER BACKDROP & LEFT COMMAND DRAWER -->
 <div id="backdrop" class="backdrop" onclick="closeAllDrawers()"></div>
 <div id="drawer-left" class="drawer-left" onclick="event.stopPropagation()">
@@ -842,13 +1034,13 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   </div>
   <div class="d-subnav">
     <button type="button" class="d-subbtn active" id="dsb-prof" onclick="switchDSub('prof')">Profiles</button>
-    <button type="button" class="d-subbtn" id="dsb-season" onclick="switchDSub('season')">Season/Cost</button>
+    <button type="button" class="d-subbtn" id="dsb-season" onclick="switchDSub('season')">Gens/Cost</button>
     <button type="button" class="d-subbtn" id="dsb-io" onclick="switchDSub('io')">Files/Img</button>
     <button type="button" class="d-subbtn" id="dsb-admin" style="display:none;" onclick="switchDSub('admin')">Admin/Edit</button>
     <button type="button" class="d-subbtn" id="dsb-r2" style="display:none;" onclick="switchDSub('r2')">Cloud/R2</button>
   </div>
 
-  <!-- Sub 1: Profiles, Themes & Master Key -->
+  <!-- Sub 1: Profiles, Themes, Android 5.1 Lite Mode & Master Key -->
   <div id="dsp-prof" class="d-subpanel active">
     <div class="d-card">
       <div class="sec-title">Local Lord Profiles</div>
@@ -865,7 +1057,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       </div>
     </div>
     <div class="d-card">
-      <div class="sec-title">Visual Theme &amp; Ambient FX</div>
+      <div class="sec-title">Theme &amp; Android 5.1 Performance</div>
       <select id="theme-sel" onchange="applyTheme(this.value)" style="margin-bottom:6px;">
         <option value="default">1. Command Hub Navy</option><option value="cyber">2. Cyber-Frontier</option>
         <option value="rose">3. Romance Serenade</option><option value="medieval">4. High Medieval</option>
@@ -873,7 +1065,8 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
         <option value="crimson">7. Royal Crimson</option><option value="frost">8. Frost Citadel</option>
         <option value="solar">9. Solar Gold</option><option value="slate">10. Slate Tactical</option>
       </select>
-      <label class="chk-lbl"><input type="checkbox" id="cfg-ambient-fx" checked onchange="toggleAmbientFx(this.checked)"> Ambient Starlight FX (Low-CPU CSS)</label>
+      <label class="chk-lbl" style="display:block;"><input type="checkbox" id="cfg-lite-mode" onchange="toggleLiteMode(this.checked)"> <strong>Android 5.1 Lite Mode</strong> (Fastest, flat UI)</label>
+      <label class="chk-lbl" style="display:block;"><input type="checkbox" id="cfg-ambient-fx" checked onchange="toggleAmbientFx(this.checked)"> Ambient Starlight FX</label>
     </div>
     <div class="d-card">
       <div class="sec-title">Admin Session Unlock</div>
@@ -883,10 +1076,25 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
     </div>
   </div>
 
-  <!-- Sub 2: Season, Editable 6-Tier Bundles & Choice Chest I/II/III -->
+  <!-- Sub 2: Per-Generation Toggles, Season & 6-Tier Bundle Pricing -->
   <div id="dsp-season" class="d-subpanel">
     <div class="d-card">
-      <div class="sec-title">Season &amp; Pricing Templates</div>
+      <div class="sec-title">Enabled Generations (All Toggleable)</div>
+      <div style="font-size:0.64rem; color:#94a3b8; margin-bottom:5px;">
+        Enable or disable any generation (<code>Std</code>, <code>G1</code>–<code>G7</code>, <code>Event</code>) in Planner, Grading, and ROI:
+      </div>
+      <div id="gen-toggle-grid" class="gen-tgl-grid"></div>
+      <div style="font-size:0.61rem; color:#94a3b8; margin-bottom:3px;">Quick Season Presets:</div>
+      <div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="onSeasonPresetClick('EARLY')">Early</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="onSeasonPresetClick('MID')">Mid</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="onSeasonPresetClick('LATE')">Late</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="onSeasonPresetClick('ENDGAME')">Endgame</button>
+      </div>
+    </div>
+
+    <div class="d-card">
+      <div class="sec-title">Season Weights &amp; Pricing Tiers</div>
       <div class="row">
         <div class="col-2">
           <label>Save Pricing To</label>
@@ -896,12 +1104,12 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
           </select>
         </div>
         <div class="col-2">
-          <label>Game Season</label>
+          <label>Lethality Stage</label>
           <select id="season-sel" onchange="onPricingChange()">
-            <option value="EARLY">Early (S, G1–G2)</option>
-            <option value="MID">Mid (S, G1–G4)</option>
-            <option value="LATE">Late (S, G1–G6)</option>
-            <option value="ENDGAME">Endgame (S, G1–G7)</option>
+            <option value="EARLY">Early</option>
+            <option value="MID">Mid</option>
+            <option value="LATE">Late</option>
+            <option value="ENDGAME">Endgame</option>
           </select>
         </div>
       </div>
@@ -911,8 +1119,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
         <option value="keys">Supply Shop Keys (5 Keys / Chest)</option>
         <option value="direct">Direct Lv.1 Building Cost</option>
       </select>
-      <label class="chk-lbl" style="display:block; margin-bottom:4px;"><input type="checkbox" id="cfg-flex-mode" onchange="onPricingChange()"> Flex Mode (Auto-detect from owned)</label>
-      <label class="chk-lbl" style="display:block; margin-bottom:6px;"><input type="checkbox" id="cfg-all-events" onchange="onPricingChange()"> Override: Enable All Events &amp; Unreleased G7</label>
+      <label class="chk-lbl" style="display:block; margin-bottom:6px;"><input type="checkbox" id="cfg-flex-mode" onchange="onPricingChange()"> Flex Mode (Auto-detect stage from owned)</label>
       <div class="row">
         <div class="col-2"><label>Currency</label><input type="text" id="cfg-curr" value="Diamonds" oninput="onPricingChange()"></div>
         <div class="col-2"><label>USD / Unit</label><input type="number" id="cfg-usd" value="0.01" step="0.001" oninput="onPricingChange()"></div>
@@ -942,10 +1149,6 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   <div id="dsp-io" class="d-subpanel">
     <div class="d-card">
       <div class="sec-title">Easy Backup &amp; Restore</div>
-      <p style="font-size:0.69rem; color:#94a3b8; margin-bottom:6px;">
-        <strong>1. Save a Copy:</strong> Tap below to download your profile, plan, and history log.<br>
-        <strong>2. Move Devices:</strong> Tap <em>Choose File</em> to load a saved backup.
-      </p>
       <div class="row">
         <div class="col-2"><button type="button" class="btn btn-gold btn-sm btn-block" onclick="exportBackup('md')">Save .MD</button></div>
         <div class="col-2"><button type="button" class="btn btn-ghost btn-sm btn-block" onclick="exportBackup('txt')">Save .TXT</button></div>
@@ -954,12 +1157,12 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       <input type="file" accept=".md,.txt,.json" onchange="importBackupFile(this)">
     </div>
     <div class="d-card">
-      <div class="sec-title">Module &amp; Picture Folders</div>
-      <p style="font-size:0.68rem; color:#94a3b8; margin-bottom:5px;">
-        Checks <strong>Local</strong> first with zero lag, then <strong>GitHub</strong>, then <strong>Cloudflare R2</strong>.
+      <div class="sec-title">Image &amp; Module Directories</div>
+      <p style="font-size:0.67rem; color:#94a3b8; margin-bottom:5px;">
+        Auto-resolves <code>./</code>, <code>../</code>, and <code>guides/</code> local folders first with zero lag, then GitHub, then Cloudflare R2.
       </p>
       <label class="chk-lbl" style="display:block; margin-bottom:5px;"><input type="checkbox" id="cfg-offline-img" onchange="onImgDirChange()"> Offline Tablet Mode (Skip online fallbacks)</label>
-      <label>1. Local Subdirectory</label><input type="text" id="img-dir-loc" value="skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:4px;">
+      <label>1. Local Image Folder</label><input type="text" id="img-dir-loc" value="skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:4px;">
       <label>2. GitHub Fallback</label><input type="text" id="img-dir-gh" value="https://thebr0kenst4r.github.io/KoA/guides/skyloft_img/" oninput="onImgDirChange()" style="margin-bottom:4px;">
       <label>3. Cloudflare R2 Fallback</label><input type="text" id="img-dir-r2" value="https://pub-7a666dbca43a4a6dbeb9088fe60c3977.r2.dev/skyloft_img/" oninput="onImgDirChange()">
     </div>
@@ -984,8 +1187,8 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       </div>
       <div class="row">
         <div class="col-2"><label>Name</label><input type="text" id="adm-name"></div>
-        <div class="col-2"><label>Availability Flag</label>
-          <select id="adm-flag"><option value="0">0 = Standard Pool</option><option value="2">2 = Unreleased G7 (U7)</option><option value="1">1 = Event (E)</option></select>
+        <div class="col-2"><label>Pool Type</label>
+          <select id="adm-flag"><option value="0">0 = Standard Pool</option><option value="1">1 = Event</option></select>
         </div>
       </div>
       <div class="row">
@@ -1014,7 +1217,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
     </div>
   </div>
 
-  <!-- Sub 5: Cloud/R2 Sync (Profile & Global Admin Push) -->
+  <!-- Sub 5: Cloud/R2 Sync -->
   <div id="dsp-r2" class="d-subpanel">
     <div class="d-card">
       <div class="sec-title">Cloudflare R2 Sync</div>
@@ -1032,50 +1235,74 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   </div>
 </div>
 
-<!-- RIGHT SLIDE-OUT SPEEDOMETER ROI DRAWER -->
+<!-- RIGHT SLIDE-OUT FULL ROI CALCULATOR & SPEEDOMETER DRAWER -->
 <div id="drawer-right" class="drawer-right" onclick="event.stopPropagation()">
   <div class="clearfix" style="border-bottom:1px solid #153258; padding-bottom:6px; margin-bottom:7px;">
-    <strong style="color:#38bdf8; font-size:0.84rem; text-transform:uppercase;">&#9889; ROI Speedometer</strong>
+    <strong style="color:#f0b429; font-size:0.84rem; text-transform:uppercase;">&#9889; ROI Calculator &amp; Speedometer</strong>
     <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" onclick="closeAllDrawers()">Close &#10005;</button>
   </div>
   <div class="gauge-box">
-    <svg width="210" height="106" viewBox="0 0 210 106">
-      <path d="M 18 96 A 87 87 0 0 1 192 96" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
-      <path id="roi-arc" d="M 18 96 A 87 87 0 0 1 192 96" fill="none" stroke="#f0b429" stroke-width="13" stroke-linecap="round" stroke-dasharray="274" stroke-dashoffset="274"/>
-      <text id="roi-pct-txt" x="105" y="76" text-anchor="middle" fill="#f0b429" font-size="22" font-weight="bold" font-family="monospace">0.0%</text>
-      <text x="105" y="95" text-anchor="middle" fill="#94a3b8" font-size="9">STAGE EFFICIENCY</text>
+    <svg width="210" height="104" viewBox="0 0 210 104">
+      <path d="M 18 94 A 87 87 0 0 1 192 94" fill="none" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+      <path id="roi-arc" d="M 18 94 A 87 87 0 0 1 192 94" fill="none" stroke="#f0b429" stroke-width="13" stroke-linecap="round" stroke-dasharray="274" stroke-dashoffset="274"/>
+      <text id="roi-pct-txt" x="105" y="74" text-anchor="middle" fill="#f0b429" font-size="22" font-weight="bold" font-family="monospace">0.0%</text>
+      <text x="105" y="93" text-anchor="middle" fill="#94a3b8" font-size="9">STAGE EFFICIENCY</text>
     </svg>
     <div id="roi-sub-txt" style="font-size:0.7rem; color:#cbd5e1;"></div>
   </div>
-  <div class="row">
-    <div class="col-2">
-      <label>Optimization Goal</label>
-      <select id="roi-goal-sel" onchange="renderRoiDrawer()">
-        <option value="pvp_lethality">PvP Lethality</option>
-        <option value="pvp_survival">PvP Survival</option>
-        <option value="pvp_balanced">Balanced PvP</option>
-        <option value="Troop Damage">Troop Damage</option>
-        <option value="Troop Damage Received">Damage Received</option>
-        <option value="March Capacity">March Capacity</option>
-        <option value="Crit">Critical Hit</option>
-      </select>
+
+  <div class="d-card">
+    <div class="row">
+      <div class="col-2">
+        <label>Optimization Goal</label>
+        <select id="roi-goal-sel" onchange="renderRoiDrawer()">
+          <option value="pvp_lethality">PvP Lethality</option>
+          <option value="pvp_survival">PvP Survival</option>
+          <option value="pvp_balanced">Balanced PvP</option>
+          <option value="Troop Damage">Troop Damage</option>
+          <option value="Troop Damage Received">Damage Received</option>
+          <option value="March Capacity">March Capacity</option>
+          <option value="Crit">Critical Hit</option>
+        </select>
+      </div>
+      <div class="col-2">
+        <label>Pool Scope</label>
+        <select id="roi-scope-sel" onchange="renderRoiDrawer()">
+          <option value="ALL">All Enabled Gens</option>
+          <option value="STD_G4">Std &amp; G1–G4</option>
+          <option value="G5_G7">G5–G7 Only</option>
+          <option value="Standard">Standard Only</option>
+        </select>
+      </div>
     </div>
-    <div class="col-2">
-      <label>Pool Scope</label>
-      <select id="roi-scope-sel" onchange="renderRoiDrawer()">
-        <option value="ALL">All Allowed Pools</option>
-        <option value="STD_G4">Std &amp; G1–G4</option>
-        <option value="G5_G7">G5–G7 Only</option>
-      </select>
+    <label class="chk-lbl" style="display:block; margin-bottom:5px;">
+      <input type="checkbox" id="roi-use-inv" checked onchange="renderRoiDrawer()"> Use My Bag Stock (Copies, Frags, Choice I/II/III &amp; Pool Chests)
+    </label>
+    <div class="row" style="margin-bottom:5px;">
+      <div class="col-2">
+        <label>Custom Budget</label>
+        <input type="number" id="roi-custom-budget" min="0" value="25" placeholder="e.g., 25">
+      </div>
+      <div class="col-2">
+        <label>Budget Unit</label>
+        <select id="roi-budget-unit">
+          <option value="usd">USD ($)</option>
+          <option value="curr">Currency / Keys</option>
+        </select>
+      </div>
     </div>
+    <button type="button" class="btn btn-gold btn-sm btn-block" style="margin-bottom:0;" onclick="runCustomRoiFromDrawer()">&#9889; Calculate Custom ROI Plan</button>
   </div>
-  <div style="font-size:0.67rem; color:#94a3b8; margin-bottom:6px;">
-    Tap a tier to load into Planner. <strong>Hold Tier 1 ($0)</strong> for custom USD:
+
+  <div id="roi-detail-box" class="d-card" style="display:none; border-color:#38bdf8;"></div>
+
+  <div style="font-size:0.66rem; color:#94a3b8; margin-bottom:5px;">
+    Quick Tier Comparison (Tap any tier to inspect &amp; load; <strong>Hold Tier 1</strong> for Numpad):
   </div>
   <div id="roi-tiers-box"></div>
 </div>
 
-<!-- RIGHT SLIDE-OUT SECRET "THE BROKEN STAR" SECURE MUSIC DRAWER -->
+<!-- RIGHT SLIDE-OUT BROKEN STAR MUSIC DRAWER (WITH OFFLINE LOCAL-DISK PLAYLIST) -->
 <div id="drawer-music" class="drawer-music" onclick="event.stopPropagation()">
   <div class="clearfix" style="border-bottom:1px solid #3b1332; padding-bottom:6px; margin-bottom:8px;">
     <strong style="color:#00f0ff; font-size:0.82rem; text-transform:uppercase;">&#10022; The Broken Star // Sonic Lab</strong>
@@ -1085,17 +1312,28 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
     <div style="font-size:0.62rem; color:#ff2a85; font-weight:800; text-transform:uppercase;" id="bs-mode-badge">SECURE WORKER STREAM</div>
     <div style="font-size:0.86rem; font-weight:800; color:#fff; margin:2px 0;" id="bs-now-title">01. Quasar Heart (Radio Mix)</div>
     <div style="font-size:0.66rem; color:#94a3b8; margin-bottom:7px;" id="bs-now-album">Cosmic Anomalies // 138 BPM</div>
-    <div style="text-align:center; margin-bottom:7px;">
+    <div style="text-align:center; margin-bottom:6px;">
       <button type="button" class="btn btn-ghost btn-sm" onclick="bsPrev()">|&#9664;</button>
       <button type="button" class="btn btn-gold btn-sm" id="bs-play-btn" style="min-width:68px;" onclick="bsTogglePlay()">&#9654; Play</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="bsNext()">&#9654;|</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="bsNext(false)">&#9654;|</button>
+    </div>
+    <div style="text-align:center; margin-bottom:6px;">
+      <button type="button" class="btn btn-gold btn-sm" id="bs-repeat-btn" onclick="bsCycleRepeat()">Rep: ALL</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="bs-shuffle-btn" onclick="bsToggleShuffle()">Shuf: OFF</button>
     </div>
     <div class="row" style="margin-bottom:2px;">
       <div class="col-2" style="width:24%; font-size:0.64rem; color:#00f0ff; padding-top:4px;" id="bs-time-lbl">0:00</div>
       <div class="col-2" style="width:74%; margin-right:0;"><input type="range" id="bs-vol" min="0" max="1" step="0.05" value="0.7" oninput="bsSetVol(this.value)"></div>
     </div>
   </div>
-  <div style="font-size:0.64rem; color:#94a3b8; margin-bottom:5px;">One-time token stream via <code>mz-site-audio</code> (auto-falls back to offline synth):</div>
+
+  <div class="d-card" style="border-color:#06b6d4; background:#081220;">
+    <div style="font-size:0.65rem; color:#22d3ee; font-weight:800; margin-bottom:4px;">OFFLINE LOCAL DISK PLAYLIST</div>
+    <label for="bs-local-files">Select / Add Audio Files From Device (.mp3, .ogg, .wav, .m4a)</label>
+    <input type="file" id="bs-local-files" accept="audio/*" multiple onchange="bsAddLocalFiles(this.files)" style="margin-bottom:5px;">
+    <button type="button" class="btn btn-danger btn-sm" id="bs-clear-local-btn" style="display:none;margin:0;" onclick="bsClearLocalTracks()">Clear Local Tracks</button>
+  </div>
+
   <div id="bs-track-list"></div>
   <button type="button" class="btn btn-danger btn-sm btn-block" style="margin-top:6px;" onclick="hideMusicSecret()">Hide Music Handle</button>
 </div>
@@ -1111,6 +1349,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
         <span class="pill pill-mode" id="hdr-mode">Lord</span>
       </div>
       <div class="top-right">
+        <button type="button" class="btn btn-roi btn-sm" style="margin-bottom:0;" onclick="openRoiDrawer()">&#9889; ROI</button>
         <button type="button" class="btn btn-gold btn-sm" style="margin-bottom:0;margin-right:0;" onclick="saveAllNow()">&#128190; Save</button>
       </div>
     </div>
@@ -1132,11 +1371,12 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
         <span>Owned Status &amp; Bag Chests</span>
         <div style="float:right;">
           <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;" id="btn-toggle-chests" onclick="toggleChestTray()">Chests &#9650;</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;" id="btn-toggle-flt-st" onclick="toggleFilterTray('st')">Filters &#9650;</button>
           <button type="button" class="btn btn-danger btn-sm" style="margin-bottom:0;margin-right:0;" onclick="promptClearStatus()">Reset</button>
         </div>
       </div>
       <div id="clear-confirm-bar" class="warn-box" style="display:none;">
-        Reset all monument levels, copies, fragments, targets, and chests to 0?
+        Reset all monument levels, copies, fragments, targets, merged sets, and chests to 0?
         <button type="button" class="btn btn-danger btn-sm" onclick="confirmClearStatus()">Yes, Reset</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('clear-confirm-bar').style.display='none'">Cancel</button>
       </div>
@@ -1167,15 +1407,16 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       </div>
     </div>
 
-    <div class="panel">
+    <div id="st-filter-tray" class="panel">
       <div class="row">
         <div class="col-2"><label>Search Name or Ability</label><input type="text" id="st-search" placeholder="March, Crit, Damage..." oninput="renderStatus()"></div>
         <div class="col-2"><label>Sort By</label>
           <select id="st-sort" onchange="renderStatus()">
-            <option value="gen">Pool / Generation</option>
+            <option value="gen">Pool / Generation (G7 &rarr; S)</option>
             <option value="rarity">Tier (G &rarr; B)</option>
             <option value="pct">% Complete</option>
             <option value="leth">Lethality</option>
+            <option value="pieces">Pieces Available</option>
             <option value="name">Name (A &rarr; Z)</option>
           </select>
         </div>
@@ -1183,10 +1424,15 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       <div id="st-pool-chips" class="chip-row"></div>
       <div id="st-rar-chips" class="chip-row"></div>
       <div>
-        <label class="chk-lbl" style="margin-right:10px;"><input type="checkbox" id="st-only-owned" onchange="renderStatus()"> Owned Only</label>
+        <label class="chk-lbl"><input type="checkbox" id="st-only-owned" onchange="renderStatus()"> Owned Only</label>
+        <label class="chk-lbl"><input type="checkbox" id="st-only-unowned" onchange="renderStatus()"> Unowned Only</label>
         <label class="chk-lbl"><input type="checkbox" id="st-hide-maxed" onchange="renderStatus()"> Hide Maxed</label>
+        <label class="chk-lbl"><input type="checkbox" id="st-hide-disabled" onchange="renderStatus()"> Hide Disabled</label>
       </div>
     </div>
+
+    <!-- V4 JOINED SETS TABLE (RENDERED ABOVE G7 WHEN SETS ARE MERGED) -->
+    <div id="st-sets-box"></div>
 
     <div id="st-landscape-wrap" class="table-wrap">
       <table class="gtable">
@@ -1201,44 +1447,63 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   <div id="tab-planner" class="tab-panel">
     <div class="panel">
       <div class="sec-title clearfix">
-        <span>Upgrade Planner (Saved with Profile)</span>
+        <span>Upgrade Planner</span>
         <div style="float:right;">
-          <button type="button" class="btn btn-gold btn-sm" style="margin-bottom:0;" onclick="applyPlannerToOwned()">Apply Upgrades</button>
-          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;margin-right:0;" onclick="resetPlannerTargets()">Reset Targets</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;border-color:#34d399;color:#6ee7b7;" onclick="openNumpad('plan_budget','pl',99999)">Budget: <span id="pl-budget-btn">$0.00</span></button>
+          <button type="button" class="btn btn-roi btn-sm" style="margin-bottom:0;" onclick="openRoiDrawer()">&#9889; ROI</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;" id="btn-toggle-flt-pl" onclick="toggleFilterTray('pl')">Filters &#9650;</button>
+          <button type="button" class="btn btn-gold btn-sm" style="margin-bottom:0;" onclick="openAdoptPlanModal()">Adopt Plan</button>
+          <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0;margin-right:0;" onclick="resetPlannerTargets()">Reset</button>
         </div>
       </div>
       <div class="kpi-row" id="pl-kpis"></div>
       <div class="info-box" id="pl-breakdown" style="margin-bottom:6px;"></div>
-      <div class="row">
-        <div class="col-2"><label>Search Planner</label><input type="text" id="pl-search" placeholder="Monument or stat..." oninput="renderPlanner()"></div>
-        <div class="col-2"><label>Sort Planner</label>
-          <select id="pl-sort" onchange="renderPlanner()">
-            <option value="gen">Pool / Generation</option>
-            <option value="roi">Best ROI</option>
-            <option value="leth">Highest Lethality</option>
-            <option value="cost">Highest Cost</option>
-          </select>
+
+      <div id="pl-filter-tray">
+        <div class="row">
+          <div class="col-2"><label>Search Planner</label><input type="text" id="pl-search" placeholder="Monument or stat..." oninput="renderPlanner()"></div>
+          <div class="col-2"><label>Sort Planner</label>
+            <select id="pl-sort" onchange="renderPlanner()">
+              <option value="gen">Pool / Generation (G7 &rarr; S)</option>
+              <option value="roi">Best ROI</option>
+              <option value="leth">Highest Lethality</option>
+              <option value="cost">Highest Cost</option>
+              <option value="pct">% Complete</option>
+              <option value="name">Name (A &rarr; Z)</option>
+            </select>
+          </div>
+        </div>
+        <div id="pl-pool-chips" class="chip-row"></div>
+        <div id="pl-rar-chips" class="chip-row"></div>
+        <div>
+          <label class="chk-lbl"><input type="checkbox" id="pl-only-planned" onchange="renderPlanner()"> Planned Only</label>
+          <label class="chk-lbl"><input type="checkbox" id="pl-hide-maxed" onchange="renderPlanner()"> Hide Maxed</label>
+          <label class="chk-lbl"><input type="checkbox" id="pl-hide-disabled" onchange="renderPlanner()"> Hide Disabled</label>
         </div>
       </div>
-      <div id="pl-pool-chips" class="chip-row"></div>
-      <div id="pl-rar-chips" class="chip-row" style="margin-bottom:0;"></div>
     </div>
+
+    <!-- V4 JOINED SETS TABLE IN PLANNER (ABOVE G7) -->
+    <div id="pl-sets-box"></div>
 
     <div id="pl-landscape-wrap" class="table-wrap">
       <table class="gtable">
-        <thead><tr><th>Art</th><th>Monument</th><th>Pool</th><th>Tier</th><th>Cur (Hold)</th><th>Dest</th><th class="num">Net Frags</th><th class="num">Chests</th><th class="num">Cost</th><th class="num">Leth</th><th>Net Gain</th></tr></thead>
+        <thead><tr><th>Art</th><th>Monument &amp; Sources</th><th>Pool</th><th>Tier</th><th>Cur (Edit)</th><th>Dest (&minus;/+)</th><th class="num">Net Frags</th><th class="num">Chests</th><th class="num">Cost</th><th class="num">Leth</th><th>Net Gain</th></tr></thead>
         <tbody id="pl-tbody"></tbody>
       </table>
     </div>
     <div id="pl-portrait-list"></div>
   </div>
 
-  <!-- TAB 3: GRADING, INTERACTIVE SLIDERS & MULTI-METRIC PROGRESS GRAPH -->
+  <!-- TAB 3: GRADING, BUDGET-CAPPED LINKED MULTI-BAR SLIDERS & PROGRESS GRAPH -->
   <div id="tab-grading" class="tab-panel">
     <div class="panel">
       <div class="sec-title clearfix">
-        <span>Stage Grading &amp; Interactive Stat-Bar Planner</span>
-        <button type="button" class="btn btn-sm" style="float:right;margin:0;" onclick="toggleInteractiveSliders()" id="btn-toggle-sliders">Enable Interactive Sliders</button>
+        <span>Stage Grading &amp; Linked Stat-Bar Planner</span>
+        <div style="float:right;">
+          <button type="button" class="btn btn-ghost btn-sm" style="margin:0 4px 0 0;border-color:#34d399;color:#6ee7b7;" onclick="openNumpad('plan_budget','gr',99999)">Budget: <span id="gr-budget-btn">$0.00</span></button>
+          <button type="button" class="btn btn-sm" style="margin:0;" onclick="toggleInteractiveSliders()" id="btn-toggle-sliders">Enable Interactive Sliders</button>
+        </div>
       </div>
       <div class="row">
         <div class="col-2">
@@ -1285,21 +1550,31 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
   <!-- TAB 4: MONUMENT GALLERY -->
   <div id="tab-gallery" class="tab-panel">
     <div class="panel">
-      <div class="sec-title">Monument Gallery</div>
+      <div class="sec-title clearfix">
+        <span>Monument Gallery</span>
+        <button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0;" id="btn-toggle-flt-gal" onclick="toggleFilterTray('gal')">Filters &#9650;</button>
+      </div>
       <div id="gal-showcase" class="gal-showcase"></div>
-      <div class="row">
-        <div class="col-2"><label>Search Gallery</label><input type="text" id="gal-search" placeholder="Name or stat..." oninput="renderGallery()"></div>
-        <div class="col-2"><label>Sort</label>
-          <select id="gal-sort" onchange="renderGallery()">
-            <option value="gen">Pool / Generation</option>
-            <option value="leth">Highest Lethality</option>
-            <option value="roi">Best ROI</option>
-            <option value="name">Name (A &rarr; Z)</option>
-          </select>
+      <div id="gal-filter-tray">
+        <div class="row">
+          <div class="col-2"><label>Search Gallery</label><input type="text" id="gal-search" placeholder="Name or stat..." oninput="renderGallery()"></div>
+          <div class="col-2"><label>Sort</label>
+            <select id="gal-sort" onchange="renderGallery()">
+              <option value="gen">Pool / Generation</option>
+              <option value="leth">Highest Lethality</option>
+              <option value="roi">Best ROI</option>
+              <option value="owned">Highest Owned Lv</option>
+              <option value="name">Name (A &rarr; Z)</option>
+            </select>
+          </div>
+        </div>
+        <div id="gal-pool-chips" class="chip-row"></div>
+        <div id="gal-rar-chips" class="chip-row"></div>
+        <div>
+          <label class="chk-lbl"><input type="checkbox" id="gal-only-owned" onchange="renderGallery()"> Owned Only</label>
+          <label class="chk-lbl"><input type="checkbox" id="gal-hide-maxed" onchange="renderGallery()"> Hide Maxed</label>
         </div>
       </div>
-      <div id="gal-pool-chips" class="chip-row"></div>
-      <div id="gal-rar-chips" class="chip-row" style="margin-bottom:0;"></div>
     </div>
     <div id="gal-grid" class="gal-grid"></div>
   </div>
@@ -1311,7 +1586,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
       <textarea id="gen-notes-ta" class="notes-ta" placeholder="Rally notes, chest rotation targets, priorities..." oninput="onGenNotesInput()"></textarea>
     </div>
     <div class="panel">
-      <div class="sec-title">Per-Building Notes (Or Hold Any Name 1.5s)</div>
+      <div class="sec-title">Per-Building Notes (Or Hold Any Name 1.2s)</div>
       <div class="row">
         <div class="col-2"><label>Select Monument</label><select id="notes-bldg-sel" onchange="loadTabBldgNote()"></select></div>
         <div class="col-2" style="padding-top:15px;"><button type="button" class="btn btn-gold btn-sm" onclick="saveTabBldgNote()">Save Building Note</button></div>
@@ -1337,7 +1612,7 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
         <p style="margin-bottom:6px;">Buildings and building fragments are obtained through various events, rewards, and other in-game opportunities. Every 100 matching fragments can be synthesized into one Level 1 building. Upgrading buildings increases their Aesthetic Value and associated combat statistics, while certain level milestones unlock additional advanced stats. Building upgrades can also generate Golden Essence, which is used to increase the blessing level of the Eternal Golden Tree.</p>
         <p style="margin-bottom:8px;">Some buildings are part of combination sets. These sets provide additional combat bonuses and contain individual components that must be upgraded manually, as they are not included in the Garden's Auto Upgrade function.</p>
         <div class="info-box"><strong>Why the Calculator Changes Everything</strong></div>
-        <p style="margin-bottom:6px;">With <strong>over 100 monuments</strong>, multiple generations of buildings, different rarities, fragments, choice chests, upgrade requirements, and combination set bonuses, determining the best path forward can quickly become overwhelming.</p>
+        <p style="margin-bottom:6px;">With <strong>over 110 monuments</strong>, multiple generations of buildings, different rarities, fragments, choice chests, upgrade requirements, and combination set bonuses, determining the best path forward can quickly become overwhelming.</p>
         <p style="margin-bottom:6px;">The <strong>Skyloft Garden Upgrade Calculator &amp; PvP Optimizer (Skyloft Garden &amp; PvP Guide)</strong> brings together your existing buildings, current levels, spare copies, fragments, unopened choice chests, available upgrade paths, and budget considerations so you can evaluate your Garden as an interconnected system.</p>
         <p style="color:#f0b429; font-weight:700;">Build with purpose. Upgrade with intention. Make every fragment count.</p>
       </div>
@@ -1374,13 +1649,21 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
             <tbody id="milestone-jump-tbody"></tbody>
           </table>
         </div>
-        <div style="font-size:0.72rem; color:#f0b429; font-weight:800; margin-bottom:4px;">3. Joined Combination Sets</div>
+        <div style="font-size:0.72rem; color:#f0b429; font-weight:800; margin-bottom:4px;">3. Joined Combination Sets (Active Set Lv = Lowest Equipped Piece)</div>
         <div class="table-wrap" style="margin-bottom:0;">
           <table class="gtable">
-            <thead><tr><th>Set Name</th><th>5 Components</th><th>Set Bonus</th></tr></thead>
+            <thead><tr><th>Set Name</th><th>Base Piece + 4 Sub Pieces</th><th>Set Bonus (Lv.1 + Step/Lv)</th></tr></thead>
             <tbody>
-              <tr><td><strong>Romance Serenade Box Set</strong></td><td>Romance Serenade Box, Sweet Dreamer, Melody of Love, Loveheart Kitty, Love Key</td><td><span class="stat-chip">Draconic Bond +2.3%</span></td></tr>
-              <tr><td><strong>Shipwreck Expedition</strong></td><td>Shipwreck Park, Pirate Octopus, Rubber Ducky Splash, Relaxed Capybara, Summer Beach Chair</td><td><span class="stat-chip">Troop Crit DMG +0.9%</span></td></tr>
+              <tr>
+                <td><strong>Romance Serenade Box Set</strong></td>
+                <td><strong>Base:</strong> Romance Serenade Box &bull; <strong>Subs:</strong> Sweet Dreamer, Melody of Love, Loveheart Kitty, Love Key</td>
+                <td><span class="stat-chip">Draconic Stone Basic Stats &amp; Bond +2.3% (+0.743%/Lv)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Shipwreck Expedition</strong></td>
+                <td><strong>Base:</strong> Shipwreck Park &bull; <strong>Subs:</strong> Pirate Octopus, Rubber Ducky Splash, Relaxed Capybara, Summer Beach Chair</td>
+                <td><span class="stat-chip">Troop Critical Hit Damage +0.9% (+0.35%/Lv)</span></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -1392,43 +1675,61 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
           <span class="bs-secret-trigger" title="Hold 1.2s for Sonic Lab"
             onmousedown="startHold(toggleBrokenStarSecret,1200)" onmouseup="cancelHold()" onmouseleave="cancelHold()"
             ontouchstart="startHold(toggleBrokenStarSecret,1200)" ontouchend="cancelHold()">The Broken Star</span>
-          (K16103.The Winged Cradler.AMod &bull; FFS R4 Master Tactician and Engineer &bull; Discord: <code>the_broken_star</code>)<br><br>
+          (K16103.The Winged Cradler.Amod &bull; Discord: <code>the_broken_star</code>)<br><br>
           <strong>Foreword / About Skyloft Garden:</strong> K5216.The Realm Moulder.Amod
         </div>
       </div>
     </div>
   </div>
 
-  <footer>Skyloft Garden &amp; PvP Guide &bull; K16103.The Winged Cradler.AMod &amp; K5216.The Realm Moulder.Amod</footer>
+  <footer>The Broken Star - The Winged Cradler.Amod</footer>
 </div>
 <div id="toast" class="toast"></div>
 
 <!-- ==========================================================================
-     MINIMAL INLINE FALLBACK DATA (AUTOMATICALLY SUPERSEDED BY data/skyloft_data.js)
-     To make a single standalone HTML file later, paste data/skyloft_data.js between
-     the START/END markers below (and optionally skyloft_engine.js & skyloft_ui.js).
+     MODULAR INLINE FALLBACK SLOTS (AUTOMATICALLY SUPERSEDED BY data/*.js)
+     To assemble a single standalone HTML file later by hand, paste:
+     1) data/skyloft_data.js   between START/END_INLINE_DATA_FALLBACK
+     2) data/skyloft_engine.js between START/END_INLINE_ENGINE_SLOT
+     3) data/skyloft_ui.js     between START/END_INLINE_UI_SLOT
      ========================================================================== -->
 <script>
 /* === START_INLINE_DATA_FALLBACK === */
 window.__SKYLOFT_INLINE_DATA_FALLBACK = {
-  version: "inline-minimal-fallback",
+  version: "inline-minimal-fallback-v4",
   source: "inline_html_fallback",
+  DEFAULT_GEN_ENABLED: { Standard: true, G1: true, G2: true, G3: true, G4: true, G5: true, G6: true, G7: true, Event: false },
   RAW_BUILDINGS: [
+    ["romance_serenade_box","Romance Serenade Box","Standard","Gold",50,"Troop Damage",3.0,0.98,[],"std_g_romance_serenade_box.jpg",0],
+    ["sweet_dreamer","Sweet Dreamer","Standard","Gold",50,"Troop Damage Received",-3.0,-0.975,[],"std_g_sweet_dreamer.jpg",0],
     ["fortune_koi_paradise","Fortune Koi Paradise","Standard","Gold",30,"Troop Damage",2.0,0.655,[[5,"Cavalry Critical Hit Damage Reduction",1.4],[10,"Troop Critical Hit Damage Reduction",1.4],[15,"Infantry Critical Hit Damage Reduction",2.1],[20,"Bowmen Damage Received",-3.5],[25,"March Capacity",20000]],"std_g_fortune_koi_paradise.jpg",0],
     ["crystal_citadel","Crystal Citadel","G1","Gold",50,"Troop Damage Received",-1.4,-0.45,[[15,"Bowmen Defense",400.0],[25,"Bowmen Damage",3.0],[35,"Additional Dark Element Attack",50],[40,"Troop Damage",10.0]],"g1_g_crystal_citadel.jpg",0],
     ["cupids_sweet_covenant","Cupid's Sweet Covenant","G5","Purple",30,"Troop Damage",1.5,0.50,[[5,"Bowmen Damage Received",-0.6],[10,"Cavalry Damage Received",-0.6],[15,"Troop Damage Received",-0.6],[20,"Bowmen Critical Hit Damage",0.6],[25,"Bowmen Critical Hit Damage Reduction",0.4]],"g5_p_cupids_sweet_covenant.jpg",0],
     ["dawnlight_altar","Dawnlight Altar","G7","Blue",30,"Troop Health",196.9,65.63,[[5,"Bowmen Damage Received",-0.4],[10,"Cavalry Damage Received",-0.4],[15,"Troop Damage",0.4],[20,"Troop Damage Received",-0.4],[25,"Infantry Damage",0.4]],"g7_b_dawnlight_altar.jpg",0],
-    ["everfrost_dragonrealm","Everfrost Dragonrealm","G7","Gold",30,"Troop Damage Received",-2.0,-0.65,[[5,"Infantry Damage Received",-2.8],[10,"Bowmen Damage Received",-1.4],[15,"Cavalry Damage Received",-1.4],[20,"Infantry Damage",2.8],[25,"Troop Critical Hit Damage Reduction",1.0]],"g7_g_everfrost_dragonrealm.jpg",2],
-    ["gemini_zodiac","Gemini","Event","Gold",30,"Troop Damage",2.0,0.65,[[5,"Cavalry Critical Hit Damage Reduction",1.4],[10,"Troop Critical Hit Damage Reduction",1.4],[15,"Infantry Critical Hit Damage Reduction",2.1],[20,"Bowmen Damage Received",-3.5],[25,"March Capacity",20000]],"evt_g_gemini.jpg",1]
+    ["everfrost_dragonrealm","Everfrost Dragonrealm","Event","Gold",30,"Troop Damage Received",-2.0,-0.65,[[5,"Infantry Damage Received",-2.8],[10,"Bowmen Damage Received",-1.4],[15,"Cavalry Damage Received",-1.4],[20,"Infantry Damage",2.8],[25,"Troop Critical Hit Damage Reduction",1.0]],"g7_g_everfrost_dragonrealm.jpg",1]
   ],
   REWARD_POOLS: {
-    I_Gold: ["fortune_koi_paradise","crystal_citadel"], II_Gold: [], III_Gold: [],
+    I_Gold: ["fortune_koi_paradise","crystal_citadel","romance_serenade_box","sweet_dreamer"], II_Gold: [], III_Gold: [],
     I_Purple: [], II_Purple: ["cupids_sweet_covenant"], III_Purple: ["cupids_sweet_covenant"],
     I_Blue: [], II_Blue: [], III_Blue: []
   },
   JOINED_SETS: [
-    { name: "Romance Serenade Box Set", ids: ["romance_serenade_box","sweet_dreamer","melody_of_love","loveheart_kitty","love_key"], bonusLeth: 12.0, label: "Draconic Bond +2.3%" },
-    { name: "Shipwreck Expedition", ids: ["shipwreck_park","pirate_octopus","rubber_ducky_splash","relaxed_capybara","summer_beach_chair"], bonusLeth: 8.5, label: "Troop Crit DMG +0.9%" }
+    {
+      id: "set_romance_serenade", name: "Romance Serenade Box Set",
+      baseId: "romance_serenade_box",
+      subIds: ["sweet_dreamer","melody_of_love","loveheart_kitty","love_key"],
+      ids: ["romance_serenade_box","sweet_dreamer","melody_of_love","loveheart_kitty","love_key"],
+      setStat: "Draconic Stone Basic Stats & Bond", setLv1: 2.3, setStep: 0.743, lethPerPct: 4.5, bonusLeth: 12.0,
+      label: "Draconic Stone Basic Stats & Bond"
+    },
+    {
+      id: "set_shipwreck_expedition", name: "Shipwreck Expedition",
+      baseId: "shipwreck_park",
+      subIds: ["pirate_octopus","rubber_ducky_splash","relaxed_capybara","summer_beach_chair"],
+      ids: ["shipwreck_park","pirate_octopus","rubber_ducky_splash","relaxed_capybara","summer_beach_chair"],
+      setStat: "Troop Critical Hit Damage", setLv1: 0.9, setStep: 0.35, lethPerPct: 3.8, bonusLeth: 8.5,
+      label: "Troop Critical Hit Damage"
+    }
   ],
   STAGE_W: {
     EARLY:   { cc: 2.5, cr: 2.2, cd: 1.5, cdr: 1.4, march: 2.5, base: 0.15,  elem: 0.10 },
@@ -1439,24 +1740,25 @@ window.__SKYLOFT_INLINE_DATA_FALLBACK = {
   ABILITY_OPTIONS: [
     "Troop Damage", "Troop Damage Received", "Infantry Damage", "Cavalry Damage", "Bowmen Damage",
     "Infantry Damage Received", "Cavalry Damage Received", "Bowmen Damage Received",
-    "Troop Attack", "Troop Defense", "Troop Health", "March Capacity", "Rally Capacity"
+    "Troop Attack", "Troop Defense", "Troop Health", "March Capacity", "Rally Capacity",
+    "Draconic Stone Basic Stats & Bond"
   ]
 };
 /* === END_INLINE_DATA_FALLBACK === */
 
 /* === START_INLINE_ENGINE_SLOT === */
-// Optional: Paste data/skyloft_engine.js here for single-file deployment
+// Optional: Paste data/skyloft_engine.js here for single-file standalone deployment
 /* === END_INLINE_ENGINE_SLOT === */
 
 /* === START_INLINE_UI_SLOT === */
-// Optional: Paste data/skyloft_ui.js here for single-file deployment
+// Optional: Paste data/skyloft_ui.js here for single-file standalone deployment
 /* === END_INLINE_UI_SLOT === */
 
 // ============================================================================
-// LIGHTWEIGHT INLINE FALLBACK RUNTIME (ONLY ACTIVATES IF EXTERNAL MODULES
-// ARE NOT YET PRESENT IN skyloft_img/, GITHUB, OR CLOUDFLARE R2)
+// LIGHTWEIGHT INLINE FALLBACK RUNTIME (ACTIVATES ONLY IF EXTERNAL data/*.js
+// MODULES ARE NOT YET UPLOADED OR PRESENT LOCALLY)
 // ============================================================================
-function __bootInlineFallbackRuntime(missingList, searchedDir) {
+function __bootInlineFallbackRuntime(missingList) {
   var data = window.SKYLOFT_DATA || window.__SKYLOFT_INLINE_DATA_FALLBACK;
   var raw = (data && data.RAW_BUILDINGS) ? data.RAW_BUILDINGS : [];
   function $(id) { return document.getElementById(id); }
@@ -1503,12 +1805,23 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
     var cls = document.body.className.replace(/\bfx-off\b/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
     document.body.className = on ? cls : (cls + " fx-off");
   };
+  window.toggleLiteMode = function (on) {
+    var cls = document.body.className.replace(/\blite-mode\b/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    document.body.className = on ? (cls + " lite-mode") : cls;
+  };
   window.toggleChestTray = function () {
     var tr = $("bag-chests-tray");
     if (!tr) return;
     var open = tr.style.display === "none";
     tr.style.display = open ? "block" : "none";
     if ($("btn-toggle-chests")) $("btn-toggle-chests").innerHTML = open ? "Chests &#9650;" : "Chests &#9660;";
+  };
+  window.toggleFilterTray = function (sc) {
+    var tr = $(sc + "-filter-tray"), btn = $("btn-toggle-flt-" + sc);
+    if (!tr) return;
+    var open = tr.style.display === "none";
+    tr.style.display = open ? "block" : "none";
+    if (btn) btn.innerHTML = open ? "Filters &#9650;" : "Filters &#9660;";
   };
   window.switchTab = function (name) {
     var tabs = ["status", "planner", "grading", "gallery", "notes", "primer"], i;
@@ -1531,15 +1844,14 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
       if ($("sub-panel-" + ks[i])) $("sub-panel-" + ks[i]).className = "subtab-panel" + (ks[i] === k ? " active" : "");
     }
   };
-  window.saveAllNow = function () { window.toast("Fallback Preview Mode: upload skyloft_engine.js & skyloft_ui.js to enable full saving."); };
+  window.saveAllNow = function () { window.toast("Fallback Mode: place data/skyloft_engine.js & data/skyloft_ui.js in data/ to enable full engine."); };
   window.completeStartup = function () {
     var nm = ($("su-mode") && $("su-mode").value === "guest") ? "Guest Lord" : (($("su-user") && $("su-user").value) || "Default Lord");
     if ($("hdr-lord")) $("hdr-lord").textContent = "Lord: " + nm;
     window.closeModal("startup-modal");
-    window.toast("Entered Fallback Preview (" + raw.length + " monuments loaded).");
+    window.toast("Entered Fallback Preview (" + raw.length + " sample monuments).");
   };
 
-  // Populate minimal Status & Gallery preview rows from available data
   var stHtml = "", galHtml = "", i;
   for (i = 0; i < raw.length; i++) {
     var r = raw[i];
@@ -1554,86 +1866,95 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
   if ($("st-tbody")) $("st-tbody").innerHTML = stHtml;
   if ($("gal-grid")) $("gal-grid").innerHTML = galHtml;
   if ($("status-dual-grade")) {
-    $("status-dual-grade").innerHTML = "<strong>Fallback Preview Mode:</strong> External modules not loaded (" + esc(missingList.join(", ")) +
-      "). Place them in <code>" + esc(searchedDir) + "</code> (or upload to GitHub/R2) for full calculator &amp; all 113 monuments.";
+    $("status-dual-grade").innerHTML = "<strong>Fallback Preview Mode:</strong> Place <code>skyloft_data.js</code>, <code>skyloft_engine.js</code>, and <code>skyloft_ui.js</code> inside <code>data/</code> (or paste into the inline slots) for full 113-monument calculator, Joined Sets &amp; ROI optimizer.";
   }
 
   var ban = $("mod-boot-banner");
   if (ban) {
     ban.style.display = "block";
-    ban.innerHTML = '<div class="clearfix"><span><strong>Fallback Mode Active:</strong> Could not load <code>' + esc(missingList.join(", ")) +
-      '</code> from <code>' + esc(searchedDir) + '</code>, GitHub, or R2. Welcome screen &amp; preview remain usable.</span>' +
+    ban.innerHTML = '<div class="clearfix"><span><strong>Fallback Mode:</strong> Could not load <code>' + esc(missingList.join(", ")) +
+      '</code> from <code>./data/</code>, <code>../data/</code>, <code>guides/data/</code>, GitHub, or R2.</span>' +
       '<button type="button" class="btn btn-ghost btn-sm" style="float:right;margin:0 0 0 8px;" onclick="document.getElementById(\'mod-boot-banner\').style.display=\'none\'">Dismiss</button></div>';
   }
 }
 
 // ============================================================================
-// MODULAR SCRIPT LOADER (Local data/ + skyloft_img/ -> GitHub -> Cloudflare R2 -> Fallback)
-// Pure ES5 — Zero-lag Offline Tablet Mode support for Android 5.1
+// PATH-AWARE MODULAR SCRIPT LOADER (guides/ LAUNCHER & data/ READY)
+// Order: [cachedBase] -> ./data/ -> ../data/ -> ./guides/data/ -> ./skyloft_img/
+//        -> GitHub -> Cloudflare R2 -> Inline HTML Fallback
 // ============================================================================
 (function () {
-  var localDir = "skyloft_img/";
-  var ghDir = "https://thebr0kenst4r.github.io/KoA/guides/skyloft_img/";
-  var r2Dir = "https://pub-7a666dbca43a4a6dbeb9088fe60c3977.r2.dev/skyloft_img/";
   var offlineOnly = false;
+  var resolvedModBase = "";
 
   try {
-    var saved = localStorage.getItem("koa_skyloft_modular_v2") || localStorage.getItem("koa_skyloft_modular_v1");
+    var saved = localStorage.getItem("koa_skyloft_modular_v4") ||
+                localStorage.getItem("koa_skyloft_modular_v3") ||
+                localStorage.getItem("koa_skyloft_modular_v2") ||
+                localStorage.getItem("koa_skyloft_modular_v1");
     if (saved) {
       var parsed = JSON.parse(saved);
-      if (parsed && parsed.imgCfg) {
-        if (parsed.imgCfg.local) localDir = parsed.imgCfg.local;
-        if (parsed.imgCfg.gh) ghDir = parsed.imgCfg.gh;
-        if (parsed.imgCfg.r2) r2Dir = parsed.imgCfg.r2;
-        offlineOnly = !!parsed.imgCfg.offlineOnly;
+      if (parsed && parsed.imgCfg && parsed.imgCfg.offlineOnly) {
+        offlineOnly = true;
       }
     }
   } catch (e) {}
 
-  function slash(u) {
-    u = String(u || "").replace(/^\s+|\s+$/g, "");
-    return u ? (u.charAt(u.length - 1) === "/" ? u : u + "/") : "";
-  }
-
-  function siblingDataDir(dir) {
-    dir = slash(dir);
-    return /skyloft_img\/$/.test(dir) ? dir.replace(/skyloft_img\/$/, "data/") : "";
-  }
-
-  function loadScriptWithFallback(filename, checkFn, done, explicitUrls) {
-    if (checkFn()) { done(true); return; }
-    var urls = [];
-    if (explicitUrls && explicitUrls.length) {
-      for (var u = 0; u < explicitUrls.length; u++) {
-        if (explicitUrls[u] && urls.indexOf(explicitUrls[u]) === -1) urls.push(explicitUrls[u]);
-      }
-    } else {
-      urls = [slash(localDir) + filename];
-      if ((navigator.onLine !== false) && !offlineOnly) {
-        if (ghDir) urls.push(slash(ghDir) + filename);
-        if (r2Dir) urls.push(slash(r2Dir) + filename);
+  function buildModuleUrls(filename) {
+    var bases = [];
+    if (resolvedModBase) bases.push(resolvedModBase);
+    var localBases = ["data/", "../data/", "guides/data/", "skyloft_img/", "../skyloft_img/"];
+    var i;
+    for (i = 0; i < localBases.length; i++) {
+      if (bases.indexOf(localBases[i]) === -1) bases.push(localBases[i]);
+    }
+    if ((navigator.onLine !== false) && !offlineOnly) {
+      var netBases = [
+        "https://thebr0kenst4r.github.io/KoA/guides/data/",
+        "https://thebr0kenst4r.github.io/KoA/data/",
+        "https://pub-7a666dbca43a4a6dbeb9088fe60c3977.r2.dev/data/",
+        "https://thebr0kenst4r.github.io/KoA/guides/skyloft_img/",
+        "https://pub-7a666dbca43a4a6dbeb9088fe60c3977.r2.dev/skyloft_img/"
+      ];
+      for (i = 0; i < netBases.length; i++) {
+        if (bases.indexOf(netBases[i]) === -1) bases.push(netBases[i]);
       }
     }
+    var urls = [];
+    for (i = 0; i < bases.length; i++) {
+      urls.push({ base: bases[i], url: bases[i] + filename });
+    }
+    return urls;
+  }
+
+  function loadModule(filename, checkFn, done) {
+    if (checkFn()) { done(true); return; }
+    var list = buildModuleUrls(filename);
     var idx = 0;
     function tryNext() {
       if (checkFn()) { done(true); return; }
-      if (idx >= urls.length) { done(false); return; }
+      if (idx >= list.length) { done(false); return; }
+      var item = list[idx++];
       var settled = false;
       var sc = document.createElement("script");
       sc.type = "text/javascript";
-      sc.src = urls[idx++];
+      sc.src = item.url;
       var timer = setTimeout(function () {
         if (settled) return;
         settled = true;
         if (sc.parentNode) sc.parentNode.removeChild(sc);
         tryNext();
-      }, 4500);
+      }, 3500);
       sc.onload = function () {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
-        if (checkFn()) done(true);
-        else tryNext();
+        if (checkFn()) {
+          if (!resolvedModBase) resolvedModBase = item.base;
+          done(true);
+        } else {
+          tryNext();
+        }
       };
       sc.onerror = function () {
         if (settled) return;
@@ -1647,66 +1968,24 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
     tryNext();
   }
 
-  function loadDataScript(checkFn, done) {
-    // Data, engine and UI live in the adjacent data/ folder; images stay in skyloft_img/.
-    var urls = ["data/skyloft_data.js"];
-    var localDataDir = siblingDataDir(localDir);
-    if (localDataDir) urls.push(localDataDir + "skyloft_data.js");
-    if ((navigator.onLine !== false) && !offlineOnly) {
-      urls.push("https://thebr0kenst4r.github.io/KoA/guides/data/skyloft_data.js");
-      var ghDataDir = siblingDataDir(ghDir);
-      if (ghDataDir) urls.push(ghDataDir + "skyloft_data.js");
-      if (r2Dir) urls.push(slash(r2Dir) + "skyloft_data.js");
-    }
-    loadScriptWithFallback("skyloft_data.js", checkFn, done, urls);
-  }
-
-  function loadEngineScript(checkFn, done) {
-    // Engine lives in the adjacent data/ folder; images stay in skyloft_img/.
-    var urls = ["data/skyloft_engine.js"];
-    var localDataDir = siblingDataDir(localDir);
-    if (localDataDir) urls.push(localDataDir + "skyloft_engine.js");
-    if ((navigator.onLine !== false) && !offlineOnly) {
-      urls.push("https://thebr0kenst4r.github.io/KoA/guides/data/skyloft_engine.js");
-      var ghDataDir = siblingDataDir(ghDir);
-      if (ghDataDir) urls.push(ghDataDir + "skyloft_engine.js");
-      if (r2Dir) urls.push(slash(r2Dir) + "skyloft_engine.js");
-    }
-    loadScriptWithFallback("skyloft_engine.js", checkFn, done, urls);
-  }
-
-  function loadUiScript(checkFn, done) {
-    // UI lives in the adjacent data/ folder; images stay in skyloft_img/.
-    var urls = ["data/skyloft_ui.js"];
-    var localDataDir = siblingDataDir(localDir);
-    if (localDataDir) urls.push(localDataDir + "skyloft_ui.js");
-    if ((navigator.onLine !== false) && !offlineOnly) {
-      urls.push("https://thebr0kenst4r.github.io/KoA/guides/data/skyloft_ui.js");
-      var ghDataDir = siblingDataDir(ghDir);
-      if (ghDataDir) urls.push(ghDataDir + "skyloft_ui.js");
-      if (r2Dir) urls.push(slash(r2Dir) + "skyloft_ui.js");
-    }
-    loadScriptWithFallback("skyloft_ui.js", checkFn, done, urls);
-  }
-
   function bootApp() {
     var missing = [];
-    // 1. Load Data (external data/skyloft_data.js supersedes minimal inline fallback)
-    loadDataScript(function () { return !!window.SKYLOFT_DATA; }, function (dataOk) {
+    // 1. Load Monument Database (external data/skyloft_data.js supersedes minimal inline fallback)
+    loadModule("skyloft_data.js", function () { return !!window.SKYLOFT_DATA; }, function (dataOk) {
       if (!dataOk || !window.SKYLOFT_DATA) {
         missing.push("skyloft_data.js");
         window.SKYLOFT_DATA = window.__SKYLOFT_INLINE_DATA_FALLBACK;
       }
-      // 2. Load Engine (external data/skyloft_engine.js)
-      loadEngineScript( function () { return !!window.SKYLOFT_ENGINE; }, function (engOk) {
+      // 2. Load Core Engine
+      loadModule("skyloft_engine.js", function () { return !!window.SKYLOFT_ENGINE; }, function (engOk) {
         if (!engOk) missing.push("skyloft_engine.js");
-        // 3. Load UI Controller (external data/skyloft_ui.js)
-        loadUiScript(function () { return !!window.SKYLOFT_UI; }, function (uiOk) {
+        // 3. Load UI Controller
+        loadModule("skyloft_ui.js", function () { return !!window.SKYLOFT_UI; }, function (uiOk) {
           if (!uiOk) missing.push("skyloft_ui.js");
           if (engOk && uiOk && window.SKYLOFT_UI && window.SKYLOFT_UI.init) {
             window.SKYLOFT_UI.init();
           } else {
-            __bootInlineFallbackRuntime(missing, slash(localDir));
+            __bootInlineFallbackRuntime(missing);
           }
         });
       });
