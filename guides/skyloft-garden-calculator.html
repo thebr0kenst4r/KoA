@@ -1445,7 +1445,7 @@ window.__SKYLOFT_INLINE_DATA_FALLBACK = {
 /* === END_INLINE_DATA_FALLBACK === */
 
 /* === START_INLINE_ENGINE_SLOT === */
-// Optional: Paste skyloft_img/skyloft_engine.js here for single-file deployment
+// Optional: Paste data/skyloft_engine.js here for single-file deployment
 /* === END_INLINE_ENGINE_SLOT === */
 
 /* === START_INLINE_UI_SLOT === */
@@ -1648,7 +1648,7 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
   }
 
   function loadDataScript(checkFn, done) {
-    // Data lives in the adjacent data/ folder; engine/UI/images stay in skyloft_img/.
+    // Data and engine live in the adjacent data/ folder; UI/images stay in skyloft_img/.
     var urls = ["data/skyloft_data.js"];
     var localDataDir = siblingDataDir(localDir);
     if (localDataDir) urls.push(localDataDir + "skyloft_data.js");
@@ -1661,6 +1661,20 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
     loadScriptWithFallback("skyloft_data.js", checkFn, done, urls);
   }
 
+  function loadEngineScript(checkFn, done) {
+    // Engine lives in the adjacent data/ folder; UI/images stay in skyloft_img/.
+    var urls = ["data/skyloft_engine.js"];
+    var localDataDir = siblingDataDir(localDir);
+    if (localDataDir) urls.push(localDataDir + "skyloft_engine.js");
+    if ((navigator.onLine !== false) && !offlineOnly) {
+      urls.push("https://thebr0kenst4r.github.io/KoA/guides/data/skyloft_engine.js");
+      var ghDataDir = siblingDataDir(ghDir);
+      if (ghDataDir) urls.push(ghDataDir + "skyloft_engine.js");
+      if (r2Dir) urls.push(slash(r2Dir) + "skyloft_engine.js");
+    }
+    loadScriptWithFallback("skyloft_engine.js", checkFn, done, urls);
+  }
+
   function bootApp() {
     var missing = [];
     // 1. Load Data (external data/skyloft_data.js supersedes minimal inline fallback)
@@ -1669,8 +1683,8 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
         missing.push("skyloft_data.js");
         window.SKYLOFT_DATA = window.__SKYLOFT_INLINE_DATA_FALLBACK;
       }
-      // 2. Load Engine
-      loadScriptWithFallback("skyloft_engine.js", function () { return !!window.SKYLOFT_ENGINE; }, function (engOk) {
+      // 2. Load Engine (external data/skyloft_engine.js)
+      loadEngineScript( function () { return !!window.SKYLOFT_ENGINE; }, function (engOk) {
         if (!engOk) missing.push("skyloft_engine.js");
         // 3. Load UI Controller
         loadScriptWithFallback("skyloft_ui.js", function () { return !!window.SKYLOFT_UI; }, function (uiOk) {
