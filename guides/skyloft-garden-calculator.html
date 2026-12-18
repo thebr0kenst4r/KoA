@@ -1404,8 +1404,8 @@ footer { text-align: center; margin-top: 16px; padding-top: 8px; border-top: 1px
 <div id="toast" class="toast"></div>
 
 <!-- ==========================================================================
-     MINIMAL INLINE FALLBACK DATA (AUTOMATICALLY SUPERSEDED BY skyloft_data.js)
-     To make a single standalone HTML file later, paste skyloft_data.js between
+     MINIMAL INLINE FALLBACK DATA (AUTOMATICALLY SUPERSEDED BY data/skyloft_data.js)
+     To make a single standalone HTML file later, paste data/skyloft_data.js between
      the START/END markers below (and optionally skyloft_engine.js & skyloft_ui.js).
      ========================================================================== -->
 <script>
@@ -1568,7 +1568,7 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
 }
 
 // ============================================================================
-// MODULAR SCRIPT LOADER (Local skyloft_img/ -> GitHub -> Cloudflare R2 -> Fallback)
+// MODULAR SCRIPT LOADER (Local data/ + skyloft_img/ -> GitHub -> Cloudflare R2 -> Fallback)
 // Pure ES5 — Zero-lag Offline Tablet Mode support for Android 5.1
 // ============================================================================
 (function () {
@@ -1595,12 +1595,24 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
     return u ? (u.charAt(u.length - 1) === "/" ? u : u + "/") : "";
   }
 
-  function loadScriptWithFallback(filename, checkFn, done) {
+  function siblingDataDir(dir) {
+    dir = slash(dir);
+    return /skyloft_img\/$/.test(dir) ? dir.replace(/skyloft_img\/$/, "data/") : "";
+  }
+
+  function loadScriptWithFallback(filename, checkFn, done, explicitUrls) {
     if (checkFn()) { done(true); return; }
-    var urls = [slash(localDir) + filename];
-    if ((navigator.onLine !== false) && !offlineOnly) {
-      if (ghDir) urls.push(slash(ghDir) + filename);
-      if (r2Dir) urls.push(slash(r2Dir) + filename);
+    var urls = [];
+    if (explicitUrls && explicitUrls.length) {
+      for (var u = 0; u < explicitUrls.length; u++) {
+        if (explicitUrls[u] && urls.indexOf(explicitUrls[u]) === -1) urls.push(explicitUrls[u]);
+      }
+    } else {
+      urls = [slash(localDir) + filename];
+      if ((navigator.onLine !== false) && !offlineOnly) {
+        if (ghDir) urls.push(slash(ghDir) + filename);
+        if (r2Dir) urls.push(slash(r2Dir) + filename);
+      }
     }
     var idx = 0;
     function tryNext() {
@@ -1635,10 +1647,24 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
     tryNext();
   }
 
+  function loadDataScript(checkFn, done) {
+    // Data lives in the adjacent data/ folder; engine/UI/images stay in skyloft_img/.
+    var urls = ["data/skyloft_data.js"];
+    var localDataDir = siblingDataDir(localDir);
+    if (localDataDir) urls.push(localDataDir + "skyloft_data.js");
+    if ((navigator.onLine !== false) && !offlineOnly) {
+      urls.push("https://thebr0kenst4r.github.io/KoA/guides/data/skyloft_data.js");
+      var ghDataDir = siblingDataDir(ghDir);
+      if (ghDataDir) urls.push(ghDataDir + "skyloft_data.js");
+      if (r2Dir) urls.push(slash(r2Dir) + "skyloft_data.js");
+    }
+    loadScriptWithFallback("skyloft_data.js", checkFn, done, urls);
+  }
+
   function bootApp() {
     var missing = [];
-    // 1. Load Data (external skyloft_data.js supersedes minimal inline fallback)
-    loadScriptWithFallback("skyloft_data.js", function () { return !!window.SKYLOFT_DATA; }, function (dataOk) {
+    // 1. Load Data (external data/skyloft_data.js supersedes minimal inline fallback)
+    loadDataScript(function () { return !!window.SKYLOFT_DATA; }, function (dataOk) {
       if (!dataOk || !window.SKYLOFT_DATA) {
         missing.push("skyloft_data.js");
         window.SKYLOFT_DATA = window.__SKYLOFT_INLINE_DATA_FALLBACK;

@@ -4,7 +4,7 @@
 //
 // OVERRIDE / SINGLE-FILE DESIGN:
 // - Loaded from skyloft_img/skyloft_engine.js (Local -> GitHub -> R2).
-// - Reads monument data from window.SKYLOFT_DATA (populated by skyloft_data.js
+// - Reads monument data from window.SKYLOFT_DATA (populated by data/skyloft_data.js
 //   or the HTML shell's minimal inline fallback).
 // - Exports all state & calculation routines on window.SKYLOFT_ENGINE.
 // ============================================================================
