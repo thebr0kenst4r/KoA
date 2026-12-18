@@ -1,12 +1,14 @@
 // ============================================================================
-// SKYLOFT GARDEN MODULAR DATA FILE (skyloft_data.js) — PURE ES5 (Android 5.1)
+// SKYLOFT GARDEN MODULAR DATA FILE (data/skyloft_data.js) — PURE ES5 (v4.0)
+// Compatibility: Android 5.1+ WebView / Offline file:// / Modern Browsers
+// Total Verified Monuments: 113 (Standard, G1–G7, Event) + 2 Joined Sets
 //
 // OVERRIDE / SINGLE-FILE DESIGN:
-// - When placed next to Skyloft_Garden_Calculator_And_Optimizer.html, this file
-//   automatically supersedes the minimal inline fallback inside the HTML.
-// - To reintegrate into a single standalone HTML file later, simply paste the
-//   entire contents of this file between the HTML's inline fallback markers:
-//   /* === START_INLINE_DATA_FALLBACK === */ ... /* === END_INLINE_DATA_FALLBACK === */
+// - Placed in data/skyloft_data.js (separate from skyloft_img/).
+// - Automatically supersedes the minimal inline fallback inside the HTML.
+// - To reintegrate into a single standalone HTML file later, paste this entire
+//   file between /* === START_INLINE_DATA_FALLBACK === */ and
+//   /* === END_INLINE_DATA_FALLBACK === */.
 //
 // Row Schema for RAW_BUILDINGS:
 // [0] id         : Unique string key
@@ -16,15 +18,18 @@
 // [4] maxLv      : Verified maximum level (30, 50, or 90)
 // [5] baseStat   : Primary stat name
 // [6] baseLv1    : Lv. 1 base value
-// [7] baseStep   : Per-level increment
+// [7] baseStep   : Exact per-level increment
 // [8] milestones : Array of [unlockLv, statName, value]
 // [9] imgFile    : Standardized /skyloft_img/ filename
-// [10] flag      : 0 = Standard Purchasable Pool
-//                  1 = Event / Zodiac (non-purchasable & excluded unless toggled)
-//                  2 = Unreleased G7 (no chest yet; enterable in Status,
-//                      non-purchasable & excluded from % penalty unless owned/toggled)
+// [10] flag      : 0 = Standard Generation Pool (controlled by genEnabled[gen])
+//                  1 = Event / Non-Chest Pool (controlled by genEnabled.Event or override)
 // ============================================================================
-(function () {
+(function (global) {
+  'use strict';
+
+  /* --------------------------------------------------------------------------
+     1. SHARED MILESTONE TEMPLATES
+     -------------------------------------------------------------------------- */
   var MS_GA = [
     [5, "Cavalry Critical Hit Damage Reduction", 1.4],
     [10, "Troop Critical Hit Damage Reduction", 1.4],
@@ -95,14 +100,34 @@
     [25, "Infantry Damage Received", -0.4]
   ];
 
+  /* --------------------------------------------------------------------------
+     2. PER-GENERATION ENABLE/DISABLE DEFAULTS
+     -------------------------------------------------------------------------- */
+  var DEFAULT_GEN_ENABLED = {
+    Standard: true,
+    G1: true,
+    G2: true,
+    G3: true,
+    G4: true,
+    G5: true,
+    G6: true,
+    G7: true,
+    Event: false
+  };
+
+  /* --------------------------------------------------------------------------
+     3. COMPLETE 113-MONUMENT VERIFIED DATABASE
+     - Set component steps calibrated to Lv.3 Shipwreck & Lv.8 Romance screenshots
+     - 6 new Winter monuments reclassified as Event (flag = 1) until in G7 chests
+     -------------------------------------------------------------------------- */
   var RAW_BUILDINGS = [
     // ========================================================================
     // STANDARD CHOICE CHEST (18 MONUMENTS: 7 Gold, 5 Purple, 6 Blue)
     // ========================================================================
-    ["romance_serenade_box", "Romance Serenade Box", "Standard", "Gold", 50, "Troop Damage", 3.0, 0.90, [], "std_g_romance_serenade_box.jpg", 0],
-    ["sweet_dreamer", "Sweet Dreamer", "Standard", "Gold", 50, "Troop Damage Received", -3.0, -0.95, [], "std_g_sweet_dreamer.jpg", 0],
-    ["shipwreck_park", "Shipwreck Park", "Standard", "Gold", 30, "Troop Damage", 2.6, 0.87, [], "std_g_shipwreck_park.jpg", 0],
-    ["pirate_octopus", "Pirate Octopus", "Standard", "Gold", 30, "Troop Damage Received", -2.6, -0.85, [], "std_g_pirate_octopus.jpg", 0],
+    ["romance_serenade_box", "Romance Serenade Box", "Standard", "Gold", 50, "Troop Damage", 3.0, 0.98, [], "std_g_romance_serenade_box.jpg", 0],
+    ["sweet_dreamer", "Sweet Dreamer", "Standard", "Gold", 50, "Troop Damage Received", -3.0, -0.975, [], "std_g_sweet_dreamer.jpg", 0],
+    ["shipwreck_park", "Shipwreck Park", "Standard", "Gold", 30, "Troop Damage", 2.6, 0.90, [], "std_g_shipwreck_park.jpg", 0],
+    ["pirate_octopus", "Pirate Octopus", "Standard", "Gold", 30, "Troop Damage Received", -2.6, -0.90, [], "std_g_pirate_octopus.jpg", 0],
     ["floating_gardens", "Floating Gardens", "Standard", "Gold", 30, "Troop Damage Received", -2.6, -0.50, [
       [5, "Infantry Critical Hit Resistance Chance", 3.5],
       [10, "Cavalry Critical Hit Resistance Chance", 3.5],
@@ -117,7 +142,7 @@
       [25, "Troop Critical Hit Damage Reduction", 1.0]
     ], "std_g_golden_bastion.jpg", 0],
 
-    ["melody_of_love", "Melody of Love", "Standard", "Purple", 50, "Troop Damage Received", -1.7, -0.60, [], "std_p_melody_of_love.jpg", 0],
+    ["melody_of_love", "Melody of Love", "Standard", "Purple", 50, "Troop Damage Received", -1.7, -0.557, [], "std_p_melody_of_love.jpg", 0],
     ["rubber_ducky_splash", "Rubber Ducky Splash", "Standard", "Purple", 30, "Troop Damage Received", -1.5, -0.50, [], "std_p_rubber_ducky_splash.jpg", 0],
     ["whitestone_tower", "Whitestone Tower", "Standard", "Purple", 30, "Troop Damage Received", -1.5, -0.30, [
       [5, "Infantry Critical Hit Resistance Chance", 1.5],
@@ -302,7 +327,6 @@
       [30, "Bowmen Damage", 5.0]
     ], "g5_p_cerberus.jpg", 0],
 
-    // Verified via Gallery screenshots 1000009435 & 1000009436: Troop Health +196.9%, MS_BA
     ["crispy_gingerbread_outcrop", "Crispy Gingerbread Outcrop", "G5", "Blue", 30, "Troop Health", 196.9, 65.625, MS_BA, "g5_b_crispy_gingerbread_outcr.jpg", 0],
     ["heartbound_departure_point", "Heartbound Departure Point", "G5", "Blue", 30, "Troop Health", 196.9, 65.625, MS_BA, "g5_b_heartbound_departure_poi.jpg", 0],
     ["ocean_astrolabe", "Ocean Astrolabe", "G5", "Blue", 30, "Troop Health", 196.9, 65.625, MS_BA, "g5_b_ocean_astrolabe.jpg", 0],
@@ -330,10 +354,9 @@
     ["emberhold_tower", "Emberhold Tower", "G6", "Blue", 30, "Troop Health", 196.9, 65.625, MS_BA, "g6_b_emberhold_tower.jpg", 0],
 
     // ========================================================================
-    // GENERATION 7 CHOICE CHEST (11 VERIFIED MONUMENTS: 4 Gold, 4 Purple, 3 Blue)
+    // GENERATION 7 CHOICE CHEST (11 MONUMENTS: 4 Gold, 4 Purple, 3 Blue)
     // ========================================================================
     ["crimson_flame_citadel", "Crimson Flame Citadel", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_crimson_flame_citadel.jpg", 0],
-    // Verified via Gallery screenshots 1000008287 & 1000008288: Troop DMG Rcvd -2.0%, MS_GB
     ["crimson_coral_sanctuary", "Crimson Coral Sanctuary", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_crimson_coral_sanctuary.jpg", 0],
     ["silverriver_vow_terrace", "Silverriver Vow Terrace", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_silverriver_vow_terrace.jpg", 0],
     ["sunwheel_nexus_citadel", "Sunwheel Nexus Citadel", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_sunwheel_nexus_citadel.jpg", 0],
@@ -348,20 +371,16 @@
     ["sandvein_energy_tower", "Sandvein Energy Tower", "G7", "Blue", 30, "Troop Health", 196.9, 65.63, MS_BA, "g7_b_sandvein_energy_tower.jpg", 0],
 
     // ========================================================================
-    // NEW UNRELEASED G7 MONUMENTS (6 MONUMENTS — flag = 2: No Chest Yet)
+    // EVENTS (14 MONUMENTS — flag = 1: Includes the 6 new Winter monuments
+    // reclassified to Event until they enter G7 Choice Chests)
     // ========================================================================
-    ["everfrost_dragonrealm", "Everfrost Dragonrealm", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_everfrost_dragonrealm.jpg", 2],
-    ["snowman_miracle", "Snowman Miracle", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_snowman_miracle.jpg", 2],
+    ["everfrost_dragonrealm", "Everfrost Dragonrealm", "Event", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_everfrost_dragonrealm.jpg", 1],
+    ["snowman_miracle", "Snowman Miracle", "Event", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_snowman_miracle.jpg", 1],
+    ["radiant_noel_tree", "Radiant Noel Tree", "Event", "Purple", 30, "Troop Damage", 1.5, 0.50, MS_PA, "g7_p_radiant_noel_tree.jpg", 1],
+    ["frostveil_fortress", "Frostveil Fortress", "Event", "Purple", 30, "Troop Damage", 1.5, 0.50, MS_PA, "g7_p_frostveil_fortress.jpg", 1],
+    ["icecrown_tower", "Icecrown Tower", "Event", "Blue", 30, "Troop Health", 196.9, 65.63, MS_BA, "g7_b_icecrown_tower.jpg", 1],
+    ["hearthglow_candy_cottage", "Hearthglow Candy Cottage", "Event", "Blue", 30, "Troop Health", 196.9, 65.63, MS_BA, "g7_b_hearthglow_candy_cottage.jpg", 1],
 
-    ["radiant_noel_tree", "Radiant Noel Tree", "G7", "Purple", 30, "Troop Damage", 1.5, 0.50, MS_PA, "g7_p_radiant_noel_tree.jpg", 2],
-    ["frostveil_fortress", "Frostveil Fortress", "G7", "Purple", 30, "Troop Damage", 1.5, 0.50, MS_PA, "g7_p_frostveil_fortress.jpg", 2],
-
-    ["icecrown_tower", "Icecrown Tower", "G7", "Blue", 30, "Troop Health", 196.9, 65.63, MS_BA, "g7_b_icecrown_tower.jpg", 2],
-    ["hearthglow_candy_cottage", "Hearthglow Candy Cottage", "G7", "Blue", 30, "Troop Health", 196.9, 65.63, MS_BA, "g7_b_hearthglow_candy_cottage.jpg", 2],
-
-    // ========================================================================
-    // EVENTS (8 MONUMENTS — flag = 1: Non-purchasable & excluded unless toggled)
-    // ========================================================================
     ["dragonblaze_arena", "Dragonblaze Arena", "Event", "Gold", 90, "Troop Attack", 35.0, 12.0, [
       [10, "Troop Damage", 2.1],
       [30, "Troop Critical Hit Damage Reduction", 3.5],
@@ -392,7 +411,12 @@
     ], "evt_b_scarlet_drake_city.jpg", 1]
   ];
 
-  // Reward Choice Chests I (20 frags), II (5 frags or 1x Choice I), & III (5 frags or 1x Choice II/I)
+  /* --------------------------------------------------------------------------
+     4. CHOICE CHESTS I, II, & III VERIFIED ROSTERS
+     Choice I   = 20 frags / chest
+     Choice II  = 5 frags / chest OR 1:1 Choice I
+     Choice III = 5 frags / chest OR 1:1 Choice II / Choice I
+     -------------------------------------------------------------------------- */
   var REWARD_POOLS = {
     I_Gold: [
       "church_red_dragon", "oceans_embrace", "romantic_ode", "love_paradise", "dragon_breath_fortress",
@@ -438,22 +462,48 @@
     ]
   };
 
+  /* --------------------------------------------------------------------------
+     5. JOINED COMBINATION SETS (VERIFIED FROM GALLERY & DETAILS SCREENSHOTS)
+     - Requires baseId owned to start merging subIds (sub pieces cannot merge
+       to each other without the base piece).
+     - Full Set Effect activates once all 5 pieces are equipped.
+     - Active Set Level = min(Lv of all 5 equipped pieces).
+     - Set Bonus(Lv) = setLv1 + (setLv - 1) * setStep
+     -------------------------------------------------------------------------- */
   var JOINED_SETS = [
     {
+      id: "set_romance_serenade",
       name: "Romance Serenade Box Set",
+      baseId: "romance_serenade_box",
+      subIds: ["sweet_dreamer", "melody_of_love", "loveheart_kitty", "love_key"],
       ids: ["romance_serenade_box", "sweet_dreamer", "melody_of_love", "loveheart_kitty", "love_key"],
+      setStat: "Draconic Stone Basic Stats & Bond",
+      setLv1: 2.3,
+      setStep: 0.743, // Verified: Lv.1 = +2.3%, Lv.8 = +7.5%
+      lethPerPct: 4.5,
       bonusLeth: 12.0,
-      label: "Basic stats & Draconic Bond +2.3%"
+      imgFile: "std_g_romance_serenade_box.jpg",
+      label: "Draconic Stone Basic Stats & Bond"
     },
     {
+      id: "set_shipwreck_expedition",
       name: "Shipwreck Expedition",
+      baseId: "shipwreck_park",
+      subIds: ["pirate_octopus", "rubber_ducky_splash", "relaxed_capybara", "summer_beach_chair"],
       ids: ["shipwreck_park", "pirate_octopus", "rubber_ducky_splash", "relaxed_capybara", "summer_beach_chair"],
+      setStat: "Troop Critical Hit Damage",
+      setLv1: 0.9,
+      setStep: 0.35, // Verified: Lv.1 = +0.9%, Lv.3 = +1.6%
+      lethPerPct: 3.8,
       bonusLeth: 8.5,
-      label: "Troop Critical Hit Damage +0.9%"
+      imgFile: "std_g_shipwreck_park.jpg",
+      label: "Troop Critical Hit Damage"
     }
   ];
 
-  // Stage-Aware Lethality Weights
+  /* --------------------------------------------------------------------------
+     6. STAGE-AWARE LETHALITY WEIGHTS & ABILITY LIST
+     -------------------------------------------------------------------------- */
   var STAGE_W = {
     EARLY:   { cc: 2.5, cr: 2.2, cd: 1.5, cdr: 1.4, march: 2.5, base: 0.15,  elem: 0.10 },
     MID:     { cc: 3.8, cr: 3.4, cd: 2.5, cdr: 2.2, march: 1.4, base: 0.04,  elem: 0.20 },
@@ -479,17 +529,21 @@
     "Additional Fire Element Attack", "Additional Water Element Attack", "Additional Wind Element Attack",
     "Elemental Damage Dealt", "Elemental Damage Reduction",
     "Transcendent Skill Damage Dealt", "Transcendent Skill Damage Reduction",
+    "Draconic Stone Basic Stats & Bond",
     "Construction Speed", "Research Speed", "Training Speed", "Instant Building Speedup (s)"
   ];
 
-  // Supersedes any minimal inline fallback defined in the HTML
-  window.SKYLOFT_DATA = {
-    version: "2026.12.14-r1",
-    source: "external_skyloft_data.js",
+  /* --------------------------------------------------------------------------
+     7. EXPORT TO GLOBAL NAMESPACE (Supersedes Inline HTML Fallback)
+     -------------------------------------------------------------------------- */
+  global.SKYLOFT_DATA = {
+    version: "4.0.0-verified",
+    source: "data/skyloft_data.js",
     RAW_BUILDINGS: RAW_BUILDINGS,
     REWARD_POOLS: REWARD_POOLS,
     JOINED_SETS: JOINED_SETS,
+    DEFAULT_GEN_ENABLED: DEFAULT_GEN_ENABLED,
     STAGE_W: STAGE_W,
     ABILITY_OPTIONS: ABILITY_OPTIONS
   };
-})();
+})(window);
