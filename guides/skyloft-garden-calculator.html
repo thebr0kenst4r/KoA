@@ -1449,7 +1449,7 @@ window.__SKYLOFT_INLINE_DATA_FALLBACK = {
 /* === END_INLINE_ENGINE_SLOT === */
 
 /* === START_INLINE_UI_SLOT === */
-// Optional: Paste skyloft_img/skyloft_ui.js here for single-file deployment
+// Optional: Paste data/skyloft_ui.js here for single-file deployment
 /* === END_INLINE_UI_SLOT === */
 
 // ============================================================================
@@ -1648,7 +1648,7 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
   }
 
   function loadDataScript(checkFn, done) {
-    // Data and engine live in the adjacent data/ folder; UI/images stay in skyloft_img/.
+    // Data, engine and UI live in the adjacent data/ folder; images stay in skyloft_img/.
     var urls = ["data/skyloft_data.js"];
     var localDataDir = siblingDataDir(localDir);
     if (localDataDir) urls.push(localDataDir + "skyloft_data.js");
@@ -1662,7 +1662,7 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
   }
 
   function loadEngineScript(checkFn, done) {
-    // Engine lives in the adjacent data/ folder; UI/images stay in skyloft_img/.
+    // Engine lives in the adjacent data/ folder; images stay in skyloft_img/.
     var urls = ["data/skyloft_engine.js"];
     var localDataDir = siblingDataDir(localDir);
     if (localDataDir) urls.push(localDataDir + "skyloft_engine.js");
@@ -1673,6 +1673,20 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
       if (r2Dir) urls.push(slash(r2Dir) + "skyloft_engine.js");
     }
     loadScriptWithFallback("skyloft_engine.js", checkFn, done, urls);
+  }
+
+  function loadUiScript(checkFn, done) {
+    // UI lives in the adjacent data/ folder; images stay in skyloft_img/.
+    var urls = ["data/skyloft_ui.js"];
+    var localDataDir = siblingDataDir(localDir);
+    if (localDataDir) urls.push(localDataDir + "skyloft_ui.js");
+    if ((navigator.onLine !== false) && !offlineOnly) {
+      urls.push("https://thebr0kenst4r.github.io/KoA/guides/data/skyloft_ui.js");
+      var ghDataDir = siblingDataDir(ghDir);
+      if (ghDataDir) urls.push(ghDataDir + "skyloft_ui.js");
+      if (r2Dir) urls.push(slash(r2Dir) + "skyloft_ui.js");
+    }
+    loadScriptWithFallback("skyloft_ui.js", checkFn, done, urls);
   }
 
   function bootApp() {
@@ -1686,8 +1700,8 @@ function __bootInlineFallbackRuntime(missingList, searchedDir) {
       // 2. Load Engine (external data/skyloft_engine.js)
       loadEngineScript( function () { return !!window.SKYLOFT_ENGINE; }, function (engOk) {
         if (!engOk) missing.push("skyloft_engine.js");
-        // 3. Load UI Controller
-        loadScriptWithFallback("skyloft_ui.js", function () { return !!window.SKYLOFT_UI; }, function (uiOk) {
+        // 3. Load UI Controller (external data/skyloft_ui.js)
+        loadUiScript(function () { return !!window.SKYLOFT_UI; }, function (uiOk) {
           if (!uiOk) missing.push("skyloft_ui.js");
           if (engOk && uiOk && window.SKYLOFT_UI && window.SKYLOFT_UI.init) {
             window.SKYLOFT_UI.init();
