@@ -160,7 +160,7 @@
     ["festive_lantern", "Festive Lantern", "Standard", "Blue", 30, "Troop Attack", 150.0, 50.0, MS_BC, "std_b_festive_lantern.jpg", 0],
 
     // ========================================================================
-    // GENERATION 1 CHOICE CHEST (13 MONUMENTS: 5 Gold, 4 Purple, 4 Blue)
+    // GENERATION 1 CHOICE CHEST (14 MONUMENTS: 6 Gold, 4 Purple, 4 Blue)
     // ========================================================================
     ["crystal_citadel", "Crystal Citadel", "G1", "Gold", 50, "Troop Damage Received", -1.4, -0.45, [
       [15, "Bowmen Defense", 400.0],
@@ -183,6 +183,7 @@
       [25, "Troop Critical Hit Damage Reduction", 1.0]
     ], "g1_g_oceans_embrace.jpg", 0],
     ["tower_of_memories", "Tower of Memories", "G1", "Gold", 50, "Troop Damage", 2.0, 0.65, MS_GA, "g1_g_tower_of_memories.jpg", 0],
+    ["crimson_coral_sanctuary", "Crimson Coral Sanctuary", "G1", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g1_g_crimson_coral_sanctuary.jpg", 0],
 
     ["sentinel_of_the_tides", "Sentinel of the Tides", "G1", "Purple", 50, "Cavalry Damage", 1.5, 0.50, MS_PC, "g1_p_sentinel_of_the_tides.jpg", 0],
     ["tower_of_glory", "Tower of Glory", "G1", "Purple", 50, "Troop Damage", 1.1, 0.35, MS_PB, "g1_p_tower_of_glory.jpg", 0],
@@ -354,10 +355,9 @@
     ["emberhold_tower", "Emberhold Tower", "G6", "Blue", 30, "Troop Health", 196.9, 65.625, MS_BA, "g6_b_emberhold_tower.jpg", 0],
 
     // ========================================================================
-    // GENERATION 7 CHOICE CHEST (11 MONUMENTS: 4 Gold, 4 Purple, 3 Blue)
+    // GENERATION 7 CHOICE CHEST (10 MONUMENTS: 3 Gold, 4 Purple, 3 Blue)
     // ========================================================================
     ["crimson_flame_citadel", "Crimson Flame Citadel", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_crimson_flame_citadel.jpg", 0],
-    ["crimson_coral_sanctuary", "Crimson Coral Sanctuary", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_crimson_coral_sanctuary.jpg", 0],
     ["silverriver_vow_terrace", "Silverriver Vow Terrace", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_silverriver_vow_terrace.jpg", 0],
     ["sunwheel_nexus_citadel", "Sunwheel Nexus Citadel", "G7", "Gold", 30, "Troop Damage Received", -2.0, -0.65, MS_GB, "g7_g_sunwheel_nexus_citadel.jpg", 0],
 
@@ -422,7 +422,7 @@
       "church_red_dragon", "oceans_embrace", "romantic_ode", "love_paradise", "dragon_breath_fortress",
       "eternal_lighthouse", "luminous_christmas_tree", "crystal_citadel", "tower_of_memories", "shipwreck_park",
       "frostflame_citadel", "pirate_octopus", "golden_bastion", "fortune_koi_paradise", "floating_gardens",
-      "romance_serenade_box", "sweet_dreamer", "dazzling_christmas_tree", "inferno_stronghold"
+      "romance_serenade_box", "sweet_dreamer", "dazzling_christmas_tree", "inferno_stronghold", "crimson_coral_sanctuary"
     ],
     II_Gold: [
       "emerald_shrine", "poseidons_sanctuary", "evernight_pumpkin_fortress", "guardian_dragon_relic",
